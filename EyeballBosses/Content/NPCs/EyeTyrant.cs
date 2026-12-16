@@ -1,5 +1,6 @@
 using System;
 using EyeballBosses.Common;
+using EyeballBosses.Content.Config;
 using EyeballBosses.Content.Items;
 using EyeballBosses.Content.Projectiles;
 using Microsoft.Xna.Framework;
@@ -20,6 +21,7 @@ public class EyeTyrant : EyeballBoss
     protected override float ChargeSpeedNormal => 18f;
     protected override float ChargeSpeedEnraged => 22f;
     protected override int EnrageMinionCount => 3;
+    protected override bool CanBlink => true;
 
     protected override void ConfigureStats()
     {
@@ -60,8 +62,10 @@ public class EyeTyrant : EyeballBoss
 
     public override void ModifyNPCLoot(NPCLoot npcLoot)
     {
+        EyeballConfig config = ModContent.GetInstance<EyeballConfig>();
+        int staffChance = ConfigRules.ClampStaffDropDenominator(config?.StaffDropDenominator ?? ConfigRules.DefaultStaffDropDenominator);
         npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<OcularLens>(), 1, 2, 3));
-        npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<IrisStaff>(), 3));
+        npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<IrisStaff>(), staffChance));
         npcLoot.Add(ItemDropRule.Common(ItemID.GreaterHealingPotion, 1, 5, 10));
     }
 }

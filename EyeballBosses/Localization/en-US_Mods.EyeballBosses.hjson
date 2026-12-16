@@ -26,7 +26,11 @@ Items: {
 
 	WallGazeItem: {
 		DisplayName: Wall's Gaze
-		Tooltip: "Summons a little eye that watches your back\n'It never blinks first'"
+		Tooltip:
+			'''
+			Summons a little eye that watches your back
+			'It never blinks first'
+			'''
 	}
 }
 
@@ -34,11 +38,15 @@ NPCs: {
 	WatchfulEye: {
 		DisplayName: Watchful Eye
 		Bestiary: A lone eye that drifted free of the Wall of Flesh. It follows every move you make and charges when you look away.
+		Spawn: The Watchful Eye fixes its gaze on you!
+		Enrage: The Watchful Eye's gaze turns bloodshot!
 	}
 
 	EyeTyrant: {
 		DisplayName: Eye Tyrant
 		Bestiary: Many eyes bound into one hungry tyrant. Its bolts hunt their mark and its brood never stops staring.
+		Spawn: The Eye Tyrant opens its many eyes!
+		Enrage: The Eye Tyrant's brood stirs!
 	}
 
 	Eyeling.DisplayName: Eyeling
@@ -55,5 +63,41 @@ Buffs: {
 	WallGazeBuff: {
 		DisplayName: Wall's Gaze
 		Description: A little eye keeps watch over you
+	}
+}
+
+Configs: {
+	EyeballConfig: {
+		DisplayName: Eyeball Bosses
+
+		BossHealthMultiplier: {
+			Label: Boss health multiplier
+			Tooltip: Multiplies the maximum health of both eyeball bosses. Default is 1.
+		}
+
+		BossDamageMultiplier: {
+			Label: Boss damage multiplier
+			Tooltip: Multiplies the contact and projectile damage of both eyeball bosses. Default is 1.
+		}
+
+		EnrageThresholdPercent: {
+			Label: Enrage threshold
+			Tooltip: The health percentage at which each boss enrages and spawns its Eyelings. Default is 55.
+		}
+
+		StaffDropDenominator: {
+			Label: Staff drop odds
+			Tooltip: The staff drop chance is 1 in this number. Default is 3, a 1 in 3 chance.
+		}
+
+		ReplaceGoatMount: {
+			Label: Replace the Goat Skull
+			Tooltip: Swap the Wall of Flesh's Master Mode Goat Skull drop for Wall's Gaze. Turn this off to keep both drops.
+		}
+
+		EnableAnnouncements: {
+			Label: Chat announcements
+			Tooltip: Show a chat message when a boss arrives and when it enrages.
+		}
 	}
 }

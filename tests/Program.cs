@@ -44,6 +44,31 @@ Check("minions spawn once at the phase change", BossCombat.ShouldSpawnMinions(tr
 Check("minions do not respawn", !BossCombat.ShouldSpawnMinions(true, true));
 Check("minions do not spawn before enrage", !BossCombat.ShouldSpawnMinions(false, false));
 
+// BossCombat: blink and targeting
+Check("blink duration is fixed", BossCombat.StateDuration(BossCombat.BlinkState, true) == BossCombat.BlinkTicks);
+Check("blink stays blink before its duration", BossCombat.NextState(BossCombat.BlinkState, BossCombat.BlinkTicks - 1, true) == BossCombat.BlinkState);
+Check("blink moves back to windup", BossCombat.NextState(BossCombat.BlinkState, BossCombat.BlinkTicks, true) == BossCombat.WindupState);
+Check("blink needs enrage, an unused blink and blink ability", BossCombat.ShouldBlink(true, false, true));
+Check("blink does not repeat", !BossCombat.ShouldBlink(true, true, true));
+Check("blink waits for enrage", !BossCombat.ShouldBlink(false, false, true));
+Check("bosses without blink never blink", !BossCombat.ShouldBlink(true, false, false));
+var rightBlink = BossCombat.BlinkPoint(100f, 200f, 1);
+CheckFloat("blink lands in front of a right-facing player", rightBlink.X, 340f);
+CheckFloat("blink lands at hover height", rightBlink.Y, 70f);
+var leftBlink = BossCombat.BlinkPoint(100f, 200f, -1);
+CheckFloat("blink lands in front of a left-facing player", leftBlink.X, -140f);
+CheckFloat("zero facing defaults to right", BossCombat.BlinkPoint(100f, 200f, 0).X, 340f);
+CheckFloat("custom blink distance", BossCombat.BlinkPoint(0f, 0f, 1, 100f, 50f).Y, -50f);
+
+Check("living player in range is a valid target", BossCombat.IsTargetValid(true, false, 120f, 4500f));
+Check("valid target accepts the distance boundary", BossCombat.IsTargetValid(true, false, 4500f, 4500f));
+Check("dead player is not a target", !BossCombat.IsTargetValid(true, true, 120f, 4500f));
+Check("inactive player is not a target", !BossCombat.IsTargetValid(false, false, 120f, 4500f));
+Check("distant player is not a target", !BossCombat.IsTargetValid(true, false, 4501f, 4500f));
+Check("minion stays with a live boss and target", !BossCombat.MinionShouldDespawn(true, true));
+Check("minion leaves without a boss", BossCombat.MinionShouldDespawn(false, true));
+Check("minion leaves without a target", BossCombat.MinionShouldDespawn(true, false));
+
 // BossCombat: aiming and rings
 var aim = BossCombat.Aim(30f, 40f, 10f);
 CheckFloat("aim scales x", aim.X, 6f);
@@ -117,6 +142,32 @@ Check("other drops are untouched", !LootRules.IsGoatMountRule(4798));
 Check("zero is untouched", !LootRules.IsGoatMountRule(0));
 Check("vanilla pet drop denominator is 4", LootRules.MasterPetDropDenominator == 4);
 Check("pet drop chance is 25 percent", LootRules.MasterPetDropChancePercent() == 25);
+Check("replacement setting removes the Goat Skull", LootRules.ShouldRemoveGoatMount(true));
+Check("replacement setting off keeps the Goat Skull", !LootRules.ShouldRemoveGoatMount(false));
+
+// ConfigRules
+Check("default health multiplier is 1", ConfigRules.DefaultHealthMultiplier == 1f);
+Check("default damage multiplier is 1", ConfigRules.DefaultDamageMultiplier == 1f);
+Check("default enrage threshold matches the README", ConfigRules.DefaultEnragePercent == 55);
+Check("default staff drop odds match the README", ConfigRules.DefaultStaffDropDenominator == 3);
+CheckFloat("multiplier clamps low", ConfigRules.ClampMultiplier(0.1f), ConfigRules.MinMultiplier);
+CheckFloat("multiplier clamps high", ConfigRules.ClampMultiplier(9f), ConfigRules.MaxMultiplier);
+CheckFloat("multiplier keeps values in range", ConfigRules.ClampMultiplier(1.5f), 1.5f);
+Check("life scales with the multiplier", ConfigRules.ScaleLife(2400, 1.5f) == 3600);
+Check("half life scales down", ConfigRules.ScaleLife(2400, 0.5f) == 1200);
+Check("life rounds away from zero", ConfigRules.ScaleLife(101, 0.5f) == 51);
+Check("life never drops below one", ConfigRules.ScaleLife(1, 0.5f) == 1);
+Check("zero or negative life stays zero", ConfigRules.ScaleLife(0, 3f) == 0 && ConfigRules.ScaleLife(-10, 3f) == 0);
+Check("huge life clamps to int max", ConfigRules.ScaleLife(int.MaxValue, 3f) == int.MaxValue);
+Check("damage scales with the multiplier", ConfigRules.ScaleDamage(22, 1.5f) == 33);
+Check("zero damage stays zero", ConfigRules.ScaleDamage(0, 3f) == 0);
+Check("custom damage multiplier clamps", ConfigRules.ScaleDamage(10, 10f) == 30);
+Check("enrage percent clamps low", ConfigRules.ClampEnragePercent(2) == 10);
+Check("enrage percent clamps high", ConfigRules.ClampEnragePercent(99) == 90);
+Check("enrage percent keeps values in range", ConfigRules.ClampEnragePercent(60) == 60);
+Check("staff drop odds clamp low", ConfigRules.ClampStaffDropDenominator(0) == 1);
+Check("staff drop odds clamp high", ConfigRules.ClampStaffDropDenominator(99) == 10);
+Check("staff drop odds keep values in range", ConfigRules.ClampStaffDropDenominator(4) == 4);
 
 Console.WriteLine(failures == 0 ? "all tests passed" : $"{failures} test(s) failed");
 return failures == 0 ? 0 : 1;

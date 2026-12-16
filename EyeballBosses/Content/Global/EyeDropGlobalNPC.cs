@@ -1,4 +1,5 @@
 using EyeballBosses.Common;
+using EyeballBosses.Content.Config;
 using EyeballBosses.Content.Items;
 using Terraria;
 using Terraria.GameContent.ItemDropRules;
@@ -13,7 +14,9 @@ public class EyeDropGlobalNPC : GlobalNPC
     public override void ModifyNPCLoot(NPC npc, NPCLoot npcLoot)
     {
         if (npc.type != NPCID.WallofFlesh) return;
-        npcLoot.RemoveWhere(IsGoatMountRule);
+        EyeballConfig config = ModContent.GetInstance<EyeballConfig>();
+        bool replaceGoat = LootRules.ShouldRemoveGoatMount(config?.ReplaceGoatMount ?? true);
+        if (replaceGoat) npcLoot.RemoveWhere(IsGoatMountRule);
         npcLoot.Add(ItemDropRule.MasterModeDropOnAllPlayers(
             ModContent.ItemType<WallGazeItem>(),
             LootRules.MasterPetDropDenominator));

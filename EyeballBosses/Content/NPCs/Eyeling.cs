@@ -34,14 +34,16 @@ public class Eyeling : ModNPC
     public override void AI()
     {
         NPC npc = NPC;
-        npc.TargetClosest(false);
-        Player player = Main.player[npc.target];
-        if (!player.active || player.dead || Vector2.Distance(player.Center, npc.Center) > 3600f)
+        bool bossAlive = NPC.AnyNPCs(ModContent.NPCType<WatchfulEye>()) || NPC.AnyNPCs(ModContent.NPCType<EyeTyrant>());
+        int target = EyeballBoss.FindTarget(npc, 3600f);
+        if (BossCombat.MinionShouldDespawn(bossAlive, target >= 0))
         {
             npc.velocity.Y -= 0.2f;
             npc.EncourageDespawn(10);
             return;
         }
+        npc.target = target;
+        Player player = Main.player[target];
 
         var velocity = BossCombat.Aim(player.Center.X - npc.Center.X, player.Center.Y - npc.Center.Y, 5.2f);
         npc.velocity = Vector2.Lerp(npc.velocity, new Vector2(velocity.X, velocity.Y), 0.045f);
