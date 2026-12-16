@@ -1,0 +1,59 @@
+Items: {
+	WatchfulLens: {
+		DisplayName: Watchful Lens
+		Tooltip: Summons the Watchful Eye
+	}
+
+	PrismaticIris: {
+		DisplayName: Prismatic Iris
+		Tooltip: Summons the Eye Tyrant
+	}
+
+	OcularLens: {
+		DisplayName: Ocular Lens
+		Tooltip: A living lens taken from an eyeball boss
+	}
+
+	TearStaff: {
+		DisplayName: Tear Staff
+		Tooltip: Fires a piercing tear bolt
+	}
+
+	IrisStaff: {
+		DisplayName: Iris Staff
+		Tooltip: Fires a homing iris orb
+	}
+
+	WallGazeItem: {
+		DisplayName: Wall's Gaze
+		Tooltip: "Summons a little eye that watches your back\n'It never blinks first'"
+	}
+}
+
+NPCs: {
+	WatchfulEye: {
+		DisplayName: Watchful Eye
+		Bestiary: A lone eye that drifted free of the Wall of Flesh. It follows every move you make and charges when you look away.
+	}
+
+	EyeTyrant: {
+		DisplayName: Eye Tyrant
+		Bestiary: Many eyes bound into one hungry tyrant. Its bolts hunt their mark and its brood never stops staring.
+	}
+
+	Eyeling.DisplayName: Eyeling
+}
+
+Projectiles: {
+	EyeBolt.DisplayName: Eye Bolt
+	TearBolt.DisplayName: Tear Bolt
+	IrisOrb.DisplayName: Iris Orb
+	WallGazePet.DisplayName: Wall's Gaze
+}
+
+Buffs: {
+	WallGazeBuff: {
+		DisplayName: Wall's Gaze
+		Description: A little eye keeps watch over you
+	}
+}

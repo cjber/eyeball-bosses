@@ -1,0 +1,7 @@
+author = cjber
+version = 1.0
+displayName = Eyeball Bosses
+homepage = https://github.com/cjber/eyeball-bosses
+Adds two new eyeball-themed bosses, the Watchful Eye and the Eye Tyrant, with their own attacks and loot. In Master Mode, the Wall of Flesh drops the Wall's Gaze eye pet instead of the Goat mount.
+
+Summon the Watchful Eye at a Demon or Crimson Altar with 6 Lens and 3 Rotten Chunks or Vertebrae. Its Ocular Lens and the hardmode Eye Tyrant unlock the Iris Staff.
