@@ -9,6 +9,10 @@ public static class BossCombat
     public const int WindupState = 1;
     public const int ChargeState = 2;
     public const int RecoverState = 3;
+    public const int BlinkState = 4;
+
+    public const int BlinkTicks = 20;
+    public const float MaxTargetDistance = 4500f;
 
     public const int DefaultShotInterval = 80;
     public const int EnragedShotInterval = 52;
@@ -36,6 +40,7 @@ public static class BossCombat
         WindupState => WindupTicks,
         ChargeState => ChargeTicks,
         RecoverState => RecoverTicks,
+        BlinkState => BlinkTicks,
         _ => HoverDuration(enraged)
     };
 
@@ -48,12 +53,33 @@ public static class BossCombat
             HoverState => WindupState,
             WindupState => ChargeState,
             ChargeState => RecoverState,
+            RecoverState => HoverState,
+            BlinkState => WindupState,
             _ => HoverState
         };
     }
 
     /// <summary>True when a phase change should fire its one-time minion spawn.</summary>
     public static bool ShouldSpawnMinions(bool enraged, bool alreadySpawned) => enraged && !alreadySpawned;
+
+    /// <summary>True when an enraged boss that can blink has not blinked yet.</summary>
+    public static bool ShouldBlink(bool enraged, bool alreadyBlinked, bool canBlink) => canBlink && enraged && !alreadyBlinked;
+
+    /// <summary>Where a blinking boss lands: in front of the player at hover height, on the side the player faces.</summary>
+    public static (float X, float Y) BlinkPoint(float playerX, float playerY, int direction, float distance = 240f, float height = 130f)
+    {
+        float sign = direction < 0 ? -1f : 1f;
+        return (playerX + sign * distance, playerY - height);
+    }
+
+    /// <summary>True when a player is alive and close enough to keep a boss or minion in the fight.</summary>
+    public static bool IsTargetValid(bool active, bool dead, float distance, float maxDistance)
+    {
+        return active && !dead && distance <= maxDistance;
+    }
+
+    /// <summary>True when a minion should leave because its boss is gone or no valid player remains.</summary>
+    public static bool MinionShouldDespawn(bool bossAlive, bool targetValid) => !bossAlive || !targetValid;
 
     public static (float X, float Y) Aim(float dx, float dy, float speed)
     {

@@ -11,5 +11,7 @@ public static class LootRules
 
     public static bool IsGoatMountRule(int droppedItemId) => droppedItemId == GoatSkullItemId;
 
+    public static bool ShouldRemoveGoatMount(bool replaceGoatMount) => replaceGoatMount;
+
     public static int MasterPetDropChancePercent() => 100 / MasterPetDropDenominator;
 }

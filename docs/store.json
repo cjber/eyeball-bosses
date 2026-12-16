@@ -1,0 +1,6 @@
+{
+  "name": "Eyeball Bosses",
+  "summary": "Adds two eyeball-themed bosses with their own attacks and loot, plus the Wall's Gaze eye pet that replaces the Wall of Flesh's Master Mode Goat mount.",
+  "categories": ["Bosses", "Gameplay", "Items"],
+  "game_versions": ["1.4.4"]
+}

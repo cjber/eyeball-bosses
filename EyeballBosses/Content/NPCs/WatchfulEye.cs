@@ -1,5 +1,6 @@
 using System;
 using EyeballBosses.Common;
+using EyeballBosses.Content.Config;
 using EyeballBosses.Content.Items;
 using EyeballBosses.Content.Projectiles;
 using Microsoft.Xna.Framework;
@@ -61,8 +62,10 @@ public class WatchfulEye : EyeballBoss
 
     public override void ModifyNPCLoot(NPCLoot npcLoot)
     {
+        EyeballConfig config = ModContent.GetInstance<EyeballConfig>();
+        int staffChance = ConfigRules.ClampStaffDropDenominator(config?.StaffDropDenominator ?? ConfigRules.DefaultStaffDropDenominator);
         npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<OcularLens>(), 1, 1, 2));
-        npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<TearStaff>(), 3));
+        npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<TearStaff>(), staffChance));
         npcLoot.Add(ItemDropRule.Common(ItemID.LesserHealingPotion, 1, 5, 10));
     }
 }

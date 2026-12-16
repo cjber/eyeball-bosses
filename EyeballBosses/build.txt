@@ -1,0 +1,4 @@
+author = cjber
+version = 1.0.0
+displayName = Eyeball Bosses
+homepage = https://github.com/cjber/eyeball-bosses

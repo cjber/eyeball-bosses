@@ -1,9 +1,14 @@
 using System;
 using EyeballBosses.Common;
+using EyeballBosses.Content.Config;
 using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.Audio;
+using Terraria.Chat;
+using Terraria.DataStructures;
 using Terraria.GameContent.Bestiary;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace EyeballBosses.Content.NPCs;
@@ -18,6 +23,7 @@ public abstract class EyeballBoss : ModNPC
     protected abstract float ChargeSpeedNormal { get; }
     protected abstract float ChargeSpeedEnraged { get; }
     protected abstract int EnrageMinionCount { get; }
+    protected virtual bool CanBlink => false;
     protected abstract void ConfigureStats();
     protected abstract void FireVolley(NPC npc, Player player, bool enraged);
 
@@ -33,6 +39,20 @@ public abstract class EyeballBoss : ModNPC
         ConfigureStats();
     }
 
+    public override void OnSpawn(IEntitySource source)
+    {
+        if (Main.netMode != NetmodeID.MultiplayerClient)
+        {
+            EyeballConfig config = ModContent.GetInstance<EyeballConfig>();
+            float health = config?.BossHealthMultiplier ?? ConfigRules.DefaultHealthMultiplier;
+            float damage = config?.BossDamageMultiplier ?? ConfigRules.DefaultDamageMultiplier;
+            NPC.lifeMax = ConfigRules.ScaleLife(NPC.lifeMax, health);
+            NPC.life = NPC.lifeMax;
+            NPC.damage = ConfigRules.ScaleDamage(NPC.damage, damage);
+        }
+        Announce("Spawn");
+    }
+
     public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
     {
         bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[]
@@ -45,20 +65,23 @@ public abstract class EyeballBoss : ModNPC
     public override void AI()
     {
         NPC npc = NPC;
-        npc.TargetClosest(true);
-        Player player = Main.player[npc.target];
-        if (!player.active || player.dead || Vector2.Distance(player.Center, npc.Center) > 4500f)
+        int target = FindTarget(npc, BossCombat.MaxTargetDistance);
+        if (target < 0)
         {
             npc.velocity.Y -= 0.35f;
             npc.EncourageDespawn(10);
             return;
         }
+        npc.target = target;
+        Player player = Main.player[target];
 
-        bool enraged = BossCombat.IsEnraged(npc.life, npc.lifeMax);
+        bool enraged = BossCombat.IsEnraged(npc.life, npc.lifeMax, EnrageThreshold());
         int state = (int)npc.ai[0];
         float timer = npc.ai[1] + 1f;
         float shotTimer = npc.ai[2];
-        bool minionsSpawned = npc.ai[3] > 0.5f;
+        int flags = (int)npc.ai[3];
+        bool minionsSpawned = (flags & 1) != 0;
+        bool blinked = (flags & 2) != 0;
 
         Vector2 look = player.Center - npc.Center;
         if (look.LengthSquared() > 1f) npc.rotation = look.ToRotation();
@@ -66,7 +89,11 @@ public abstract class EyeballBoss : ModNPC
         if (BossCombat.ShouldSpawnMinions(enraged, minionsSpawned))
         {
             minionsSpawned = true;
-            if (Main.netMode != NetmodeID.MultiplayerClient) SpawnEnrageMinions();
+            if (Main.netMode != NetmodeID.MultiplayerClient)
+            {
+                SpawnEnrageMinions();
+                Announce("Enrage");
+            }
         }
 
         switch (state)
@@ -93,14 +120,27 @@ public abstract class EyeballBoss : ModNPC
                     Dust.NewDust(npc.position, npc.width, npc.height, DustID.Blood, 0f, 0f, 100, default, 1.2f);
                 }
                 break;
+            case BossCombat.BlinkState:
+                npc.velocity *= 0.8f;
+                break;
             default:
                 npc.velocity *= 0.94f;
                 break;
         }
 
         int next = BossCombat.NextState(state, (int)timer, enraged);
+        if (state == BossCombat.RecoverState && next == BossCombat.HoverState
+            && BossCombat.ShouldBlink(enraged, blinked, CanBlink))
+        {
+            next = BossCombat.BlinkState;
+        }
         if (next != state)
         {
+            if (state == BossCombat.BlinkState)
+            {
+                BlinkTo(npc, player);
+                blinked = true;
+            }
             state = next;
             timer = 0f;
             if (state == BossCombat.ChargeState)
@@ -134,7 +174,61 @@ public abstract class EyeballBoss : ModNPC
         npc.ai[0] = state;
         npc.ai[1] = timer;
         npc.ai[2] = shotTimer;
-        npc.ai[3] = minionsSpawned ? 1f : 0f;
+        npc.ai[3] = (minionsSpawned ? 1f : 0f) + (blinked ? 2f : 0f);
+    }
+
+    /// <summary>Index of the nearest living player within maxDistance, or -1 when none is in range.</summary>
+    public static int FindTarget(NPC npc, float maxDistance)
+    {
+        int best = -1;
+        float bestDistance = float.MaxValue;
+        for (int i = 0; i < Main.maxPlayers; i++)
+        {
+            Player candidate = Main.player[i];
+            float distance = Vector2.Distance(candidate.Center, npc.Center);
+            if (!BossCombat.IsTargetValid(candidate.active, candidate.dead, distance, maxDistance)) continue;
+            if (distance < bestDistance)
+            {
+                bestDistance = distance;
+                best = i;
+            }
+        }
+        return best;
+    }
+
+    static int EnrageThreshold()
+    {
+        EyeballConfig config = ModContent.GetInstance<EyeballConfig>();
+        return ConfigRules.ClampEnragePercent(config?.EnrageThresholdPercent ?? ConfigRules.DefaultEnragePercent);
+    }
+
+    void Announce(string suffix)
+    {
+        EyeballConfig config = ModContent.GetInstance<EyeballConfig>();
+        if (!(config?.EnableAnnouncements ?? true)) return;
+        if (Main.netMode == NetmodeID.MultiplayerClient) return;
+        string key = this.GetLocalizationKey(suffix);
+        var color = new Color(230, 90, 90);
+        if (Main.netMode == NetmodeID.Server)
+            ChatHelper.BroadcastChatMessage(NetworkText.FromKey(key), color);
+        else
+            Main.NewText(Language.GetTextValue(key), color);
+    }
+
+    void BlinkTo(NPC npc, Player player)
+    {
+        var point = BossCombat.BlinkPoint(player.Center.X, player.Center.Y, player.direction);
+        npc.position = new Vector2(point.X - npc.width / 2f, point.Y - npc.height / 2f);
+        npc.velocity = Vector2.Zero;
+        npc.netUpdate = true;
+        if (!Main.dedServ)
+        {
+            for (int i = 0; i < 24; i++)
+            {
+                Dust.NewDust(npc.position, npc.width, npc.height, DustID.PurpleTorch, 0f, 0f, 100, default, 1.4f);
+            }
+            SoundEngine.PlaySound(SoundID.Item8, npc.Center);
+        }
     }
 
     void Hover(NPC npc, Player player, bool enraged, float timer)
