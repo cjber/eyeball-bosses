@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../EyeballBosses/Common/BossCombat.cs" Link="BossCombat.cs" />
+    <Compile Include="../EyeballBosses/Common/PetMath.cs" Link="PetMath.cs" />
+    <Compile Include="../EyeballBosses/Common/LootRules.cs" Link="LootRules.cs" />
+  </ItemGroup>
+</Project>
