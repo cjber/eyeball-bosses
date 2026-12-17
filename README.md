@@ -39,14 +39,14 @@ In Normal mode it drops 1 to 2 Ocular Lens, 5 to 10 Lesser Healing Potions and a
 
 ### Eye Tyrant
 
-A hardmode boss. Craft a Prismatic Iris at a Mythril or Orichalcum Anvil from 1 Ocular Lens, 3 Souls of Sight and 5 Hallowed Bars, then use it. The boss fires aimed eye bolts and rings of homing bolts and charges. At low health it fires larger rings, spawns three Eyelings and blinks in front of you before each charge.
+A hardmode boss. Craft a Prismatic Iris at a Mythril or Orichalcum Anvil from 1 Ocular Lens, 3 Souls of Sight and 5 Hallowed Bars, then use it. The boss fires aimed eye bolts and rings of homing bolts and charges. At low health it fires larger rings, spawns three Eyelings and, once, blinks in front of you before its first charge after it enrages.
 
 In Normal mode it drops 2 to 3 Ocular Lens, 5 to 10 Greater Healing Potions and an Iris Staff (1 in 3 by default). In Expert and Master mode those drops come from its Treasure Bag, which also holds Tyrant's Gaze.
 
 ### Loot shared by both bosses
 
 - Trophy: 1 in 10 in every mode.
-- Mask: 1 in 7 in Normal mode.
+- Mask: 1 in 7 in every mode, from the Treasure Bag in Expert and Master mode.
 - Relic: always dropped in Master Mode.
 - Treasure Bag: dropped in Expert and Master mode. Both bosses are also listed in the Bestiary, and Boss Checklist shows them if it is installed.
 

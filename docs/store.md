@@ -30,14 +30,14 @@ The mod configuration screen.
 
 The Watchful Eye is a pre-hardmode boss. Craft a Watchful Lens at a Demon or Crimson Altar from 6 Lens and either 3 Rotten Chunks or 3 Vertebrae, then use it. The boss hovers above you, fires spreads of eye bolts and charges. Below 55% health it fires wider spreads plus a ring of bolts and spawns two Eyelings.
 
-The Eye Tyrant is a hardmode boss. Craft a Prismatic Iris at a Mythril or Orichalcum Anvil from 1 Ocular Lens, 3 Souls of Sight and 5 Hallowed Bars, then use it. It fires aimed eye bolts and rings of homing bolts and charges. At low health it fires larger rings, spawns three Eyelings and blinks in front of you before each charge.
+The Eye Tyrant is a hardmode boss. Craft a Prismatic Iris at a Mythril or Orichalcum Anvil from 1 Ocular Lens, 3 Souls of Sight and 5 Hallowed Bars, then use it. It fires aimed eye bolts and rings of homing bolts and charges. At low health it fires larger rings, spawns three Eyelings and, once, blinks in front of you before its first charge after it enrages.
 
 ## Loot
 
 - Watchful Eye, Normal mode: 1 to 2 Ocular Lens, 5 to 10 Lesser Healing Potions and a Tear Staff (1 in 3 by default).
 - Eye Tyrant, Normal mode: 2 to 3 Ocular Lens, 5 to 10 Greater Healing Potions and an Iris Staff (1 in 3 by default).
 - Expert and Master mode: the same drops come from each boss's Treasure Bag. The Watchful Eye bag also holds the Blink Charm and the Eye Tyrant bag holds Tyrant's Gaze.
-- Trophy: 1 in 10 in every mode. Mask: 1 in 7 in Normal mode. Relic: always dropped in Master Mode.
+- Trophy: 1 in 10 in every mode. Mask: 1 in 7 in every mode, from the Treasure Bag in Expert and Master mode. Relic: always dropped in Master Mode.
 - Tear Staff: magic staff, 26 damage, 8 mana, fires a Tear Bolt that pierces up to three enemies.
 - Iris Staff: magic staff, 66 damage, 14 mana, fires an Iris Orb that curves toward nearby enemies and pierces twice.
 - Blink Charm: after you are hit you stay protected for one second. It recharges ten seconds after it triggers.
