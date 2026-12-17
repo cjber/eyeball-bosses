@@ -179,7 +179,7 @@ while (( $(date +%s) < deadline )); do
   if grep -q 'EYEBALL_BOSSES_CAPTURE FAIL' "$clientlog" 2>/dev/null; then
     break
   fi
-  if grep -q 'Please ensure Steam is logged in and running\|Fatal Error' "$clientlog" 2>/dev/null; then
+  if grep -q 'Please ensure Steam is logged in and running\|Fatal Error\|Video Diver: offscreen' "$clientlog" 2>/dev/null; then
     break
   fi
   if ! kill -0 "$client_pid" 2>/dev/null; then
