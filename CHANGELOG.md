@@ -4,6 +4,8 @@ All notable changes to this project are documented here, in [Keep a Changelog](h
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-17
+
 ### Added
 
 - Server-side config for boss health and damage multipliers, the enrage threshold, staff drop odds, replacing the Wall of Flesh's Goat Skull with Wall's Gaze, and chat announcements.
