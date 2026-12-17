@@ -34,7 +34,7 @@ public class EyeballBossesCapture : ModSystem
 
     // Share of the frame height above the ground line, which leaves only a few daylit tiles below it.
     const float GroundLine = 0.86f;
-    const int ShotTimeout = 3600;
+    const int ShotTimeout = 1500;
 
     internal static bool Firing;
     internal static Vector2 AimPoint;
@@ -53,6 +53,7 @@ public class EyeballBossesCapture : ModSystem
     double timeOfDay;
     NPC boss;
     int enragedAt;
+    int unclear;
     Mod eyeballBosses;
 
     public override void Load()
@@ -138,7 +139,12 @@ public class EyeballBossesCapture : ModSystem
         if (ready)
             waitingForSave = true;
         else if (timer > ShotTimeout)
-            Fail($"{ShotFiles[shotIndex]} never reached a clean composition");
+        {
+            // Keep the frame and the remaining shots for review, and fail the run at the end.
+            Mod.Logger.Error($"{Prefix} UNCLEAR {ShotFiles[shotIndex]} never reached a clean composition");
+            unclear++;
+            waitingForSave = true;
+        }
     }
 
     void StartShot(int index)
@@ -179,8 +185,7 @@ public class EyeballBossesCapture : ModSystem
             case 3:
                 Wear(player, ItemID.MoltenHelmet, ItemID.MoltenBreastplate, ItemID.MoltenGreaves);
                 Frame(player, 3.4f, 20f);
-                int slime = NPC.NewNPC(new EntitySource_Misc("capture"), (int)player.Center.X + 130, groundY * 16 - 20, NPCID.BlueSlime);
-                Main.npc[slime].netUpdate = true;
+                NPC.NewNPC(new EntitySource_Misc("capture"), (int)player.Center.X + 90, groundY * 16 - 20, NPCID.BlueSlime);
                 break;
             default:
                 BuildTrophyRoom();
@@ -233,11 +238,11 @@ public class EyeballBossesCapture : ModSystem
         if (enragedAt == 0)
         {
             boss.life = boss.lifeMax;
-            // Enrage at the start of a hover, with the next volley due just after the Eyelings burst out.
+            // Enrage at the start of a hover, with the next volley due as the Eyelings burst out.
             if (timer < 60 || boss.ai[0] != 0f || boss.ai[1] > 90f || !BossComposed(player, 60f, 180f))
                 return false;
             enragedAt = timer;
-            boss.ai[2] = 30f;
+            boss.ai[2] = 50f;
         }
         else if (timer - enragedAt > 100)
         {
@@ -341,8 +346,12 @@ public class EyeballBossesCapture : ModSystem
         bool petOut = player.ownedProjectileCounts[eyeballBosses.Find<ModProjectile>("WallGazePet").Type] > 0;
         foreach (NPC npc in Main.npc)
         {
-            if (npc.active && npc.type == NPCID.BlueSlime)
-                return petOut && timer >= 150 && npc.velocity.Y == 0f;
+            if (!npc.active || npc.type != NPCID.BlueSlime)
+                continue;
+            // Hold the slime where it stands, so it cannot hop into the player.
+            npc.Center = new Vector2(player.Center.X + 90f, npc.Center.Y);
+            npc.ai[0] = -200f;
+            return petOut && timer >= 150 && npc.velocity.Y == 0f;
         }
         return false;
     }
@@ -350,7 +359,7 @@ public class EyeballBossesCapture : ModSystem
     void BuildTrophyRoom()
     {
         const int halfWidth = 24;
-        const int height = 14;
+        const int height = 12;
         int ceiling = groundY - height;
         for (int x = baseX - halfWidth; x <= baseX + halfWidth; x++)
         {
@@ -359,7 +368,7 @@ public class EyeballBossesCapture : ModSystem
                 Tile tile = Main.tile[x, y];
                 bool solid = y <= ceiling || y >= groundY;
                 tile.ClearEverything();
-                tile.WallType = WallID.Planked;
+                tile.WallType = WallID.Wood;
                 if (solid)
                 {
                     tile.HasTile = true;
@@ -378,8 +387,10 @@ public class EyeballBossesCapture : ModSystem
         {
             Place(TileID.Lamps, side * 10, groundY - 1);
             Place(TileID.Bookcases, side * 13, groundY - 1);
-            Place(TileID.Torches, side * 3, groundY - 7);
-            Place(TileID.Torches, side * 10, groundY - 8);
+            Place(TileID.Torches, side * 3, groundY - 5);
+            Place(TileID.Torches, side * 9, groundY - 8);
+            Place(TileID.Torches, side * 13, groundY - 7);
+            Place(TileID.Torches, side * 16, groundY - 5);
         }
     }
 
@@ -389,7 +400,10 @@ public class EyeballBossesCapture : ModSystem
             ? WorldGen.PlaceTile(baseX + offsetX, y, type, mute: true, forced: true)
             : WorldGen.PlaceObject(baseX + offsetX, y, type, mute: true);
         if (!placed)
-            Fail($"could not place tile {type} at offset {offsetX}");
+        {
+            Mod.Logger.Error($"{Prefix} UNCLEAR could not place tile {type} at offset {offsetX}");
+            unclear++;
+        }
     }
 
     NPC SpawnBoss(string name, int dx, int dy)
@@ -491,6 +505,11 @@ public class EyeballBossesCapture : ModSystem
         shotIndex = -1;
         if (++savedCount < ShotFiles.Length)
             return;
+        if (unclear > 0)
+        {
+            Fail($"{unclear} shots need attention");
+            return;
+        }
         done = true;
         Mod.Logger.Info($"{Prefix} DONE");
         Main.instance.Exit();

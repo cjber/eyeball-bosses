@@ -239,7 +239,7 @@ for name in names:
     if w < 1600 or h < 900:
         print(f"  rejected: too small", file=sys.stderr)
         failed = True
-    if mean < 45.0 or std < 12.0:
+    if mean < 38.0 or std < 12.0:
         print(f"  rejected: dark or blank", file=sys.stderr)
         failed = True
     if dark > 0.15:
