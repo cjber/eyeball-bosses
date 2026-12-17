@@ -2,5 +2,32 @@
   "name": "Eyeball Bosses",
   "summary": "Adds two eyeball bosses with Treasure Bags, trophies, relics, masks and Expert accessories, plus the Wall's Gaze eye pet that replaces the Master Mode Goat Skull.",
   "categories": ["Bosses", "Gameplay", "Items"],
-  "game_versions": ["1.4.4"]
+  "game_versions": ["1.4.4"],
+  "gallery": [
+    {
+      "file": "docs/screenshots/watchful-eye.png",
+      "title": "The Watchful Eye",
+      "description": "The Watchful Eye hovers above the player and fires a spread of eye bolts, while the player fights back with the Tear Staff it drops."
+    },
+    {
+      "file": "docs/screenshots/eye-tyrant.png",
+      "title": "The Eye Tyrant",
+      "description": "The hardmode Eye Tyrant after it enrages, with the Eyelings it has just spawned and a volley of eye bolts."
+    },
+    {
+      "file": "docs/screenshots/treasure-bags.png",
+      "title": "Treasure Bag loot",
+      "description": "Both Treasure Bags beside the staves, masks, lenses and Expert accessories that come out of them."
+    },
+    {
+      "file": "docs/screenshots/wall-gaze-pet.png",
+      "title": "The Wall's Gaze pet",
+      "description": "The Wall's Gaze pet hovers by the player's shoulder and watches a nearby slime."
+    },
+    {
+      "file": "docs/screenshots/trophies-and-relics.png",
+      "title": "Trophies and relics",
+      "description": "Both bosses' trophies and Master Mode relics in a furnished trophy room, with the player in the Watchful Eye Mask."
+    }
+  ]
 }

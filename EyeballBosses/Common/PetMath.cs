@@ -9,6 +9,7 @@ public static class PetMath
     public const int BlinkPeriodTicks = 190;
     public const float MaxPupilOffset = 4.5f;
     public const float MaxPupilRange = 720f;
+    public const float FullGazeDistance = 120f;
 
     public static bool IsBlinking(int tick)
     {
@@ -23,7 +24,7 @@ public static class PetMath
     }
 
     /// <summary>Pupil offset from the eye center toward a look target, clamped to the iris radius.</summary>
-    public static (float X, float Y) PupilOffset(float dx, float dy, float maxOffset = MaxPupilOffset, float range = MaxPupilRange)
+    public static (float X, float Y) PupilOffset(float dx, float dy, float maxOffset = MaxPupilOffset, float range = FullGazeDistance)
     {
         float distance = MathF.Sqrt(dx * dx + dy * dy);
         if (distance < 0.001f || maxOffset <= 0f || range <= 0f) return (0f, 0f);

@@ -86,25 +86,21 @@ public class WallGazePet : ModProjectile
         }
     }
 
+    // The sprite is larger than the hitbox, so vanilla drawing would put the eye off centre from its pupil.
     public override bool PreDraw(ref Color lightColor)
     {
-        if (PetMath.IsBlinking((int)Projectile.localAI[0]))
+        bool blinking = PetMath.IsBlinking((int)Projectile.localAI[0]);
+        Texture2D eye = TextureAssets.Projectile[Type].Value;
+        Vector2 center = Projectile.Center - Main.screenPosition;
+        Main.EntitySpriteDraw(
+            eye, center, null, lightColor, 0f, eye.Size() / 2f, new Vector2(1f, blinking ? 0.22f : 1f), SpriteEffects.None, 0f);
+        if (!blinking)
         {
-            Texture2D texture = TextureAssets.Projectile[Type].Value;
+            Texture2D pupil = ModContent.Request<Texture2D>(Texture + "Pupil", AssetRequestMode.ImmediateLoad).Value;
+            var offset = PetMath.PupilOffset(Projectile.localAI[1], Projectile.localAI[2]);
             Main.EntitySpriteDraw(
-                texture, Projectile.Center - Main.screenPosition, null, lightColor,
-                0f, texture.Size() / 2f, new Vector2(1f, 0.22f), SpriteEffects.None, 0f);
-            return false;
+                pupil, center + new Vector2(offset.X, offset.Y), null, Color.White, 0f, pupil.Size() / 2f, 1f, SpriteEffects.None, 0f);
         }
-        return true;
-    }
-
-    public override void PostDraw(Color lightColor)
-    {
-        if (PetMath.IsBlinking((int)Projectile.localAI[0])) return;
-        Texture2D pupil = ModContent.Request<Texture2D>(Texture + "Pupil", AssetRequestMode.ImmediateLoad).Value;
-        var offset = PetMath.PupilOffset(Projectile.localAI[1], Projectile.localAI[2]);
-        Vector2 position = Projectile.Center + new Vector2(offset.X, offset.Y) - Main.screenPosition;
-        Main.EntitySpriteDraw(pupil, position, null, Color.White, 0f, pupil.Size() / 2f, 1f, SpriteEffects.None, 0f);
+        return false;
     }
 }
