@@ -192,6 +192,9 @@ public class EyeballBossTestSystem : ModSystem
         Check("Eye Tyrant bag holds Tyrant's Gaze, mask and normal loot",
             tyrantBagLoot.IsSupersetOf(new[] { tyrantsGaze, tyrantMask, ocularLens, irisStaff, ItemID.GreaterHealingPotion }));
 
+        Check("the Goat Skull matcher recognises the vanilla Master Mode per-player drop",
+            EyeDropGlobalNPC.IsGoatMountRule(ItemDropRule.MasterModeDropOnAllPlayers(LootRules.GoatSkullItemId, 4))
+            && !EyeDropGlobalNPC.IsGoatMountRule(ItemDropRule.MasterModeDropOnAllPlayers(wallGaze, 4)));
         HashSet<int> wallDrops = NpcDrops(NPCID.WallofFlesh);
         Check("Wall of Flesh drops Wall's Gaze and no Goat Skull", wallDrops.Contains(wallGaze) && !wallDrops.Contains(LootRules.GoatSkullItemId));
 

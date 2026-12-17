@@ -23,7 +23,7 @@ public class EyeDropGlobalNPC : GlobalNPC
     }
 
     /// <summary>The vanilla Goat Skull is a MasterModeDropOnAllPlayers rule: a Master Mode switch around a per-player drop.</summary>
-    static bool IsGoatMountRule(IItemDropRule rule) => rule switch
+    internal static bool IsGoatMountRule(IItemDropRule rule) => rule switch
     {
         DropBasedOnMasterMode master => IsGoatMountRule(master.ruleForMasterMode),
         DropPerPlayerOnThePlayer perPlayer => LootRules.IsGoatMountRule(perPlayer.itemId),
