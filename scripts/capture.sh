@@ -10,9 +10,9 @@ if [[ ! -f $tml/tModLoader.dll ]]; then
   echo "tModLoader not found at $tml (set TML_DIR to your tModLoader install)" >&2
   exit 1
 fi
-if [[ ! -f dist/eyeball-bosses.tmod ]]; then
-  echo "dist/eyeball-bosses.tmod not found: run scripts/gate.sh first" >&2
-  exit 1
+# Never photograph a build older than the source.
+if [[ ! -f dist/eyeball-bosses.tmod || -n $(find EyeballBosses -type f -newer dist/eyeball-bosses.tmod -not -path '*/obj/*' -not -path '*/bin/*' -print -quit) ]]; then
+  bash scripts/gate.sh
 fi
 
 export LD_LIBRARY_PATH="$tml/Libraries/Native/Linux${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
@@ -39,44 +39,8 @@ steam_xvfb_pid=
 started_steam=0
 steam_pids_before=$save/steam-pids-before.txt
 ps -eo pid=,comm= | awk '$2 == "steam" || $2 == "steamwebhelper" { print $1 }' > "$steam_pids_before"
-if [[ ! -s $steam_pids_before ]]; then
-  started_steam=1
-  for n in $(seq 120 199); do
-    if [[ ! -e /tmp/.X11-unix/X$n ]]; then
-      steam_display=$n
-      break
-    fi
-  done
-  if [[ -z $steam_display ]]; then
-    echo "no free X display for Steam" >&2
-    exit 1
-  fi
-  Xvfb ":$steam_display" -screen 0 1024x768x24 -nolisten tcp > "$save/steam-xvfb.log" 2>&1 &
-  steam_xvfb_pid=$!
-  sleep 1
-  setsid env DISPLAY=":$steam_display" steam -silent -nobrowser -noreactlogin -nobootstrapupdate -skipinitialbootstrap \
-    > "$save/steam.log" 2>&1 &
-  deadline=$(($(date +%s) + 60))
-  while (( $(date +%s) < deadline )); do
-    if ps -eo comm= | grep -qx steamwebhelper; then
-      sleep 25
-      break
-    fi
-    sleep 1
-  done
-  if ! ps -eo comm= | grep -qx steamwebhelper; then
-    echo "temporary Steam did not start" >&2
-    tail -n 40 "$save/steam.log" >&2 || true
-    exit 1
-  fi
-fi
-
 genlog=$save/gen.log
 fifo=$save/gen.stdin
-mkfifo "$fifo"
-exec 3<>"$fifo"
-port=$((20000 + (RANDOM % 20000)))
-
 client_pid=
 cleanup() {
   set +e
@@ -115,7 +79,45 @@ cleanup() {
     fi
   fi
 }
-trap cleanup EXIT INT TERM
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+
+if [[ ! -s $steam_pids_before ]]; then
+  started_steam=1
+  for n in $(seq 120 199); do
+    if [[ ! -e /tmp/.X11-unix/X$n ]]; then
+      steam_display=$n
+      break
+    fi
+  done
+  if [[ -z $steam_display ]]; then
+    echo "no free X display for Steam" >&2
+    exit 1
+  fi
+  Xvfb ":$steam_display" -screen 0 1024x768x24 -nolisten tcp > "$save/steam-xvfb.log" 2>&1 &
+  steam_xvfb_pid=$!
+  sleep 1
+  setsid env DISPLAY=":$steam_display" steam -silent -nobrowser -noreactlogin -nobootstrapupdate -skipinitialbootstrap \
+    > "$save/steam.log" 2>&1 &
+  deadline=$(($(date +%s) + 60))
+  while (( $(date +%s) < deadline )); do
+    if ps -eo comm= | grep -qx steamwebhelper; then
+      sleep 25
+      break
+    fi
+    sleep 1
+  done
+  if ! ps -eo comm= | grep -qx steamwebhelper; then
+    echo "temporary Steam did not start" >&2
+    tail -n 40 "$save/steam.log" >&2 || true
+    exit 1
+  fi
+fi
+
+mkfifo "$fifo"
+exec 3<>"$fifo"
+port=$((20000 + (RANDOM % 20000)))
 
 ( cd "$tml" && exec env -u EYEBALL_BOSSES_CAPTURE -u EYEBALL_BOSSES_CAPTURE_DIR dotnet "$tml/tModLoader.dll" \
     -server -nosteam -tmlsavedirectory "$save" -modpath "$save/Mods" \

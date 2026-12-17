@@ -4,6 +4,10 @@ All notable changes to this project are documented here, in [Keep a Changelog](h
 
 ## [Unreleased]
 
+### Fixed
+
+- The Wall's Gaze pet's pupil now sits in the middle of its eye, and turns clearly towards nearby enemies.
+
 ## [1.2.0] - 2026-12-17
 
 ### Added

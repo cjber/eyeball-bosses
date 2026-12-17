@@ -35,6 +35,7 @@ public class EyeballBossesCapture : ModSystem
     // Share of the frame height above the ground line, which leaves only a few daylit tiles below it.
     const float GroundLine = 0.86f;
     const int ShotTimeout = 1500;
+    const int BagLootTypes = 7;
 
     internal static bool Firing;
     internal static Vector2 AimPoint;
@@ -141,8 +142,7 @@ public class EyeballBossesCapture : ModSystem
         else if (timer > ShotTimeout)
         {
             // Keep the frame and the remaining shots for review, and fail the run at the end.
-            Mod.Logger.Error($"{Prefix} UNCLEAR {ShotFiles[shotIndex]} never reached a clean composition");
-            unclear++;
+            Unclear($"{ShotFiles[shotIndex]} never reached a clean composition");
             waitingForSave = true;
         }
     }
@@ -161,6 +161,7 @@ public class EyeballBossesCapture : ModSystem
         for (int i = 0; i < player.armor.Length; i++) player.armor[i].SetDefaults(ItemID.None);
         player.selectedItem = 0;
         player.direction = 1;
+        player.ClearBuff(eyeballBosses.Find<ModBuff>("WallGazeBuff").Type);
         ClearEntities();
 
         switch (index)
@@ -317,22 +318,24 @@ public class EyeballBossesCapture : ModSystem
     {
         Player player = Main.LocalPlayer;
         int[] bags = { ModItem("WatchfulEyeBag"), ModItem("EyeTyrantBag") };
-        for (int i = 0; i < 40; i++)
-            Main.ItemDropSolver.TryDropping(new DropAttemptInfo { player = player, IsExpertMode = true, rng = Main.rand, item = bags[i % 2] });
-        foreach (int bag in bags)
-            Item.NewItem(new EntitySource_Misc("capture"), player.Center, bag);
-
         var kept = new List<Item>();
-        foreach (Item item in Main.item)
+        foreach (int bag in bags)
+            kept.Add(Main.item[Item.NewItem(new EntitySource_Misc("capture"), player.Center, bag)]);
+        for (int i = 0; i < 400 && kept.Count < bags.Length + BagLootTypes; i++)
         {
-            if (!item.active)
-                continue;
-            if (item.ModItem?.Mod == eyeballBosses && !kept.Exists(other => other.type == item.type))
-                kept.Add(item);
-            else
-                item.active = false;
+            Main.ItemDropSolver.TryDropping(new DropAttemptInfo { player = player, IsExpertMode = true, rng = Main.rand, item = bags[i % 2] });
+            foreach (Item item in Main.item)
+            {
+                if (!item.active || kept.Contains(item))
+                    continue;
+                if (item.ModItem?.Mod == eyeballBosses && !kept.Exists(other => other.type == item.type))
+                    kept.Add(item);
+                else
+                    item.active = false;
+            }
         }
-        kept.Sort((a, b) => Array.IndexOf(bags, b.type).CompareTo(Array.IndexOf(bags, a.type)));
+        if (kept.Count < bags.Length + BagLootTypes)
+            Unclear($"the bags dropped {kept.Count - bags.Length} of {BagLootTypes} mod items");
         for (int i = 0; i < kept.Count; i++)
         {
             kept[i].Bottom = new Vector2(player.Center.X + 52f + i * 38f, groundY * 16f - 48f);
@@ -400,10 +403,13 @@ public class EyeballBossesCapture : ModSystem
             ? WorldGen.PlaceTile(baseX + offsetX, y, type, mute: true, forced: true)
             : WorldGen.PlaceObject(baseX + offsetX, y, type, mute: true);
         if (!placed)
-        {
-            Mod.Logger.Error($"{Prefix} UNCLEAR could not place tile {type} at offset {offsetX}");
-            unclear++;
-        }
+            Unclear($"could not place tile {type} at offset {offsetX}");
+    }
+
+    void Unclear(string problem)
+    {
+        Mod.Logger.Error($"{Prefix} UNCLEAR {problem}");
+        unclear++;
     }
 
     NPC SpawnBoss(string name, int dx, int dy)
