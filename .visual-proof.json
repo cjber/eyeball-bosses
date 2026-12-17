@@ -1,0 +1,110 @@
+{
+  "schema": "mod-visual-proof/1",
+  "standard": "mod-look/1",
+  "input_digest": "de4582bdbe49fa548fb1487643086f980a1213bd78a16de1ab0b8d6bde65e88b",
+  "source_commit": "62d782a5c247a26b4d6936b0045852aa467983b4",
+  "capture": {
+    "script": "scripts/capture.sh",
+    "where": "local",
+    "finished_at": "2026-12-17T19:38:33Z"
+  },
+  "review": {
+    "reviewer": "model:claude-opus-5-5",
+    "reviewed_at": "2026-12-17T19:38:47Z",
+    "coverage": {
+      "verdict": "pass",
+      "note": "Both bosses, their loot, the pet, and the trophies, relics and mask each have one image; no two show the same thing."
+    }
+  },
+  "images": [
+    {
+      "path": "docs/screenshots/eye-tyrant.png",
+      "kind": "capture",
+      "sha256": "de9aa7de6cd0d155fb57b3b781fb25fd3f5483b98c185d528c62623f438bd122",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Dusk scene but the purple boss stands out; Eyelings and bolts are visible, the player is dark yet readable."
+    },
+    {
+      "path": "docs/screenshots/treasure-bags.png",
+      "kind": "capture",
+      "sha256": "4ca253017e6e19c8651d3db16e81f5694d91fedc2f055d40cf99425bd74bf8b7",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Both bags and seven drops in one row on the grass, evenly spaced, each recognisable."
+    },
+    {
+      "path": "docs/screenshots/trophies-and-relics.png",
+      "kind": "capture",
+      "sha256": "82f64a2efd41713a2e41e54ed3f6744686cc0e14258ac6f6b337a5d445ccb9af",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Two trophies, two relics and the mask in a lit wooden room. The roof edge at the top is dim, the subjects are bright."
+    },
+    {
+      "path": "docs/screenshots/wall-gaze-pet.png",
+      "kind": "capture",
+      "sha256": "c070f62a21b6cf60577f2b241c5e21fdb891f4cc9fa061cdc4835fb9fbdbaed4",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "The pet floats beside the player with its pupil turned to the blue slime on the right."
+    },
+    {
+      "path": "docs/screenshots/watchful-eye.png",
+      "kind": "capture",
+      "sha256": "e3de8fbe94a0adf626cf22caebc71a947bf8e04b0f01bfac727cf0f4a141c2b7",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Daylight forest; the boss is large and clear, three eye bolts head for the player, who answers with the Tear Staff. No UI, cursor or text."
+    },
+    {
+      "path": "media/icon-400.png",
+      "kind": "icon",
+      "sha256": "5726f323f57b1ec83606a0b9c5ea92fdb0aec17a5dca6acb06e14db1a0046353",
+      "checks": {
+        "LOOK-10": "pass"
+      },
+      "note": "One amber pixel-art eye on a plain dark ground, readable at 64 px."
+    }
+  ]
+}
