@@ -15,16 +15,18 @@ public class EyeDropGlobalNPC : GlobalNPC
     {
         if (npc.type != NPCID.WallofFlesh) return;
         EyeballConfig config = ModContent.GetInstance<EyeballConfig>();
-        bool replaceGoat = LootRules.ShouldRemoveGoatMount(config?.ReplaceGoatMount ?? true);
-        if (replaceGoat) npcLoot.RemoveWhere(IsGoatMountRule);
+        if (config?.ReplaceGoatMount ?? true)
+            npcLoot.RemoveWhere(IsGoatMountRule);
         npcLoot.Add(ItemDropRule.MasterModeDropOnAllPlayers(
             ModContent.ItemType<WallGazeItem>(),
             LootRules.MasterPetDropDenominator));
     }
 
+    /// <summary>The vanilla Goat Skull is a MasterModeDropOnAllPlayers rule: a Master Mode switch around a per-player drop.</summary>
     static bool IsGoatMountRule(IItemDropRule rule) => rule switch
     {
         DropBasedOnMasterMode master => IsGoatMountRule(master.ruleForMasterMode),
+        DropPerPlayerOnThePlayer perPlayer => LootRules.IsGoatMountRule(perPlayer.itemId),
         CommonDrop drop => LootRules.IsGoatMountRule(drop.itemId),
         _ => false
     };

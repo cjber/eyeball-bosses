@@ -1,15 +1,20 @@
 using System;
+using System.Collections.Generic;
 using EyeballBosses.Common;
 using EyeballBosses.Content.Buffs;
 using EyeballBosses.Content.Config;
 using EyeballBosses.Content.Items;
 using EyeballBosses.Content.NPCs;
+using EyeballBosses.Content.Players;
 using EyeballBosses.Content.Projectiles;
+using EyeballBosses.Content.Tiles;
 using Terraria;
+using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.Config;
+using Terraria.ObjectData;
 
 namespace EyeballBosses.Content.Global;
 
@@ -134,8 +139,84 @@ public class EyeballBossTestSystem : ModSystem
             watchRecipes == 2 && watchChunks && watchVertebrae);
         Check("Prismatic Iris has its Mythril or Orichalcum Anvil recipe", prismaticRecipe);
 
+        int watchfulBag = ModContent.ItemType<WatchfulEyeBag>();
+        int tyrantBag = ModContent.ItemType<EyeTyrantBag>();
+        int blinkCharm = ModContent.ItemType<BlinkCharm>();
+        int tyrantsGaze = ModContent.ItemType<TyrantsGaze>();
+        int watchfulTrophy = ModContent.ItemType<WatchfulEyeTrophy>();
+        int tyrantTrophy = ModContent.ItemType<EyeTyrantTrophy>();
+        int watchfulRelic = ModContent.ItemType<WatchfulEyeRelic>();
+        int tyrantRelic = ModContent.ItemType<EyeTyrantRelic>();
+        int watchfulMask = ModContent.ItemType<WatchfulEyeMask>();
+        int tyrantMask = ModContent.ItemType<EyeTyrantMask>();
+
+        Check("loot items are registered",
+            watchfulBag > 0 && tyrantBag > 0 && blinkCharm > 0 && tyrantsGaze > 0 && watchfulTrophy > 0
+            && tyrantTrophy > 0 && watchfulRelic > 0 && tyrantRelic > 0 && watchfulMask > 0 && tyrantMask > 0);
+        Check("Treasure Bags are boss bags and only the Watchful Eye's is pre-Hardmode",
+            ItemID.Sets.BossBag[watchfulBag] && ItemID.Sets.BossBag[tyrantBag]
+            && ItemID.Sets.PreHardmodeLikeBossBag[watchfulBag] && !ItemID.Sets.PreHardmodeLikeBossBag[tyrantBag]
+            && ContentSamples.ItemsByType[watchfulBag].expert && ContentSamples.ItemsByType[tyrantBag].expert);
+        Check("bosses can be summoned in multiplayer",
+            NPCID.Sets.MPAllowedEnemies[watchfulEye] && NPCID.Sets.MPAllowedEnemies[eyeTyrant]);
+        Check("Blink Charm and Tyrant's Gaze are expert accessories",
+            ContentSamples.ItemsByType[blinkCharm].accessory && ContentSamples.ItemsByType[blinkCharm].expert
+            && ContentSamples.ItemsByType[tyrantsGaze].accessory && ContentSamples.ItemsByType[tyrantsGaze].expert);
+        var wearer = new Player();
+        ContentSamples.ItemsByType[blinkCharm].ModItem.UpdateAccessory(wearer, false);
+        ContentSamples.ItemsByType[tyrantsGaze].ModItem.UpdateAccessory(wearer, false);
+        Check("wearing the accessories switches on their effects",
+            wearer.GetModPlayer<ExpertPlayer>().blinkCharm && wearer.GetModPlayer<ExpertPlayer>().tyrantsGaze);
+        Check("relics are Master Mode items and trophies are not",
+            ContentSamples.ItemsByType[watchfulRelic].master && ContentSamples.ItemsByType[tyrantRelic].master
+            && !ContentSamples.ItemsByType[watchfulTrophy].master && !ContentSamples.ItemsByType[tyrantTrophy].master);
+        Check("masks are vanity head items",
+            ContentSamples.ItemsByType[watchfulMask].vanity && ContentSamples.ItemsByType[watchfulMask].headSlot > 0
+            && ContentSamples.ItemsByType[tyrantMask].vanity && ContentSamples.ItemsByType[tyrantMask].headSlot > 0);
+        Check("trophies place 3x3 wall tiles",
+            PlacesTile(watchfulTrophy, 3, 3) && PlacesTile(tyrantTrophy, 3, 3));
+        Check("relics place 3x4 tiles", PlacesTile(watchfulRelic, 3, 4) && PlacesTile(tyrantRelic, 3, 4));
+
+        HashSet<int> watchfulDrops = NpcDrops(watchfulEye);
+        HashSet<int> tyrantDrops = NpcDrops(eyeTyrant);
+        Check("Watchful Eye drops its bag, trophy, relic, mask and normal loot",
+            watchfulDrops.IsSupersetOf(new[] { watchfulBag, watchfulTrophy, watchfulRelic, watchfulMask, ocularLens, tearStaff, ItemID.LesserHealingPotion }));
+        Check("Eye Tyrant drops its bag, trophy, relic, mask and normal loot",
+            tyrantDrops.IsSupersetOf(new[] { tyrantBag, tyrantTrophy, tyrantRelic, tyrantMask, ocularLens, irisStaff, ItemID.GreaterHealingPotion }));
+        Check("the expert accessories only come from the bags",
+            !watchfulDrops.Contains(blinkCharm) && !tyrantDrops.Contains(tyrantsGaze));
+        HashSet<int> watchfulBagLoot = DroppedItems(Main.ItemDropsDB.GetRulesForItemID(watchfulBag));
+        HashSet<int> tyrantBagLoot = DroppedItems(Main.ItemDropsDB.GetRulesForItemID(tyrantBag));
+        Check("Watchful Eye bag holds the Blink Charm, mask and normal loot",
+            watchfulBagLoot.IsSupersetOf(new[] { blinkCharm, watchfulMask, ocularLens, tearStaff, ItemID.LesserHealingPotion }));
+        Check("Eye Tyrant bag holds Tyrant's Gaze, mask and normal loot",
+            tyrantBagLoot.IsSupersetOf(new[] { tyrantsGaze, tyrantMask, ocularLens, irisStaff, ItemID.GreaterHealingPotion }));
+
+        HashSet<int> wallDrops = NpcDrops(NPCID.WallofFlesh);
+        Check("Wall of Flesh drops Wall's Gaze and no Goat Skull", wallDrops.Contains(wallGaze) && !wallDrops.Contains(LootRules.GoatSkullItemId));
+
+        Check("every boss and the Eyeling have a bestiary entry",
+            HasBestiaryInfo(watchfulEye) && HasBestiaryInfo(eyeTyrant) && HasBestiaryInfo(eyeling));
+
         string[] itemKeys =
         {
+            "Mods.EyeballBosses.Items.WatchfulEyeBag.DisplayName",
+            "Mods.EyeballBosses.Items.EyeTyrantBag.DisplayName",
+            "Mods.EyeballBosses.Items.BlinkCharm.DisplayName",
+            "Mods.EyeballBosses.Items.BlinkCharm.Tooltip",
+            "Mods.EyeballBosses.Items.TyrantsGaze.DisplayName",
+            "Mods.EyeballBosses.Items.TyrantsGaze.Tooltip",
+            "Mods.EyeballBosses.Items.WatchfulEyeTrophy.DisplayName",
+            "Mods.EyeballBosses.Items.EyeTyrantTrophy.DisplayName",
+            "Mods.EyeballBosses.Items.WatchfulEyeRelic.DisplayName",
+            "Mods.EyeballBosses.Items.EyeTyrantRelic.DisplayName",
+            "Mods.EyeballBosses.Items.WatchfulEyeMask.DisplayName",
+            "Mods.EyeballBosses.Items.EyeTyrantMask.DisplayName",
+            "Mods.EyeballBosses.NPCs.WatchfulEye.BossChecklistIntegration.SpawnInfo",
+            "Mods.EyeballBosses.NPCs.WatchfulEye.BossChecklistIntegration.DespawnMessage",
+            "Mods.EyeballBosses.NPCs.EyeTyrant.BossChecklistIntegration.SpawnInfo",
+            "Mods.EyeballBosses.NPCs.EyeTyrant.BossChecklistIntegration.DespawnMessage",
+            "Mods.EyeballBosses.NPCs.Eyeling.Bestiary",
             "Mods.EyeballBosses.Items.WatchfulLens.DisplayName",
             "Mods.EyeballBosses.Items.WatchfulLens.Tooltip",
             "Mods.EyeballBosses.Items.PrismaticIris.DisplayName",
@@ -196,6 +277,32 @@ public class EyeballBossTestSystem : ModSystem
             && config.EnableAnnouncements);
 
         Mod.Logger.Info($"{Prefix} DONE pass={passed} fail={failed}");
+    }
+
+    static bool PlacesTile(int itemType, int width, int height)
+    {
+        int tile = ContentSamples.ItemsByType[itemType].createTile;
+        TileObjectData data = tile > 0 ? TileObjectData.GetTileData(tile, 0) : null;
+        return data != null && data.Width == width && data.Height == height;
+    }
+
+    static HashSet<int> NpcDrops(int npcType) => DroppedItems(Main.ItemDropsDB.GetRulesForNPCID(npcType, false));
+
+    static HashSet<int> DroppedItems(List<IItemDropRule> rules)
+    {
+        var infos = new List<DropRateInfo>();
+        foreach (IItemDropRule rule in rules)
+            rule.ReportDroprates(infos, new DropRateInfoChainFeed(1f));
+        var items = new HashSet<int>();
+        foreach (DropRateInfo info in infos)
+            items.Add(info.itemId);
+        return items;
+    }
+
+    static bool HasBestiaryInfo(int npcType)
+    {
+        var entry = Main.BestiaryDB.FindEntryByNPCID(npcType);
+        return entry != null && entry.Info.Count > 0;
     }
 
     static bool HasIngredient(Recipe recipe, int itemType, int stack)

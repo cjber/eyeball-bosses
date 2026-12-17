@@ -112,9 +112,6 @@ public static class BossCombat
         return (MathF.Cos(next) * speed, MathF.Sin(next) * speed);
     }
 
-    /// <summary>Number of projectiles in a radial ring; the final piece is skipped when the ring is empty.</summary>
-    public static int RingCount(int ringSize) => Math.Max(ringSize, 0);
-
     public static float RingAngle(int index, int ringSize, float startAngle = 0f)
     {
         if (ringSize <= 0) return startAngle;

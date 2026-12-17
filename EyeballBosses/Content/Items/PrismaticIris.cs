@@ -30,8 +30,7 @@ public class PrismaticIris : ModItem
 
     public override bool? UseItem(Player player)
     {
-        if (player.whoAmI == Main.myPlayer)
-            NPC.SpawnOnPlayer(player.whoAmI, ModContent.NPCType<EyeTyrant>());
+        EyeballBoss.Summon(player, ModContent.NPCType<EyeTyrant>());
         return true;
     }
 

@@ -95,8 +95,6 @@ Check("turn leaves zero velocity alone", still.X == 0f && still.Y == 0f);
 var noTurn = BossCombat.TurnToward(3f, 4f, 0f, 1f, 0f);
 Check("zero max turn leaves velocity alone", noTurn.X == 3f && noTurn.Y == 4f);
 
-Check("ring count clamps negatives", BossCombat.RingCount(-3) == 0);
-Check("ring count pads zero", BossCombat.RingCount(8) == 8);
 CheckFloat("first ring projectile at start angle", BossCombat.RingAngle(0, 8, 1.25f), 1.25f);
 var ringStep = BossCombat.RingAngle(1, 8) - BossCombat.RingAngle(0, 8);
 CheckFloat("ring is evenly spaced", ringStep, MathF.PI / 4f);
@@ -141,9 +139,20 @@ Check("goat skull id matches vanilla 4795", LootRules.GoatSkullItemId == 4795);
 Check("other drops are untouched", !LootRules.IsGoatMountRule(4798));
 Check("zero is untouched", !LootRules.IsGoatMountRule(0));
 Check("vanilla pet drop denominator is 4", LootRules.MasterPetDropDenominator == 4);
-Check("pet drop chance is 25 percent", LootRules.MasterPetDropChancePercent() == 25);
-Check("replacement setting removes the Goat Skull", LootRules.ShouldRemoveGoatMount(true));
-Check("replacement setting off keeps the Goat Skull", !LootRules.ShouldRemoveGoatMount(false));
+Check("trophies drop at 1 in 10", LootRules.TrophyDropDenominator == 10);
+Check("masks drop at 1 in 7", LootRules.MaskDropDenominator == 7);
+
+// ExpertRules
+Check("blink charm lasts one second", ExpertRules.BlinkCharmImmuneTicks / ExpertRules.TicksPerSecond == 1);
+Check("blink charm recharges in ten seconds", ExpertRules.BlinkCharmCooldownTicks / ExpertRules.TicksPerSecond == 10);
+Check("tyrant's gaze reveals for six seconds", ExpertRules.TyrantsGazeRevealTicks / ExpertRules.TicksPerSecond == 6);
+Check("blink charm is ready at zero", ExpertRules.BlinkCharmReady(0));
+Check("blink charm is not ready while recharging", !ExpertRules.BlinkCharmReady(1));
+Check("blink charm lengthens a short hit protection", ExpertRules.BlinkCharmImmuneTime(40) == 60);
+Check("blink charm never shortens a longer protection", ExpertRules.BlinkCharmImmuneTime(90) == 90);
+Check("countdown steps by one tick", ExpertRules.CountDown(5) == 4);
+Check("countdown stops at zero", ExpertRules.CountDown(0) == 0 && ExpertRules.CountDown(-3) == 0);
+Check("reveal is active while ticks remain", ExpertRules.RevealActive(1) && !ExpertRules.RevealActive(0));
 
 // ConfigRules
 Check("default health multiplier is 1", ConfigRules.DefaultHealthMultiplier == 1f);
