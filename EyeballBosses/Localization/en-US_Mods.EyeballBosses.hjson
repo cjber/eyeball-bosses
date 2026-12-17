@@ -32,24 +32,95 @@ Items: {
 			'It never blinks first'
 			'''
 	}
+
+	WatchfulEyeBag: {
+		DisplayName: Watchful Eye Treasure Bag
+		Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+	}
+
+	EyeTyrantBag: {
+		DisplayName: Eye Tyrant Treasure Bag
+		Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+	}
+
+	BlinkCharm: {
+		DisplayName: Blink Charm
+		Tooltip:
+			'''
+			After you are hit, you stay protected for {0} second
+			Recharges {1} seconds after it triggers
+			'''
+	}
+
+	TyrantsGaze: {
+		DisplayName: Tyrant's Gaze
+		Tooltip:
+			'''
+			Increases defence by {0}
+			After you are hit, nearby enemies are revealed for {1} seconds
+			'''
+	}
+
+	WatchfulEyeTrophy: {
+		DisplayName: Watchful Eye Trophy
+		Tooltip: ""
+	}
+
+	EyeTyrantTrophy: {
+		DisplayName: Eye Tyrant Trophy
+		Tooltip: ""
+	}
+
+	WatchfulEyeRelic: {
+		DisplayName: Watchful Eye Relic
+		Tooltip: ""
+	}
+
+	EyeTyrantRelic: {
+		DisplayName: Eye Tyrant Relic
+		Tooltip: ""
+	}
+
+	WatchfulEyeMask: {
+		DisplayName: Watchful Eye Mask
+		Tooltip: ""
+	}
+
+	EyeTyrantMask: {
+		DisplayName: Eye Tyrant Mask
+		Tooltip: ""
+	}
 }
 
 NPCs: {
 	WatchfulEye: {
 		DisplayName: Watchful Eye
 		Bestiary: A lone eye that drifted free of the Wall of Flesh. It follows every move you make and charges when you look away.
-		Spawn: The Watchful Eye fixes its gaze on you!
-		Enrage: The Watchful Eye's gaze turns bloodshot!
+		Spawn: The Watchful Eye fixes its gaze on you.
+		Enrage: The Watchful Eye's gaze turns bloodshot.
+
+		BossChecklistIntegration: {
+			SpawnInfo: Use a Watchful Lens, made from 6 Lenses and 3 Rotten Chunks or Vertebrae at a Demon Altar or Crimson Altar. It can be summoned at any time.
+			DespawnMessage: The Watchful Eye loses interest and drifts away.
+		}
 	}
 
 	EyeTyrant: {
 		DisplayName: Eye Tyrant
 		Bestiary: Many eyes bound into one hungry tyrant. Its bolts hunt their mark and its brood never stops staring.
-		Spawn: The Eye Tyrant opens its many eyes!
-		Enrage: The Eye Tyrant's brood stirs!
+		Spawn: The Eye Tyrant opens its many eyes.
+		Enrage: The Eye Tyrant's brood stirs.
+
+		BossChecklistIntegration: {
+			SpawnInfo: Use a Prismatic Iris, made from an Ocular Lens, 3 Souls of Sight and 5 Hallowed Bars at a Mythril or Orichalcum Anvil.
+			DespawnMessage: The Eye Tyrant closes its many eyes and fades from view.
+		}
 	}
 
-	Eyeling.DisplayName: Eyeling
+	Eyeling: {
+		DisplayName: Eyeling
+		Bestiary: A small eye cut loose from a bigger one. It cannot hurt much alone, but it never stops following you.
+	}
 }
 
 Projectiles: {

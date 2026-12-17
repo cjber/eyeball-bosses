@@ -6,9 +6,11 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Remove="capture/**" />
     <Compile Include="../EyeballBosses/Common/BossCombat.cs" Link="BossCombat.cs" />
     <Compile Include="../EyeballBosses/Common/PetMath.cs" Link="PetMath.cs" />
     <Compile Include="../EyeballBosses/Common/LootRules.cs" Link="LootRules.cs" />
     <Compile Include="../EyeballBosses/Common/ConfigRules.cs" Link="ConfigRules.cs" />
+    <Compile Include="../EyeballBosses/Common/ExpertRules.cs" Link="ExpertRules.cs" />
   </ItemGroup>
 </Project>

@@ -3,6 +3,7 @@ using EyeballBosses.Common;
 using EyeballBosses.Content.Config;
 using EyeballBosses.Content.Items;
 using EyeballBosses.Content.Projectiles;
+using EyeballBosses.Content.Systems;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.GameContent.ItemDropRules;
@@ -60,12 +61,10 @@ public class EyeTyrant : EyeballBoss
         }
     }
 
-    public override void ModifyNPCLoot(NPCLoot npcLoot)
-    {
-        EyeballConfig config = ModContent.GetInstance<EyeballConfig>();
-        int staffChance = ConfigRules.ClampStaffDropDenominator(config?.StaffDropDenominator ?? ConfigRules.DefaultStaffDropDenominator);
-        npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<OcularLens>(), 1, 2, 3));
-        npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<IrisStaff>(), staffChance));
-        npcLoot.Add(ItemDropRule.Common(ItemID.GreaterHealingPotion, 1, 5, 10));
-    }
+    protected override int BagType => ModContent.ItemType<EyeTyrantBag>();
+    protected override int TrophyType => ModContent.ItemType<EyeTyrantTrophy>();
+    protected override int RelicType => ModContent.ItemType<EyeTyrantRelic>();
+    protected override int MaskType => ModContent.ItemType<EyeTyrantMask>();
+    protected override ref bool DownedFlag => ref DownedBossSystem.downedEyeTyrant;
+    protected override IItemDropRule[] CoreDrops() => BossDrops.EyeTyrant();
 }

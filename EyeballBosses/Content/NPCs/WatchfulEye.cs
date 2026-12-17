@@ -3,6 +3,7 @@ using EyeballBosses.Common;
 using EyeballBosses.Content.Config;
 using EyeballBosses.Content.Items;
 using EyeballBosses.Content.Projectiles;
+using EyeballBosses.Content.Systems;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.GameContent.ItemDropRules;
@@ -60,12 +61,10 @@ public class WatchfulEye : EyeballBoss
         }
     }
 
-    public override void ModifyNPCLoot(NPCLoot npcLoot)
-    {
-        EyeballConfig config = ModContent.GetInstance<EyeballConfig>();
-        int staffChance = ConfigRules.ClampStaffDropDenominator(config?.StaffDropDenominator ?? ConfigRules.DefaultStaffDropDenominator);
-        npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<OcularLens>(), 1, 1, 2));
-        npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<TearStaff>(), staffChance));
-        npcLoot.Add(ItemDropRule.Common(ItemID.LesserHealingPotion, 1, 5, 10));
-    }
+    protected override int BagType => ModContent.ItemType<WatchfulEyeBag>();
+    protected override int TrophyType => ModContent.ItemType<WatchfulEyeTrophy>();
+    protected override int RelicType => ModContent.ItemType<WatchfulEyeRelic>();
+    protected override int MaskType => ModContent.ItemType<WatchfulEyeMask>();
+    protected override ref bool DownedFlag => ref DownedBossSystem.downedWatchfulEye;
+    protected override IItemDropRule[] CoreDrops() => BossDrops.WatchfulEye();
 }

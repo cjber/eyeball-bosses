@@ -30,8 +30,7 @@ public class WatchfulLens : ModItem
 
     public override bool? UseItem(Player player)
     {
-        if (player.whoAmI == Main.myPlayer)
-            NPC.SpawnOnPlayer(player.whoAmI, ModContent.NPCType<WatchfulEye>());
+        EyeballBoss.Summon(player, ModContent.NPCType<WatchfulEye>());
         return true;
     }
 

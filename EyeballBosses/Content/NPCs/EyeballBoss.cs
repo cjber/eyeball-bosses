@@ -1,12 +1,14 @@
 using System;
 using EyeballBosses.Common;
 using EyeballBosses.Content.Config;
+using EyeballBosses.Content.Systems;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.Chat;
 using Terraria.DataStructures;
 using Terraria.GameContent.Bestiary;
+using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -23,13 +25,28 @@ public abstract class EyeballBoss : ModNPC
     protected abstract float ChargeSpeedNormal { get; }
     protected abstract float ChargeSpeedEnraged { get; }
     protected abstract int EnrageMinionCount { get; }
+    protected abstract int BagType { get; }
+    protected abstract int TrophyType { get; }
+    protected abstract int RelicType { get; }
+    protected abstract int MaskType { get; }
+    protected abstract ref bool DownedFlag { get; }
+    protected abstract IItemDropRule[] CoreDrops();
     protected virtual bool CanBlink => false;
     protected abstract void ConfigureStats();
     protected abstract void FireVolley(NPC npc, Player player, bool enraged);
 
+    public override void SetStaticDefaults()
+    {
+        // Without this the boss cannot be summoned by an item in multiplayer.
+        NPCID.Sets.MPAllowedEnemies[Type] = true;
+        NPCID.Sets.BossBestiaryPriority.Add(Type);
+        NPCID.Sets.NPCBestiaryDrawOffset[Type] = new NPCID.Sets.NPCBestiaryDrawModifiers { Velocity = 1f };
+    }
+
     public override void SetDefaults()
     {
         NPC.aiStyle = -1;
+        NPC.npcSlots = 10f;
         NPC.boss = true;
         NPC.noGravity = true;
         NPC.noTileCollide = true;
@@ -37,6 +54,37 @@ public abstract class EyeballBoss : ModNPC
         NPC.HitSound = SoundID.NPCHit1;
         NPC.DeathSound = SoundID.NPCDeath1;
         ConfigureStats();
+        NPC.SpawnWithHigherTime(30);
+    }
+
+    /// <summary>Spawns a boss on a player from a summon item, asking the server to when called on a client.</summary>
+    public static void Summon(Player player, int bossType)
+    {
+        if (player.whoAmI != Main.myPlayer)
+            return;
+        if (Main.netMode != NetmodeID.MultiplayerClient)
+            NPC.SpawnOnPlayer(player.whoAmI, bossType);
+        else
+            NetMessage.SendData(MessageID.SpawnBossUseLicenseStartEvent, number: player.whoAmI, number2: bossType);
+    }
+
+    public override void ModifyNPCLoot(NPCLoot npcLoot)
+    {
+        npcLoot.Add(ItemDropRule.Common(TrophyType, LootRules.TrophyDropDenominator));
+
+        var notExpert = new LeadingConditionRule(new Conditions.NotExpert());
+        notExpert.OnSuccess(ItemDropRule.Common(MaskType, LootRules.MaskDropDenominator));
+        foreach (IItemDropRule rule in CoreDrops())
+            notExpert.OnSuccess(rule);
+        npcLoot.Add(notExpert);
+
+        npcLoot.Add(ItemDropRule.BossBag(BagType));
+        npcLoot.Add(ItemDropRule.MasterModeCommonDrop(RelicType));
+    }
+
+    public override void OnKill()
+    {
+        NPC.SetEventFlagCleared(ref DownedFlag, -1);
     }
 
     public override void OnSpawn(IEntitySource source)

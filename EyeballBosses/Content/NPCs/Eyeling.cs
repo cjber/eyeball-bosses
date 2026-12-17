@@ -1,6 +1,7 @@
 using EyeballBosses.Common;
 using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.GameContent.Bestiary;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -12,6 +13,15 @@ public class Eyeling : ModNPC
     public override void SetStaticDefaults()
     {
         Main.npcFrameCount[Type] = 1;
+    }
+
+    public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
+    {
+        bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[]
+        {
+            BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.Surface,
+            new FlavorTextBestiaryInfoElement(this.GetLocalizationKey("Bestiary")),
+        });
     }
 
     public override void SetDefaults()
