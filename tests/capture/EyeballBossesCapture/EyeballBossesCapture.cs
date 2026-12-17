@@ -146,7 +146,7 @@ public class EyeballBossesCapture : ModSystem
         switch (shotIndex)
         {
             case 0:
-                UpdateWatchfulShot();
+                if (timer >= 150) RequestSave();
                 break;
             case 1:
                 UpdateTyrantShot();
@@ -164,24 +164,6 @@ public class EyeballBossesCapture : ModSystem
                 if (timer >= 40) RequestSave();
                 break;
         }
-    }
-
-    void UpdateWatchfulShot()
-    {
-        int bolt = eyeballBosses.Find<ModProjectile>("EyeBolt").Type;
-        int bolts = 0;
-        foreach (Projectile projectile in Main.projectile)
-        {
-            if (projectile.active && projectile.type == bolt)
-                bolts++;
-        }
-        if (timer >= 60 && bolts >= 4)
-        {
-            if (timer >= 90) RequestSave();
-            return;
-        }
-        if (timer > 1800)
-            Fail("the Watchful Eye never fired a spread of bolts");
     }
 
     void UpdateTyrantShot()

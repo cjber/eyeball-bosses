@@ -5,7 +5,7 @@ A [tModLoader](https://tmodloader.net) mod for Terraria 1.4.4 that adds two eyeb
 [![CI](https://github.com/cjber/eyeball-bosses/actions/workflows/ci.yml/badge.svg)](https://github.com/cjber/eyeball-bosses/actions/workflows/ci.yml)
 [![Release](https://github.com/cjber/eyeball-bosses/actions/workflows/release.yml/badge.svg)](https://github.com/cjber/eyeball-bosses/releases)
 
-![The Watchful Eye above the player, firing eye bolts](docs/screenshots/watchful-eye.png)
+![The Watchful Eye hovering above the player](docs/screenshots/watchful-eye.png)
 
 The Watchful Eye hovers over the player and fires spreads of eye bolts before it charges.
 

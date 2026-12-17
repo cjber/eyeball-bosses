@@ -2,7 +2,7 @@
 
 Eyeball Bosses adds two eyeball bosses to Terraria with the full set of boss loot: Treasure Bags, trophies, Master Mode relics, masks and two Expert accessories. In Master Mode the Wall of Flesh also drops a small eyeball pet in place of the Goat Skull.
 
-![The Watchful Eye above the player, firing eye bolts](https://raw.githubusercontent.com/cjber/eyeball-bosses/main/docs/screenshots/watchful-eye.png)
+![The Watchful Eye hovering above the player](https://raw.githubusercontent.com/cjber/eyeball-bosses/main/docs/screenshots/watchful-eye.png)
 
 The Watchful Eye hovers over the player and fires spreads of eye bolts before it charges.
 
