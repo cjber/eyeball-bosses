@@ -154,7 +154,7 @@ cp tests/capture/capture-config.json "$save/config.json"
 clientlog=$save/client.log
 export CAPTURE_SAVE="$save" CAPTURE_TML="$tml" CAPTURE_WORLD="EyeballBossesCapture"
 export EYEBALL_BOSSES_CAPTURE=1 EYEBALL_BOSSES_CAPTURE_DIR="$out"
-setsid xvfb-run -a -s "-screen 0 1600x900x24 -nolisten tcp" bash -c '
+setsid xvfb-run -a -n "$((300 + RANDOM % 600))" -s "-screen 0 1600x900x24 -nolisten tcp" bash -c '
   export HOME="$CAPTURE_SAVE/home"
   export XDG_DATA_HOME="$CAPTURE_SAVE/home/.local/share"
   export XDG_CONFIG_HOME="$CAPTURE_SAVE/home/.config"
