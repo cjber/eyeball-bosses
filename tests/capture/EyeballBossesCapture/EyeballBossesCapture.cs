@@ -1,18 +1,15 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Reflection;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.GameContent.ItemDropRules;
-using Terraria.GameInput;
+using Terraria.Graphics;
 using Terraria.ID;
 using Terraria.IO;
 using Terraria.ModLoader;
-using Terraria.ModLoader.Config;
-using Terraria.UI;
 
 namespace EyeballBossesCapture;
 
@@ -31,10 +28,16 @@ public class EyeballBossesCapture : ModSystem
         "watchful-eye.png",
         "eye-tyrant.png",
         "treasure-bags.png",
-        "trophies-and-relics.png",
         "wall-gaze-pet.png",
-        "config.png",
+        "trophies-and-relics.png",
     };
+
+    // Share of the frame height above the ground line, which leaves only a few daylit tiles below it.
+    const float GroundLine = 0.86f;
+    const int ShotTimeout = 3600;
+
+    internal static bool Firing;
+    internal static Vector2 AimPoint;
 
     bool active;
     bool done;
@@ -43,31 +46,14 @@ public class EyeballBossesCapture : ModSystem
     int savedCount;
     int timer;
     bool waitingForSave;
-    int configFrames;
-    const int ConfigShot = 5;
-    string pendingFile = "";
     int baseX;
     int groundY;
     Vector2 cameraFocus;
-    bool hasCameraFocus;
-    Vector2 playerSpot;
-    bool pinPlayer;
     float zoom = 2f;
+    double timeOfDay;
+    NPC boss;
+    int enragedAt;
     Mod eyeballBosses;
-
-    struct SavedTile
-    {
-        public bool HasTile;
-        public ushort Type;
-        public short FrameX;
-        public short FrameY;
-        public ushort Wall;
-        public int WallFrameX;
-        public int WallFrameY;
-        public byte BlockType;
-    }
-
-    readonly Dictionary<(int X, int Y), SavedTile> snapshot = new();
 
     public override void Load()
     {
@@ -107,436 +93,407 @@ public class EyeballBossesCapture : ModSystem
     {
         if (!active || Main.dedServ)
             return;
-        done = false;
-        savedCount = 0;
-        shotIndex = -1;
-        timer = 0;
-        waitingForSave = false;
-        hasCameraFocus = false;
         eyeballBosses = ModLoader.GetMod("EyeballBosses");
-        baseX = Main.spawnTileX;
-        groundY = FindGroundY(baseX);
-        TakeSnapshot();
+        FindForestSite();
         Mod.Logger.Info($"{Prefix} base=({baseX},{groundY})");
     }
 
+    bool Staging => active && !done && !Main.dedServ && !Main.gameMenu && shotIndex >= 0;
+
     public override void ModifyScreenPosition()
     {
-        if (!active || done || Main.dedServ || Main.gameMenu || !hasCameraFocus)
-            return;
         // The game zooms about the screen centre, so the unzoomed view is centred on the focus.
-        Main.screenPosition = cameraFocus - new Vector2(Main.screenWidth / 2f, Main.screenHeight / 2f);
+        if (Staging)
+            Main.screenPosition = (cameraFocus - new Vector2(Main.screenWidth, Main.screenHeight) / 2f).Floor();
+    }
+
+    public override void ModifyTransformMatrix(ref SpriteViewMatrix transform)
+    {
+        if (Staging)
+            transform.Zoom = new Vector2(zoom);
     }
 
     public override void PostUpdateEverything()
     {
-        if (!active || done || Main.dedServ || Main.gameMenu)
+        if (!active || done || Main.dedServ || Main.gameMenu || waitingForSave)
             return;
         Player player = Main.LocalPlayer;
         if (player == null || !player.active)
             return;
         if (shotIndex < 0)
         {
-            if (savedCount < ShotFiles.Length)
-                StartShot(savedCount);
+            StartShot(savedCount);
             return;
         }
         Ambient(player);
         timer++;
-        switch (shotIndex)
+        bool ready = shotIndex switch
         {
-            case 0:
-                if (timer >= 150) RequestSave();
-                break;
-            case 1:
-                UpdateTyrantShot();
-                break;
-            case 2:
-                UpdateBagShot(player);
-                break;
-            case 3:
-                if (timer >= 60) RequestSave();
-                break;
-            case 4:
-                UpdatePetShot(player);
-                break;
-            default:
-                if (timer >= 40) RequestSave();
-                break;
-        }
-    }
-
-    void UpdateTyrantShot()
-    {
-        int eyeling = eyeballBosses.Find<ModNPC>("Eyeling").Type;
-        if (timer >= 60 && NPC.CountNPCS(eyeling) >= 2)
-        {
-            if (timer >= 120) RequestSave();
-            return;
-        }
-        if (timer > 1800)
-            Fail("the Eye Tyrant never enraged and spawned Eyelings");
-    }
-
-    void UpdateBagShot(Player player)
-    {
-        if (timer == 5)
-        {
-            foreach (string bag in new[] { "WatchfulEyeBag", "WatchfulEyeBag", "WatchfulEyeBag", "EyeTyrantBag", "EyeTyrantBag", "EyeTyrantBag" })
-                OpenBag(player, eyeballBosses.Find<ModItem>(bag).Type);
-        }
-        foreach (Item item in Main.item)
-        {
-            if (item.active)
-                item.noGrabDelay = 60;
-        }
-        if (timer >= 150) RequestSave();
-    }
-
-    void UpdatePetShot(Player player)
-    {
-        int petType = eyeballBosses.Find<ModProjectile>("WallGazePet").Type;
-        int petBuff = eyeballBosses.Find<ModBuff>("WallGazeBuff").Type;
-        player.AddBuff(petBuff, 3600);
-        if (timer >= 150)
-        {
-            if (player.ownedProjectileCounts[petType] < 1)
-                Fail("Wall's Gaze pet did not spawn");
-            else
-                RequestSave();
-        }
-    }
-
-    static void OpenBag(Player player, int bagType)
-    {
-        DropAttemptInfo info = default;
-        info.player = player;
-        info.IsExpertMode = true;
-        info.IsMasterMode = false;
-        info.IsInSimulation = false;
-        info.rng = Main.rand;
-        info.item = bagType;
-        Main.ItemDropSolver.TryDropping(info);
-    }
-
-    void RequestSave()
-    {
-        waitingForSave = true;
-        pendingFile = ShotFiles[shotIndex];
-    }
-
-    void OnPostDraw(GameTime gameTime)
-    {
-        if (!active || done || Main.dedServ)
-            return;
-        // The game is paused while the config screen is open, so updates stop and drawing alone counts the frames.
-        if (shotIndex == ConfigShot && !waitingForSave && ++configFrames >= 90)
-            RequestSave();
-        if (!waitingForSave)
-            return;
-        waitingForSave = false;
-        try
-        {
-            SaveScreenshot(Path.Combine(captureDir, pendingFile));
-        }
-        catch (Exception exception)
-        {
-            Fail($"could not save {pendingFile}: {exception}");
-            return;
-        }
-        Mod.Logger.Info($"{Prefix} SAVED {pendingFile}");
-        savedCount++;
-        shotIndex = -1;
-        timer = 0;
-        if (savedCount >= ShotFiles.Length)
-        {
-            done = true;
-            Mod.Logger.Info($"{Prefix} DONE");
-            Main.instance.Exit();
-        }
+            0 => WatchfulEyeReady(player),
+            1 => EyeTyrantReady(player),
+            2 => LootReady(),
+            3 => PetReady(player),
+            _ => timer >= 90,
+        };
+        if (ready)
+            waitingForSave = true;
+        else if (timer > ShotTimeout)
+            Fail($"{ShotFiles[shotIndex]} never reached a clean composition");
     }
 
     void StartShot(int index)
     {
         shotIndex = index;
         timer = 0;
-        configFrames = 0;
-        waitingForSave = false;
-        pinPlayer = true;
-        zoom = 2f;
-        IngameFancyUI.Close();
-        RestoreSnapshot();
-        KillAllEntities();
-        Main.chatMonitor.Clear();
-        InGameNotificationsTracker.Clear();
+        Firing = false;
+        boss = null;
+        timeOfDay = 16200.0;
+        Main.hideUI = true;
         Main.playerInventory = false;
-        Main.HoverItem = new Item();
-        Main.hoverItemName = "";
-        Main.mouseText = false;
-
         Player player = Main.LocalPlayer;
-        ClearPlayer(player);
-        BuildPad(baseX - 30, baseX + 30);
-        playerSpot = new Vector2(baseX * 16f, groundY * 16f - player.height);
-        player.position = playerSpot;
-        cameraFocus = playerSpot + new Vector2(player.width / 2f, -60f);
+        for (int i = 0; i < player.inventory.Length; i++) player.inventory[i].SetDefaults(ItemID.None);
+        for (int i = 0; i < player.armor.Length; i++) player.armor[i].SetDefaults(ItemID.None);
+        player.selectedItem = 0;
+        player.direction = 1;
+        ClearEntities();
 
         switch (index)
         {
             case 0:
-                zoom = 1.5f;
-                cameraFocus += new Vector2(0f, -70f);
-                SpawnBoss("WatchfulEye", 0, -150);
+                Wear(player, ItemID.GoldHelmet, ItemID.GoldChainmail, ItemID.GoldGreaves);
+                player.inventory[0].SetDefaults(ModItem("TearStaff"));
+                Frame(player, 2.4f, 60f);
+                boss = SpawnBoss("WatchfulEye", 100, -190);
                 break;
             case 1:
-                zoom = 1.2f;
-                cameraFocus += new Vector2(0f, -110f);
-                SpawnBoss("EyeTyrant", 0, -240, 0.4f);
+                timeOfDay = 49000.0;
+                Wear(player, ItemID.HallowedHeadgear, ItemID.HallowedPlateMail, ItemID.HallowedGreaves);
+                player.inventory[0].SetDefaults(ModItem("IrisStaff"));
+                Frame(player, 1.9f, 60f);
+                boss = SpawnBoss("EyeTyrant", 120, -220);
                 break;
             case 2:
-                cameraFocus += new Vector2(0f, -60f);
+                Wear(player, ItemID.GoldHelmet, ItemID.GoldChainmail, ItemID.GoldGreaves);
+                Frame(player, 3f, 180f);
                 break;
             case 3:
-                StageTrophies(player);
-                break;
-            case 4:
-                zoom = 3f;
-                cameraFocus += new Vector2(0f, -30f);
-                player.direction = 1;
+                Wear(player, ItemID.MoltenHelmet, ItemID.MoltenBreastplate, ItemID.MoltenGreaves);
+                Frame(player, 3.4f, 20f);
+                int slime = NPC.NewNPC(new EntitySource_Misc("capture"), (int)player.Center.X + 130, groundY * 16 - 20, NPCID.BlueSlime);
+                Main.npc[slime].netUpdate = true;
                 break;
             default:
-                Main.mouseX = 5;
-                Main.mouseY = Main.screenHeight - 5;
-                PlayerInput.MouseX = Main.mouseX;
-                PlayerInput.MouseY = Main.mouseY;
-                OpenConfig();
+                BuildTrophyRoom();
+                Wear(player, ItemID.None, ItemID.GoldChainmail, ItemID.GoldGreaves);
+                player.armor[10].SetDefaults(ModItem("WatchfulEyeMask"));
+                Frame(player, 3f, 0f);
                 break;
         }
-        hasCameraFocus = true;
-        Lighting.Clear();
         Mod.Logger.Info($"{Prefix} STAGED {ShotFiles[index]}");
     }
 
-    void SpawnBoss(string name, int dx, int dy, float lifeFraction = 1f)
+    /// <summary>Stands the player on the site and frames the shot so the ground sits low in the picture.</summary>
+    void Frame(Player player, float shotZoom, float focusOffsetX)
     {
-        int type = eyeballBosses.Find<ModNPC>(name).Type;
-        int index = NPC.NewNPC(new EntitySource_Misc("capture"), (int)(playerSpot.X + dx), (int)(playerSpot.Y + dy), type);
-        NPC npc = Main.npc[index];
-        npc.life = (int)(npc.lifeMax * lifeFraction);
-    }
-
-    void StageTrophies(Player player)
-    {
-        int left = baseX - 10;
-        int right = baseX + 10;
-        for (int x = left; x <= right; x++)
-        {
-            for (int y = groundY - 11; y < groundY; y++)
-            {
-                Tile tile = Main.tile[x, y];
-                tile.WallType = WallID.Wood;
-                WorldGen.SquareWallFrame(x, y);
-            }
-        }
-        foreach (int x in new[] { left + 1, baseX, right - 1 })
-            WorldGen.PlaceTile(x, groundY - 10, TileID.Torches, mute: true, forced: true);
-
-        PlaceTrophy("WatchfulEyeTrophyTile", baseX - 5, groundY - 7);
-        PlaceTrophy("EyeTyrantTrophyTile", baseX + 5, groundY - 7);
-        PlaceTrophy("WatchfulEyeRelicTile", baseX - 5, groundY - 1);
-        PlaceTrophy("EyeTyrantRelicTile", baseX + 5, groundY - 1);
-        player.armor[10].SetDefaults(eyeballBosses.Find<ModItem>("WatchfulEyeMask").Type);
-        zoom = 2f;
-        cameraFocus = new Vector2(baseX * 16f + 8f, (groundY - 7) * 16f);
-        player.position = new Vector2((baseX - 0.5f) * 16f, groundY * 16f - player.height);
-        playerSpot = player.position;
-    }
-
-    void PlaceTrophy(string tileName, int x, int y)
-    {
-        int type = eyeballBosses.Find<ModTile>(tileName).Type;
-        if (!WorldGen.PlaceObject(x, y, type, mute: true))
-            Fail($"could not place {tileName} at {x},{y}");
-    }
-
-    void OpenConfig()
-    {
-        try
-        {
-            ModConfig config = eyeballBosses.GetConfig("EyeballConfig");
-            Type uiInterface = typeof(Mod).Assembly.GetType("Terraria.ModLoader.UI.Interface");
-            object modConfig = uiInterface.GetField("modConfig", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public).GetValue(null);
-            MethodInfo setMod = modConfig.GetType().GetMethod("SetMod", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
-            var args = new object[setMod.GetParameters().Length];
-            args[0] = eyeballBosses;
-            args[1] = config;
-            for (int i = 2; i < args.Length; i++)
-                args[i] = setMod.GetParameters()[i].HasDefaultValue ? setMod.GetParameters()[i].DefaultValue : null;
-            setMod.Invoke(modConfig, args);
-            IngameFancyUI.OpenUIState((UIState)modConfig);
-        }
-        catch (Exception exception)
-        {
-            Fail($"could not open the config screen: {exception}");
-        }
+        zoom = shotZoom;
+        player.position = new Vector2(baseX * 16f + 8f - player.width / 2f, groundY * 16f - player.height);
+        player.velocity = Vector2.Zero;
+        player.fallStart = player.fallStart2 = (int)(player.position.Y / 16f);
+        cameraFocus = new Vector2(player.Center.X + focusOffsetX, groundY * 16f - (GroundLine - 0.5f) * Main.screenHeight / zoom);
     }
 
     void Ambient(Player player)
     {
         Main.dayTime = true;
-        Main.time = 16200.0;
-        Main.dayRate = 0.0;
+        Main.time = timeOfDay;
         Main.bloodMoon = false;
         Main.eclipse = false;
         if (Main.raining)
             Main.StopRain();
-        Main.GameZoomTarget = zoom;
-        if (shotIndex != 5)
-        {
-            Main.playerInventory = false;
-            Main.mouseX = 5;
-            Main.mouseY = Main.screenHeight - 5;
-            PlayerInput.MouseX = Main.mouseX;
-            PlayerInput.MouseY = Main.mouseY;
-        }
-        player.statLife = player.statLifeMax;
+        player.statLife = player.statLifeMax2;
+        player.statMana = player.statManaMax2;
         player.immune = true;
+        player.immuneNoBlink = true;
         player.immuneTime = 2;
-        if (pinPlayer && shotIndex != 4)
-        {
-            player.position = playerSpot;
-            player.velocity = Vector2.Zero;
-        }
-        InGameNotificationsTracker.Clear();
-        Main.chatMonitor.Clear();
-        if (shotIndex != 2)
-        {
-            foreach (Item item in Main.item)
-                item.active = false;
-        }
-        foreach (CombatText text in Main.combatText)
-            text.active = false;
     }
 
-    void KillAllEntities()
+    bool WatchfulEyeReady(Player player)
+    {
+        boss.life = boss.lifeMax;
+        Firing = true;
+        AimPoint = boss.Center;
+        return timer >= 60 && BossComposed(player, 80f, 150f) && ShotsClear(player, "EyeBolt", 3, 60f) && ShotsClear(player, "TearBolt", 1, 60f);
+    }
+
+    bool EyeTyrantReady(Player player)
+    {
+        int eyeling = eyeballBosses.Find<ModNPC>("Eyeling").Type;
+        Firing = true;
+        AimPoint = boss.Center;
+        if (enragedAt == 0)
+        {
+            boss.life = boss.lifeMax;
+            // Enrage at the start of a hover, with the next volley due just after the Eyelings burst out.
+            if (timer < 60 || boss.ai[0] != 0f || boss.ai[1] > 90f || !BossComposed(player, 60f, 180f))
+                return false;
+            enragedAt = timer;
+            boss.ai[2] = 30f;
+        }
+        else if (timer - enragedAt > 100)
+        {
+            enragedAt = 0;
+            boss.ai[3] = 0f;
+            foreach (NPC npc in Main.npc)
+            {
+                if (npc.type == eyeling)
+                    npc.active = false;
+            }
+            return false;
+        }
+        boss.life = (int)(boss.lifeMax * 0.4f);
+        int shown = 0;
+        foreach (NPC npc in Main.npc)
+        {
+            if (!npc.active || npc.type != eyeling)
+                continue;
+            npc.life = npc.lifeMax;
+            if (Vector2.Distance(npc.Center, player.Center) < 44f || Vector2.Distance(npc.Center, boss.Center) < 70f)
+                return false;
+            if (InFrame(npc.Center, 16f))
+                shown++;
+        }
+        return shown >= 2 && BossComposed(player, 40f, 200f) && ShotsClear(player, "EyeBolt", 4, 60f);
+    }
+
+    /// <summary>True when the boss hovers to the right of the player, clear of the frame edge.</summary>
+    bool BossComposed(Player player, float minOffset, float maxOffset)
+    {
+        float offset = boss.Center.X - player.Center.X;
+        return offset >= minOffset && offset <= maxOffset && InFrame(boss.Center, boss.height * 0.62f)
+            && player.Bottom.Y - boss.Bottom.Y > 80f;
+    }
+
+    /// <summary>True when enough projectiles of one kind are in frame and none covers the boss or the player.</summary>
+    bool ShotsClear(Player player, string name, int wanted, float bossRadius)
+    {
+        int type = eyeballBosses.Find<ModProjectile>(name).Type;
+        int shown = 0;
+        foreach (Projectile shot in Main.projectile)
+        {
+            if (!shot.active || shot.type != type || !InFrame(shot.Center, 0f))
+                continue;
+            if (Vector2.Distance(shot.Center, boss.Center) < bossRadius || Vector2.Distance(shot.Center, player.Center) < 32f)
+                return false;
+            shown++;
+        }
+        return shown >= wanted;
+    }
+
+    bool InFrame(Vector2 point, float margin)
+    {
+        Vector2 offset = point - cameraFocus;
+        return Math.Abs(offset.X) <= Main.screenWidth / 2f / zoom - margin && Math.Abs(offset.Y) <= Main.screenHeight / 2f / zoom - margin;
+    }
+
+    bool LootReady()
+    {
+        if (timer == 5)
+            LayOutLoot();
+        foreach (Item item in Main.item)
+        {
+            if (item.active)
+                item.noGrabDelay = 60;
+        }
+        return timer >= 150;
+    }
+
+    /// <summary>Opens real bags until every mod item has dropped, then spreads one of each beside the two bags.</summary>
+    void LayOutLoot()
+    {
+        Player player = Main.LocalPlayer;
+        int[] bags = { ModItem("WatchfulEyeBag"), ModItem("EyeTyrantBag") };
+        for (int i = 0; i < 40; i++)
+            Main.ItemDropSolver.TryDropping(new DropAttemptInfo { player = player, IsExpertMode = true, rng = Main.rand, item = bags[i % 2] });
+        foreach (int bag in bags)
+            Item.NewItem(new EntitySource_Misc("capture"), player.Center, bag);
+
+        var kept = new List<Item>();
+        foreach (Item item in Main.item)
+        {
+            if (!item.active)
+                continue;
+            if (item.ModItem?.Mod == eyeballBosses && !kept.Exists(other => other.type == item.type))
+                kept.Add(item);
+            else
+                item.active = false;
+        }
+        kept.Sort((a, b) => Array.IndexOf(bags, b.type).CompareTo(Array.IndexOf(bags, a.type)));
+        for (int i = 0; i < kept.Count; i++)
+        {
+            kept[i].Bottom = new Vector2(player.Center.X + 52f + i * 38f, groundY * 16f - 48f);
+            kept[i].velocity = Vector2.Zero;
+        }
+    }
+
+    bool PetReady(Player player)
+    {
+        player.AddBuff(eyeballBosses.Find<ModBuff>("WallGazeBuff").Type, 3600);
+        bool petOut = player.ownedProjectileCounts[eyeballBosses.Find<ModProjectile>("WallGazePet").Type] > 0;
+        foreach (NPC npc in Main.npc)
+        {
+            if (npc.active && npc.type == NPCID.BlueSlime)
+                return petOut && timer >= 150 && npc.velocity.Y == 0f;
+        }
+        return false;
+    }
+
+    void BuildTrophyRoom()
+    {
+        const int halfWidth = 24;
+        const int height = 14;
+        int ceiling = groundY - height;
+        for (int x = baseX - halfWidth; x <= baseX + halfWidth; x++)
+        {
+            for (int y = ceiling - 8; y <= groundY + 8; y++)
+            {
+                Tile tile = Main.tile[x, y];
+                bool solid = y <= ceiling || y >= groundY;
+                tile.ClearEverything();
+                tile.WallType = WallID.Planked;
+                if (solid)
+                {
+                    tile.HasTile = true;
+                    tile.TileType = y >= groundY ? TileID.GrayBrick : TileID.WoodBlock;
+                }
+            }
+        }
+        WorldGen.RangeFrame(baseX - halfWidth, ceiling - 8, baseX + halfWidth, groundY + 8);
+
+        Place(eyeballBosses.Find<ModTile>("WatchfulEyeTrophyTile").Type, -6, groundY - 8);
+        Place(eyeballBosses.Find<ModTile>("EyeTyrantTrophyTile").Type, 6, groundY - 8);
+        Place(eyeballBosses.Find<ModTile>("WatchfulEyeRelicTile").Type, -6, groundY - 1);
+        Place(eyeballBosses.Find<ModTile>("EyeTyrantRelicTile").Type, 6, groundY - 1);
+        Place(TileID.Chandeliers, 0, ceiling + 1);
+        foreach (int side in new[] { -1, 1 })
+        {
+            Place(TileID.Lamps, side * 10, groundY - 1);
+            Place(TileID.Bookcases, side * 13, groundY - 1);
+            Place(TileID.Torches, side * 3, groundY - 7);
+            Place(TileID.Torches, side * 10, groundY - 8);
+        }
+    }
+
+    void Place(int type, int offsetX, int y)
+    {
+        bool placed = type == TileID.Torches
+            ? WorldGen.PlaceTile(baseX + offsetX, y, type, mute: true, forced: true)
+            : WorldGen.PlaceObject(baseX + offsetX, y, type, mute: true);
+        if (!placed)
+            Fail($"could not place tile {type} at offset {offsetX}");
+    }
+
+    NPC SpawnBoss(string name, int dx, int dy)
+    {
+        Vector2 feet = Main.LocalPlayer.Bottom;
+        int index = NPC.NewNPC(new EntitySource_Misc("capture"), (int)feet.X + dx, (int)feet.Y + dy, eyeballBosses.Find<ModNPC>(name).Type);
+        return Main.npc[index];
+    }
+
+    int ModItem(string name) => eyeballBosses.Find<ModItem>(name).Type;
+
+    static void Wear(Player player, int helmet, int body, int legs)
+    {
+        player.armor[0].SetDefaults(helmet);
+        player.armor[1].SetDefaults(body);
+        player.armor[2].SetDefaults(legs);
+    }
+
+    static void ClearEntities()
     {
         foreach (NPC npc in Main.npc) npc.active = false;
         foreach (Item item in Main.item) item.active = false;
         foreach (Projectile projectile in Main.projectile) projectile.active = false;
-        foreach (PopupText text in Main.popupText) text.active = false;
+        foreach (Gore gore in Main.gore) gore.active = false;
+        foreach (Dust dust in Main.dust) dust.active = false;
     }
 
-    void ClearPlayer(Player player)
+    /// <summary>Picks the flattest stretch of natural, wooded grassland near spawn.</summary>
+    void FindForestSite()
     {
-        for (int i = 0; i < player.inventory.Length; i++) player.inventory[i].SetDefaults(ItemID.None);
-        for (int i = 0; i < player.armor.Length; i++) player.armor[i].SetDefaults(ItemID.None);
-        for (int i = 0; i < player.dye.Length; i++) player.dye[i].SetDefaults(ItemID.None);
-        for (int i = 0; i < player.miscEquips.Length; i++)
-        {
-            player.miscEquips[i].SetDefaults(ItemID.None);
-            player.miscDyes[i].SetDefaults(ItemID.None);
-        }
-        player.ClearBuff(eyeballBosses.Find<ModBuff>("WallGazeBuff").Type);
-        player.armor[0].SetDefaults(ItemID.SilverHelmet);
-        player.armor[1].SetDefaults(ItemID.SilverChainmail);
-        player.armor[2].SetDefaults(ItemID.SilverGreaves);
-        player.selectedItem = 0;
-        player.statLife = player.statLifeMax;
-        player.statMana = player.statManaMax;
-        player.velocity = Vector2.Zero;
-        player.fallStart = (int)(player.position.Y / 16f);
-        player.fallStart2 = player.fallStart;
-        player.direction = 1;
-    }
-
-    void TakeSnapshot()
-    {
-        int left = Math.Max(1, baseX - 40);
-        int right = Math.Min(Main.maxTilesX - 2, baseX + 40);
-        int top = Math.Max(1, groundY - 30);
-        int bottom = Math.Min(Main.maxTilesY - 2, groundY + 16);
-        snapshot.Clear();
+        const int reach = 26;
+        const int core = 14;
+        int left = Math.Max(200, Main.spawnTileX - 800);
+        int right = Math.Min(Main.maxTilesX - 200, Main.spawnTileX + 800);
+        var surface = new int[right - left + 1];
         for (int x = left; x <= right; x++)
+            surface[x - left] = GrassSurface(x);
+        int best = int.MinValue;
+        for (int x = left + reach; x <= right - reach; x++)
         {
-            for (int y = top; y <= bottom; y++)
+            int trees = 0;
+            int coreLow = int.MaxValue, coreHigh = 0, low = int.MaxValue, high = 0;
+            bool grass = true;
+            for (int dx = -reach; dx <= reach && grass; dx++)
             {
-                Tile tile = Main.tile[x, y];
-                snapshot[(x, y)] = new SavedTile
+                int y = surface[x + dx - left];
+                grass = y > 0;
+                low = Math.Min(low, y);
+                high = Math.Max(high, y);
+                if (Math.Abs(dx) <= core)
                 {
-                    HasTile = tile.HasTile,
-                    Type = tile.TileType,
-                    FrameX = tile.TileFrameX,
-                    FrameY = tile.TileFrameY,
-                    Wall = tile.WallType,
-                    WallFrameX = tile.WallFrameX,
-                    WallFrameY = tile.WallFrameY,
-                    BlockType = (byte)tile.BlockType,
-                };
+                    coreLow = Math.Min(coreLow, y);
+                    coreHigh = Math.Max(coreHigh, y);
+                }
+                if (grass && Main.tile[x + dx, y - 1].HasTile && Main.tile[x + dx, y - 1].TileType == TileID.Trees)
+                    trees++;
             }
+            int score = trees * 2 - (coreHigh - coreLow) * 6 - (high - low);
+            if (!grass || score <= best)
+                continue;
+            best = score;
+            baseX = x;
+            groundY = surface[x - left];
         }
+        if (best == int.MinValue)
+            Fail("no wooded grassland near spawn");
     }
 
-    void RestoreSnapshot()
+    /// <summary>The y of open-air grass in a column, or 0 when the surface there is anything else.</summary>
+    static int GrassSurface(int x)
     {
-        foreach (KeyValuePair<(int X, int Y), SavedTile> pair in snapshot)
-        {
-            Tile tile = Main.tile[pair.Key.X, pair.Key.Y];
-            SavedTile saved = pair.Value;
-            tile.HasTile = saved.HasTile;
-            tile.TileType = saved.Type;
-            tile.TileFrameX = saved.FrameX;
-            tile.TileFrameY = saved.FrameY;
-            tile.WallType = saved.Wall;
-            tile.WallFrameX = saved.WallFrameX;
-            tile.WallFrameY = saved.WallFrameY;
-            tile.BlockType = (BlockType)saved.BlockType;
-        }
-    }
-
-    static int FindGroundY(int x)
-    {
-        int start = Math.Clamp(Main.spawnTileY - 30, 20, Main.maxTilesY - 80);
-        for (int y = start; y < Main.maxTilesY - 30; y++)
+        for (int y = Main.spawnTileY - 60; y < Main.spawnTileY + 60; y++)
         {
             Tile tile = Main.tile[x, y];
-            if (tile.HasTile && Main.tileSolid[tile.TileType] && !Main.tileSolidTop[tile.TileType])
-                return y;
+            if (tile.LiquidAmount > 0 || tile.WallType != WallID.None)
+                return 0;
+            if (tile.HasTile && Main.tileSolid[tile.TileType])
+                return tile.TileType == TileID.Grass ? y : 0;
         }
-        return Math.Clamp(Main.spawnTileY, 60, Main.maxTilesY - 60);
+        return 0;
     }
 
-    void BuildPad(int left, int right)
+    void OnPostDraw(GameTime gameTime)
     {
-        for (int x = left; x <= right; x++)
+        if (!waitingForSave || done)
+            return;
+        string name = ShotFiles[shotIndex];
+        try
         {
-            for (int y = Math.Max(2, groundY - 40); y < groundY; y++)
-            {
-                Tile tile = Main.tile[x, y];
-                tile.HasTile = false;
-                tile.WallType = WallID.None;
-                tile.TileFrameX = 0;
-                tile.TileFrameY = 0;
-            }
-            SetTile(x, groundY, TileID.Grass);
-            for (int y = groundY + 1; y <= groundY + 3; y++)
-                SetTile(x, y, TileID.Dirt);
-            for (int y = groundY + 4; y <= groundY + 8; y++)
-                SetTile(x, y, TileID.Stone);
+            SaveScreenshot(Path.Combine(captureDir, name));
         }
-        for (int x = left; x <= right; x++)
+        catch (Exception exception)
         {
-            for (int y = groundY; y <= groundY + 8; y++)
-                WorldGen.SquareTileFrame(x, y, true);
+            Fail($"could not save {name}: {exception}");
+            return;
         }
-    }
-
-    static void SetTile(int x, int y, int type)
-    {
-        Tile tile = Main.tile[x, y];
-        tile.HasTile = true;
-        tile.TileType = (ushort)type;
-        tile.TileFrameX = 0;
-        tile.TileFrameY = 0;
+        Mod.Logger.Info($"{Prefix} SAVED {name}");
+        waitingForSave = false;
+        shotIndex = -1;
+        if (++savedCount < ShotFiles.Length)
+            return;
+        done = true;
+        Mod.Logger.Info($"{Prefix} DONE");
+        Main.instance.Exit();
     }
 
     void SaveScreenshot(string path)
@@ -557,5 +514,25 @@ public class EyeballBossesCapture : ModSystem
         Mod.Logger.Error($"{Prefix} FAIL {message}");
         done = true;
         Main.instance.Exit();
+    }
+}
+
+/// <summary>Holds down the use button with the cursor on the boss, as a player fighting it would.</summary>
+public class CapturePlayer : ModPlayer
+{
+    public override void SetControls()
+    {
+        if (EyeballBossesCapture.Firing)
+            Player.controlUseItem = true;
+    }
+
+    public override bool PreItemCheck()
+    {
+        if (EyeballBossesCapture.Firing)
+        {
+            Main.mouseX = (int)(EyeballBossesCapture.AimPoint.X - Main.screenPosition.X);
+            Main.mouseY = (int)(EyeballBossesCapture.AimPoint.Y - Main.screenPosition.Y);
+        }
+        return true;
     }
 }

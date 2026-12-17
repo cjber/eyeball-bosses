@@ -2,29 +2,25 @@
 
 Eyeball Bosses adds two eyeball bosses to Terraria with the full set of boss loot: Treasure Bags, trophies, Master Mode relics, masks and two Expert accessories. In Master Mode the Wall of Flesh also drops a small eyeball pet in place of the Goat Skull.
 
-![The Watchful Eye hovering above the player](https://raw.githubusercontent.com/cjber/eyeball-bosses/main/docs/screenshots/watchful-eye.png)
+![The Watchful Eye hovering above a player who fires the Tear Staff](https://raw.githubusercontent.com/cjber/eyeball-bosses/main/docs/screenshots/watchful-eye.png)
 
-The Watchful Eye hovers over the player and fires spreads of eye bolts before it charges.
+The Watchful Eye hovers above the player and fires a spread of eye bolts, while the player fights back with the Tear Staff it drops.
 
-![The enraged Eye Tyrant with two Eyelings and a ring of bolts](https://raw.githubusercontent.com/cjber/eyeball-bosses/main/docs/screenshots/eye-tyrant.png)
+![The enraged Eye Tyrant with its Eyelings and a volley of eye bolts](https://raw.githubusercontent.com/cjber/eyeball-bosses/main/docs/screenshots/eye-tyrant.png)
 
-The Eye Tyrant after it enrages, with the Eyelings it spawned.
+The hardmode Eye Tyrant after it enrages, with the Eyelings it has just spawned and a volley of eye bolts.
 
-![Items dropped from opened Watchful Eye and Eye Tyrant Treasure Bags](https://raw.githubusercontent.com/cjber/eyeball-bosses/main/docs/screenshots/treasure-bags.png)
+![Two Treasure Bags beside the items they contain](https://raw.githubusercontent.com/cjber/eyeball-bosses/main/docs/screenshots/treasure-bags.png)
 
-Items dropped by opening three Watchful Eye and three Eye Tyrant Treasure Bags.
+Both Treasure Bags beside the staves, masks, lenses and Expert accessories that come out of them.
 
-![Both bosses' trophies and relics on the wall of a wooden room](https://raw.githubusercontent.com/cjber/eyeball-bosses/main/docs/screenshots/trophies-and-relics.png)
+![The Wall's Gaze pet hovering beside the player](https://raw.githubusercontent.com/cjber/eyeball-bosses/main/docs/screenshots/wall-gaze-pet.png)
 
-Both trophies and both relics placed in a wooden room, with the player wearing the Watchful Eye Mask.
+The Wall's Gaze pet hovers by the player's shoulder and watches a nearby slime.
 
-![The Wall's Gaze pet floating beside the player](https://raw.githubusercontent.com/cjber/eyeball-bosses/main/docs/screenshots/wall-gaze-pet.png)
+![Both bosses' trophies and relics in a furnished room](https://raw.githubusercontent.com/cjber/eyeball-bosses/main/docs/screenshots/trophies-and-relics.png)
 
-The Wall's Gaze pet beside the player.
-
-![The Eyeball Bosses configuration screen](https://raw.githubusercontent.com/cjber/eyeball-bosses/main/docs/screenshots/config.png)
-
-The mod configuration screen.
+Both bosses' trophies and Master Mode relics in a furnished trophy room, with the player in the Watchful Eye Mask.
 
 ## The bosses
 

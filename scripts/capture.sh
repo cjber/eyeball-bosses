@@ -220,7 +220,7 @@ from PIL import Image, ImageStat
 
 out = Path(sys.argv[1])
 dest = Path("docs/screenshots")
-names = ["watchful-eye.png", "eye-tyrant.png", "treasure-bags.png", "trophies-and-relics.png", "wall-gaze-pet.png", "config.png"]
+names = ["watchful-eye.png", "eye-tyrant.png", "treasure-bags.png", "wall-gaze-pet.png", "trophies-and-relics.png"]
 failed = False
 for name in names:
     path = out / name
@@ -242,8 +242,8 @@ for name in names:
     if mean < 45.0 or std < 12.0:
         print(f"  rejected: dark or blank", file=sys.stderr)
         failed = True
-    if dark > 0.45:
-        print(f"  rejected: more than 45 percent dark pixels ({dark:.2f})", file=sys.stderr)
+    if dark > 0.15:
+        print(f"  rejected: more than 15 percent dark pixels ({dark:.2f})", file=sys.stderr)
         failed = True
 if failed:
     sys.exit(1)
