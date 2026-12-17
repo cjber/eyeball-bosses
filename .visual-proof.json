@@ -1,7 +1,7 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "de4582bdbe49fa548fb1487643086f980a1213bd78a16de1ab0b8d6bde65e88b",
+  "input_digest": "7be581cf66d524bae34842303c440722537dc3a82c2d6238df3cab6c138416da",
   "source_commit": "62d782a5c247a26b4d6936b0045852aa467983b4",
   "capture": {
     "script": "scripts/capture.sh",
@@ -10,7 +10,7 @@
   },
   "review": {
     "reviewer": "model:claude-opus-5-5",
-    "reviewed_at": "2026-12-17T19:38:47Z",
+    "reviewed_at": "2026-12-17T19:39:33Z",
     "coverage": {
       "verdict": "pass",
       "note": "Both bosses, their loot, the pet, and the trophies, relics and mask each have one image; no two show the same thing."
