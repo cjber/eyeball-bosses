@@ -22,7 +22,8 @@ out=$PWD/.cache/capture-out
 rm -rf "$save" "$out"
 mkdir -p "$save/Mods" "$save/Worlds" "$save/home/.steam" "$out"
 cp dist/eyeball-bosses.tmod "$save/Mods/EyeballBosses.tmod"
-dotnet build tests/capture/EyeballBossesCapture/EyeballBossesCapture.csproj \
+DOTNET_CLI_USE_MSBUILD_SERVER=0 dotnet build tests/capture/EyeballBossesCapture/EyeballBossesCapture.csproj \
+  -p:UseSharedCompilation=false -nodeReuse:false \
   -p:TmlDir="$tml" "-p:ExtraBuildModFlags=-tmlsavedirectory $save"
 if [[ ! -f $save/Mods/EyeballBossesCapture.tmod ]]; then
   echo "capture helper did not build into $save/Mods" >&2
