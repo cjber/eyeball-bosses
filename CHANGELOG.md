@@ -4,6 +4,19 @@ All notable changes to this project are documented here, in [Keep a Changelog](h
 
 ## [Unreleased]
 
+### Added
+
+- Treasure Bags for both bosses in Expert and Master mode. The Watchful Eye bag holds the new Blink Charm and the Eye Tyrant bag holds the new Tyrant's Gaze.
+- Trophies, Master Mode relics and masks for both bosses, with hand-drawn sprites.
+- Bestiary entries for both bosses and the Eyeling, and Boss Checklist support with downed tracking.
+- Both bosses can be summoned in multiplayer.
+- Screenshots are rebuilt by `scripts/capture.sh` from the real game, and the icon is a crop of the Watchful Eye sprite.
+
+### Fixed
+
+- Master Mode Wall of Flesh now drops Wall's Gaze instead of the Goat Skull. The Goat Skull rule was never matched, so both dropped.
+- Boss loot drops from the NPC only in Normal mode and comes from the Treasure Bag in Expert and Master mode.
+
 ## [1.1.0] - 2026-12-17
 
 ### Added

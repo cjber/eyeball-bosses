@@ -25,6 +25,3 @@ have no Terraria types so `tests/` can run without tModLoader.
 - `game-mod`
 - `terraria-mod`
 
-## Waivers
-
-- MOD-11: the screenshots are existing captures of the mod; there is no `scripts/capture.*` script in the repo.

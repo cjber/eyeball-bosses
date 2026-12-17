@@ -96,8 +96,8 @@ NPCs: {
 	WatchfulEye: {
 		DisplayName: Watchful Eye
 		Bestiary: A lone eye that drifted free of the Wall of Flesh. It follows every move you make and charges when you look away.
-		Spawn: The Watchful Eye fixes its gaze on you!
-		Enrage: The Watchful Eye's gaze turns bloodshot!
+		Spawn: The Watchful Eye fixes its gaze on you.
+		Enrage: The Watchful Eye's gaze turns bloodshot.
 
 		BossChecklistIntegration: {
 			SpawnInfo: Use a Watchful Lens, made from 6 Lenses and 3 Rotten Chunks or Vertebrae at a Demon Altar or Crimson Altar. It can be summoned at any time.
@@ -108,8 +108,8 @@ NPCs: {
 	EyeTyrant: {
 		DisplayName: Eye Tyrant
 		Bestiary: Many eyes bound into one hungry tyrant. Its bolts hunt their mark and its brood never stops staring.
-		Spawn: The Eye Tyrant opens its many eyes!
-		Enrage: The Eye Tyrant's brood stirs!
+		Spawn: The Eye Tyrant opens its many eyes.
+		Enrage: The Eye Tyrant's brood stirs.
 
 		BossChecklistIntegration: {
 			SpawnInfo: Use a Prismatic Iris, made from an Ocular Lens, 3 Souls of Sight and 5 Hallowed Bars at a Mythril or Orichalcum Anvil.
