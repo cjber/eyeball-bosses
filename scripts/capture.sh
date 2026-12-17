@@ -2,6 +2,7 @@
 # Rebuilds docs/screenshots from a fresh fixed-seed world with the mod and the test-only
 # capture helper loaded. Runs the tModLoader client on its own Xvfb display, never the user's.
 set -euo pipefail
+export SDL_AUDIODRIVER=dummy ALSOFT_DRIVERS=null # every game, server and Steam started here stays silent
 cd "$(dirname "$0")/.."
 export DOTNET_ROOT="${DOTNET_ROOT:-$HOME/.dotnet}"
 export PATH="$DOTNET_ROOT:$PATH"

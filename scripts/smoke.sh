@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Starts the headless tModLoader server on a fresh small world, waits for the mod load checks, then stops it.
 set -euo pipefail
+export SDL_AUDIODRIVER=dummy ALSOFT_DRIVERS=null # every game, server and Steam started here stays silent
 cd "$(dirname "$0")/.."
 export DOTNET_ROOT="${DOTNET_ROOT:-$HOME/.dotnet}"
 export PATH="$DOTNET_ROOT:$PATH"
