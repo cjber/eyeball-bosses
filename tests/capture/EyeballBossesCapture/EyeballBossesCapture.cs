@@ -43,6 +43,8 @@ public class EyeballBossesCapture : ModSystem
     int savedCount;
     int timer;
     bool waitingForSave;
+    int configFrames;
+    const int ConfigShot = 5;
     string pendingFile = "";
     int baseX;
     int groundY;
@@ -122,7 +124,8 @@ public class EyeballBossesCapture : ModSystem
     {
         if (!active || done || Main.dedServ || Main.gameMenu || !hasCameraFocus)
             return;
-        Main.screenPosition = cameraFocus - new Vector2(Main.screenWidth / 2f, Main.screenHeight / 2f) / Main.GameViewMatrix.Zoom.X;
+        // The game zooms about the screen centre, so the unzoomed view is centred on the focus.
+        Main.screenPosition = cameraFocus - new Vector2(Main.screenWidth / 2f, Main.screenHeight / 2f);
     }
 
     public override void PostUpdateEverything()
@@ -143,7 +146,7 @@ public class EyeballBossesCapture : ModSystem
         switch (shotIndex)
         {
             case 0:
-                if (timer >= 150) RequestSave();
+                UpdateWatchfulShot();
                 break;
             case 1:
                 UpdateTyrantShot();
@@ -161,6 +164,24 @@ public class EyeballBossesCapture : ModSystem
                 if (timer >= 40) RequestSave();
                 break;
         }
+    }
+
+    void UpdateWatchfulShot()
+    {
+        int bolt = eyeballBosses.Find<ModProjectile>("EyeBolt").Type;
+        int bolts = 0;
+        foreach (Projectile projectile in Main.projectile)
+        {
+            if (projectile.active && projectile.type == bolt)
+                bolts++;
+        }
+        if (timer >= 60 && bolts >= 4)
+        {
+            if (timer >= 90) RequestSave();
+            return;
+        }
+        if (timer > 1800)
+            Fail("the Watchful Eye never fired a spread of bolts");
     }
 
     void UpdateTyrantShot()
@@ -224,7 +245,12 @@ public class EyeballBossesCapture : ModSystem
 
     void OnPostDraw(GameTime gameTime)
     {
-        if (!active || done || Main.dedServ || !waitingForSave)
+        if (!active || done || Main.dedServ)
+            return;
+        // The game is paused while the config screen is open, so updates stop and drawing alone counts the frames.
+        if (shotIndex == ConfigShot && !waitingForSave && ++configFrames >= 90)
+            RequestSave();
+        if (!waitingForSave)
             return;
         waitingForSave = false;
         try
@@ -252,6 +278,7 @@ public class EyeballBossesCapture : ModSystem
     {
         shotIndex = index;
         timer = 0;
+        configFrames = 0;
         waitingForSave = false;
         pinPlayer = true;
         zoom = 2f;
@@ -285,15 +312,21 @@ public class EyeballBossesCapture : ModSystem
                 SpawnBoss("EyeTyrant", 0, -240, 0.4f);
                 break;
             case 2:
+                cameraFocus += new Vector2(0f, -60f);
                 break;
             case 3:
                 StageTrophies(player);
                 break;
             case 4:
                 zoom = 3f;
+                cameraFocus += new Vector2(0f, -30f);
                 player.direction = 1;
                 break;
             default:
+                Main.mouseX = 5;
+                Main.mouseY = Main.screenHeight - 5;
+                PlayerInput.MouseX = Main.mouseX;
+                PlayerInput.MouseY = Main.mouseY;
                 OpenConfig();
                 break;
         }
@@ -332,7 +365,7 @@ public class EyeballBossesCapture : ModSystem
         PlaceTrophy("EyeTyrantRelicTile", baseX + 5, groundY - 1);
         player.armor[10].SetDefaults(eyeballBosses.Find<ModItem>("WatchfulEyeMask").Type);
         zoom = 2f;
-        cameraFocus = new Vector2(baseX * 16f + 8f, (groundY - 5) * 16f);
+        cameraFocus = new Vector2(baseX * 16f + 8f, (groundY - 7) * 16f);
         player.position = new Vector2((baseX - 0.5f) * 16f, groundY * 16f - player.height);
         playerSpot = player.position;
     }
