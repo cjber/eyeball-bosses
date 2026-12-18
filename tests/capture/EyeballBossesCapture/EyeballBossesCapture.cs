@@ -194,8 +194,7 @@ public class EyeballBossesCapture : ModSystem
                 boss = SpawnBoss("EyeTyrant", 120, -220);
                 break;
             case 2:
-                night = true;
-                timeOfDay = 2500.0;
+                timeOfDay = 50800.0;
                 Wear(player, ItemID.GoldHelmet, ItemID.GoldChainmail, ItemID.GoldGreaves);
                 Frame(player, 3f, 130f, 0.9f);
                 LightCamp();
@@ -396,11 +395,8 @@ public class EyeballBossesCapture : ModSystem
             // Felling the trees behind the boss leaves gore and drops; keep them out of the sky.
             foreach (Gore gore in Main.gore)
                 gore.active = false;
-            if (shotIndex != 2)
-            {
-                foreach (Item item in Main.item)
-                    item.active = false;
-            }
+            foreach (Item item in Main.item)
+                item.active = false;
         }
         Main.dayTime = !night;
         Main.time = timeOfDay;
