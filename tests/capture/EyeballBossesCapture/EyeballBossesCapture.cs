@@ -30,13 +30,14 @@ public class EyeballBossesCapture : ModSystem
         "treasure-bags.png",
         "wall-gaze-pet.png",
         "eye-tyrant-night.png",
+        "summoner.png",
         "trophies-and-relics.png",
     };
 
     // Share of the frame height above the ground line, which leaves only a few daylit tiles below it.
     const float GroundLine = 0.86f;
     const int ShotTimeout = 1500;
-    const int BagLootTypes = 7;
+    const int BagLootTypes = 9;
 
     internal static bool Firing;
     internal static Vector2 AimPoint;
@@ -142,6 +143,7 @@ public class EyeballBossesCapture : ModSystem
             2 => LootReady(),
             3 => PetReady(player),
             4 => EnragedReady(player, 0.4f, 0, 40f, 240f, fight: true),
+            5 => SummonerReady(player),
             _ => timer >= 90,
         };
         if (ready)
@@ -190,16 +192,24 @@ public class EyeballBossesCapture : ModSystem
                 boss = SpawnBoss("EyeTyrant", 120, -220);
                 break;
             case 2:
+                night = true;
+                timeOfDay = 2500.0;
                 Wear(player, ItemID.GoldHelmet, ItemID.GoldChainmail, ItemID.GoldGreaves);
-                Frame(player, 3f, 180f);
+                Frame(player, 3f, 130f, 0.9f);
+                LightCamp();
+                BuildLootShelves();
                 break;
             case 3:
+                timeOfDay = 50800.0;
                 Wear(player, ItemID.MoltenHelmet, ItemID.MoltenBreastplate, ItemID.MoltenGreaves);
                 Frame(player, 3.4f, 20f);
                 NPC.NewNPC(new EntitySource_Misc("capture"), (int)player.Center.X + 90, groundY * 16 - 20, NPCID.BlueSlime);
                 break;
             case 4:
                 StageTyrantNight(player);
+                break;
+            case 5:
+                StageSummoner(player);
                 break;
             default:
                 BuildTrophyRoom();
@@ -222,6 +232,66 @@ public class EyeballBossesCapture : ModSystem
         LightCamp();
         boss = SpawnBoss("EyeTyrant", 120, -220);
     }
+
+    /// <summary>The summoner path at dusk: three Eyeling Familiars and an Iris Sentry fight the Eye Tyrant, which is Gazed.</summary>
+    void StageSummoner(Player player)
+    {
+        timeOfDay = 50800.0;
+        Wear(player, ItemID.HallowedHeadgear, ItemID.HallowedPlateMail, ItemID.HallowedGreaves);
+        player.inventory[0].SetDefaults(ModItem("EyelingStaff"));
+        player.inventory[1].SetDefaults(ModItem("IrisSentryStaff"));
+        Frame(player, 2.1f, 70f);
+        boss = SpawnBoss("EyeTyrant", 150, -200);
+        familiarsMade = false;
+    }
+
+    bool familiarsMade;
+
+    /// <summary>Waits for the familiars to be at the boss, the sentry to be firing and bolts to be in flight.</summary>
+    bool SummonerReady(Player player)
+    {
+        int familiarType = eyeballBosses.Find<ModProjectile>("EyelingFamiliar").Type;
+        int sentryType = eyeballBosses.Find<ModProjectile>("IrisSentry").Type;
+        int boltType = eyeballBosses.Find<ModProjectile>("IrisSentryBolt").Type;
+        player.AddBuff(eyeballBosses.Find<ModBuff>("EyelingFamiliarBuff").Type, 3600);
+        boss.AddBuff(eyeballBosses.Find<ModBuff>("GazedBuff").Type, 3600);
+        boss.life = boss.lifeMax;
+        if (!familiarsMade)
+        {
+            familiarsMade = true;
+            var source = new EntitySource_Misc("capture");
+            for (int i = 0; i < 3; i++)
+                Projectile.NewProjectile(source, player.Center + new Vector2(-30 + i * 30, -70f), Vector2.Zero, familiarType, 40, 2f, player.whoAmI);
+            Projectile.NewProjectile(source, player.Center + new Vector2(-70f, -34f), Vector2.Zero, sentryType, 80, 3f, player.whoAmI);
+        }
+        int near = 0, bolts = 0;
+        foreach (Projectile shot in Main.projectile)
+        {
+            if (!shot.active || shot.owner != player.whoAmI || !InFrame(shot.Center, 0f))
+                continue;
+            if (shot.type == familiarType && Vector2.Distance(shot.Center, boss.Center) < 230f && Vector2.Distance(shot.Center, boss.Center) > 70f)
+                near++;
+            else if (shot.type == boltType && Vector2.Distance(shot.Center, boss.Center) > 60f && Vector2.Distance(shot.Center, player.Center) > 40f)
+                bolts++;
+        }
+        why = $"summoner: familiars near boss={near} bolts={bolts}";
+        return timer >= 120 && near >= 3 && bolts >= 1 && BossComposed(player, 90f, 230f, 90f);
+    }
+
+    /// <summary>Two wooden shelves beside the camp, so the loot stands in a stack instead of a line.</summary>
+    void BuildLootShelves()
+    {
+        if (shelvesBuilt)
+            return;
+        shelvesBuilt = true;
+        for (int x = baseX + 4; x <= baseX + 11; x++)
+            WorldGen.PlaceTile(x, groundY - 4, TileID.Platforms, mute: true, forced: true);
+        for (int x = baseX + 7; x <= baseX + 12; x++)
+            WorldGen.PlaceTile(x, groundY - 8, TileID.Platforms, mute: true, forced: true);
+        WorldGen.RangeFrame(baseX, groundY - 10, baseX + 16, groundY);
+    }
+
+    bool shelvesBuilt;
 
     /// <summary>A campfire and a few ground torches beside the player, placed once per run.</summary>
     void LightCamp()
@@ -267,6 +337,11 @@ public class EyeballBossesCapture : ModSystem
                 Lighting.AddLight(shot.Center, 0.8f, 0.45f, 0.5f);
         }
         Lighting.AddLight(player.Center, 0.5f, 0.45f, 0.35f);
+        foreach (Item item in Main.item)
+        {
+            if (item.active && item.ModItem?.Mod == eyeballBosses)
+                Lighting.AddLight(item.Center, 0.55f, 0.5f, 0.5f);
+        }
         // Bright moonlight: a cool wash over the view, so trees and sky read instead of sinking to black.
         int left = (int)(cameraFocus.X / 16f) - 24;
         int top = groundY - 30;
@@ -457,9 +532,31 @@ public class EyeballBossesCapture : ModSystem
         }
         if (kept.Count < bags.Length + BagLootTypes)
             Unclear($"the bags dropped {kept.Count - bags.Length} of {BagLootTypes} mod items");
+        // Bags on the ground beside the player, six items on the lower shelf and three on the upper one.
+        float groundTop = groundY * 16f;
+        float lowerTop = (groundY - 4) * 16f;
+        float upperTop = (groundY - 8) * 16f;
+        float left = baseX * 16f + 8f;
         for (int i = 0; i < kept.Count; i++)
         {
-            kept[i].Bottom = new Vector2(player.Center.X + 52f + i * 38f, groundY * 16f - 48f);
+            float x;
+            float top;
+            if (i < bags.Length)
+            {
+                x = left + 56f + i * 44f;
+                top = groundTop;
+            }
+            else if (i < bags.Length + 5)
+            {
+                x = left + 72f + (i - bags.Length) * 22f;
+                top = lowerTop;
+            }
+            else
+            {
+                x = left + 126f + (i - bags.Length - 5) * 24f;
+                top = upperTop;
+            }
+            kept[i].Bottom = new Vector2(x, top);
             kept[i].velocity = Vector2.Zero;
         }
     }

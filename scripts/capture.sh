@@ -220,7 +220,7 @@ from PIL import Image, ImageStat
 
 out = Path(sys.argv[1])
 dest = Path("docs/screenshots")
-names = ["eye-tyrant-night.png", "watchful-eye.png", "eye-tyrant.png", "treasure-bags.png", "wall-gaze-pet.png", "trophies-and-relics.png"]
+names = ["eye-tyrant-night.png", "watchful-eye.png", "eye-tyrant.png", "treasure-bags.png", "wall-gaze-pet.png", "summoner.png", "trophies-and-relics.png"]
 # The night lead is dark by design, so the daylight brightness limits do not apply to it. It must instead
 # show a lit scene: at least 5 percent of the lower 40 percent of the frame (ground, campfire, boss, player)
 # has a channel above 120. The committed frame measures about 12 percent; a blank or unlit night frame is near 0.
