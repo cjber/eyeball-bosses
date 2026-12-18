@@ -242,6 +242,9 @@ public class EyeballBossesCapture : ModSystem
         Wear(player, ItemID.HallowedHeadgear, ItemID.HallowedPlateMail, ItemID.HallowedGreaves);
         player.inventory[0].SetDefaults(ModItem("EyelingStaff"));
         player.inventory[1].SetDefaults(ModItem("IrisSentryStaff"));
+        // Two accessories that each add a minion slot, so all three familiars stay.
+        player.armor[3].SetDefaults(ItemID.PygmyNecklace);
+        player.armor[4].SetDefaults(ItemID.PapyrusScarab);
         Frame(player, 2.1f, 70f);
         boss = SpawnBoss("EyeTyrant", 150, -200);
         familiarsMade = false;
@@ -255,7 +258,6 @@ public class EyeballBossesCapture : ModSystem
         int familiarType = eyeballBosses.Find<ModProjectile>("EyelingFamiliar").Type;
         int sentryType = eyeballBosses.Find<ModProjectile>("IrisSentry").Type;
         int boltType = eyeballBosses.Find<ModProjectile>("IrisSentryBolt").Type;
-        player.maxMinions = 4;
         player.AddBuff(eyeballBosses.Find<ModBuff>("EyelingFamiliarBuff").Type, 3600);
         boss.AddBuff(eyeballBosses.Find<ModBuff>("GazedBuff").Type, 3600);
         boss.life = boss.lifeMax;
@@ -394,8 +396,11 @@ public class EyeballBossesCapture : ModSystem
             // Felling the trees behind the boss leaves gore and drops; keep them out of the sky.
             foreach (Gore gore in Main.gore)
                 gore.active = false;
-            foreach (Item item in Main.item)
-                item.active = false;
+            if (shotIndex != 2)
+            {
+                foreach (Item item in Main.item)
+                    item.active = false;
+            }
         }
         Main.dayTime = !night;
         Main.time = timeOfDay;
