@@ -158,7 +158,7 @@ setsid xvfb-run -n "$((300 + RANDOM % 600))" -a -s "-screen 0 1600x900x24 -nolis
   export XDG_CONFIG_HOME="$CAPTURE_SAVE/home/.config"
   export XDG_CACHE_HOME="$CAPTURE_SAVE/home/.cache"
   export LD_LIBRARY_PATH="$CAPTURE_TML/Libraries/Native/Linux${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-  export SDL_AUDIODRIVER=dummy SDL_VIDEODRIVER=x11 GDK_BACKEND=x11 XDG_SESSION_TYPE=x11
+  export SDL_AUDIODRIVER=dummy ALSOFT_DRIVERS=null SDL_VIDEODRIVER=x11 GDK_BACKEND=x11 XDG_SESSION_TYPE=x11
   unset WAYLAND_DISPLAY
   cd "$CAPTURE_TML"
   exec dotnet "$CAPTURE_TML/tModLoader.dll" -nosteam -nosound \
@@ -211,6 +211,12 @@ wait "$client_pid" 2>/dev/null || true
 client_pid=
 exec 3>&- 2>/dev/null || true
 rm -f "$fifo"
+
+# CAPTURE_ONLY=<shot>,<shot> takes just those shots and leaves docs/screenshots alone.
+if [[ -n ${CAPTURE_ONLY:-} ]]; then
+  echo "captured $CAPTURE_ONLY into $out"
+  exit 0
+fi
 
 python3 - "$out" <<'PY'
 import shutil
