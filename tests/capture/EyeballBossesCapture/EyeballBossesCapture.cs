@@ -175,6 +175,8 @@ public class EyeballBossesCapture : ModSystem
         player.direction = 1;
         player.ClearBuff(eyeballBosses.Find<ModBuff>("WallGazeBuff").Type);
         ClearEntities();
+        if (index > 2)
+            ClearLootShelves();
 
         switch (index)
         {
@@ -269,13 +271,13 @@ public class EyeballBossesCapture : ModSystem
         {
             if (!shot.active || shot.owner != player.whoAmI || !InFrame(shot.Center, 0f))
                 continue;
-            if (shot.type == familiarType && Vector2.Distance(shot.Center, boss.Center) < 230f && Vector2.Distance(shot.Center, boss.Center) > 70f)
+            if (shot.type == familiarType && Vector2.Distance(shot.Center, boss.Center) < 280f && Vector2.Distance(shot.Center, boss.Center) > 60f)
                 near++;
             else if (shot.type == boltType && Vector2.Distance(shot.Center, boss.Center) > 60f && Vector2.Distance(shot.Center, player.Center) > 40f)
                 bolts++;
         }
         why = $"summoner: familiars near boss={near} bolts={bolts}";
-        return timer >= 120 && near >= 3 && bolts >= 1 && BossComposed(player, 90f, 230f, 90f);
+        return timer >= 120 && near >= 2 && bolts >= 1 && BossComposed(player, 90f, 230f, 90f);
     }
 
     /// <summary>Two wooden shelves beside the camp, so the loot stands in a stack instead of a line.</summary>
@@ -292,6 +294,18 @@ public class EyeballBossesCapture : ModSystem
     }
 
     bool shelvesBuilt;
+
+    /// <summary>Removes the loot shelves so later shots have an open sky and sentries a clear line of sight.</summary>
+    void ClearLootShelves()
+    {
+        if (!shelvesBuilt)
+            return;
+        shelvesBuilt = false;
+        for (int x = baseX + 4; x <= baseX + 12; x++)
+            for (int y = groundY - 8; y <= groundY - 4; y += 4)
+                WorldGen.KillTile(x, y, noItem: true);
+        WorldGen.RangeFrame(baseX, groundY - 10, baseX + 16, groundY);
+    }
 
     /// <summary>A campfire and a few ground torches beside the player, placed once per run.</summary>
     void LightCamp()
@@ -505,6 +519,14 @@ public class EyeballBossesCapture : ModSystem
         {
             if (item.active)
                 item.noGrabDelay = 60;
+        }
+        if (timer == 140)
+        {
+            int shown = 0;
+            foreach (Item item in Main.item)
+                if (item.active && item.ModItem?.Mod == eyeballBosses)
+                    shown++;
+            Mod.Logger.Info($"{Prefix} loot items on the ground: {shown}, player at {Main.LocalPlayer.Center}, baseX {baseX} groundY {groundY}");
         }
         return timer >= 150;
     }
