@@ -68,7 +68,8 @@ public class ExpertPlayer : ModPlayer
         if (tyrantsGaze)
         {
             revealTicks = ExpertRules.TyrantsGazeRevealTicks;
-            GazeAtNearbyEnemies();
+            if (Player.whoAmI == Main.myPlayer)
+                GazeAtNearbyEnemies();
         }
     }
 }

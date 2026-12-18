@@ -362,7 +362,7 @@ public class EyeballBossTestSystem : ModSystem
             gazedMinion.FlatBonusDamage.Value == SummonRules.GazedBonusDamage
             && gazedMagic.FlatBonusDamage.Value == 0f && cleanMinion.FlatBonusDamage.Value == 0f);
 
-        // Tyrant's Gaze Gazes enemies in range when its wearer is hurt.
+        // The Tyrant's Gaze tooltip states the flat bonus Gazed grants.
         check("Tyrant's Gaze tooltip names the Gazed bonus",
             Language.GetTextValue("Mods.EyeballBosses.Items.TyrantsGaze.Tooltip").Contains(SummonRules.GazedBonusDamage.ToString()));
     }
