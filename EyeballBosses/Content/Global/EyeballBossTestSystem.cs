@@ -364,7 +364,7 @@ public class EyeballBossTestSystem : ModSystem
 
         // The Tyrant's Gaze tooltip states the flat bonus Gazed grants.
         check("Tyrant's Gaze tooltip names the Gazed bonus",
-            Language.GetTextValue("Mods.EyeballBosses.Items.TyrantsGaze.Tooltip").Contains(SummonRules.GazedBonusDamage.ToString()));
+            ModContent.GetInstance<TyrantsGaze>().Tooltip.Value.Contains(SummonRules.GazedBonusDamage + " more damage"));
     }
 
     static bool PlacesTile(int itemType, int width, int height)
