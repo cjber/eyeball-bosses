@@ -1,8 +1,14 @@
 {
   "name": "Eyeball Bosses",
-  "summary": "Adds two eyeball bosses with Treasure Bags, trophies, relics, masks and Expert accessories, plus the Wall's Gaze eye pet that replaces the Master Mode Goat Skull.",
-  "categories": ["Bosses", "Gameplay", "Items"],
-  "game_versions": ["1.4.4"],
+  "summary": "Adds two eyeball bosses with Treasure Bags, trophies, relics, masks, Expert accessories and a summoner path, plus the Wall's Gaze eye pet that replaces the Master Mode Goat Skull.",
+  "categories": [
+    "Bosses",
+    "Gameplay",
+    "Items"
+  ],
+  "game_versions": [
+    "1.4.4"
+  ],
   "gallery": [
     {
       "file": "docs/screenshots/eye-tyrant-night.png",
@@ -22,12 +28,17 @@
     {
       "file": "docs/screenshots/treasure-bags.png",
       "title": "Treasure Bag loot",
-      "description": "Both Treasure Bags beside the staves, masks, lenses and Expert accessories that come out of them."
+      "description": "Both Treasure Bags on the ground by a night campfire, with the staves, masks, lenses and Expert accessories that come out of them stacked on shelves above."
     },
     {
       "file": "docs/screenshots/wall-gaze-pet.png",
       "title": "The Wall's Gaze pet",
-      "description": "The Wall's Gaze pet hovers by the player's shoulder and watches a nearby slime."
+      "description": "The Wall's Gaze pet hovers by the player's shoulder at dusk and watches a nearby slime."
+    },
+    {
+      "file": "docs/screenshots/summoner.png",
+      "title": "The summoner path",
+      "description": "Three Eyeling Familiars and an Iris Sentry attack an Eye Tyrant that Tyrant's Gaze has marked."
     },
     {
       "file": "docs/screenshots/trophies-and-relics.png",
