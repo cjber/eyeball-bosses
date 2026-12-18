@@ -247,6 +247,17 @@ public class EyeballBossTestSystem : ModSystem
             "Mods.EyeballBosses.Projectiles.WallGazePet.DisplayName",
             "Mods.EyeballBosses.Buffs.WallGazeBuff.DisplayName",
             "Mods.EyeballBosses.Buffs.WallGazeBuff.Description",
+            "Mods.EyeballBosses.Items.EyelingStaff.DisplayName",
+            "Mods.EyeballBosses.Items.EyelingStaff.Tooltip",
+            "Mods.EyeballBosses.Items.IrisSentryStaff.DisplayName",
+            "Mods.EyeballBosses.Items.IrisSentryStaff.Tooltip",
+            "Mods.EyeballBosses.Projectiles.EyelingFamiliar.DisplayName",
+            "Mods.EyeballBosses.Projectiles.IrisSentry.DisplayName",
+            "Mods.EyeballBosses.Projectiles.IrisSentryBolt.DisplayName",
+            "Mods.EyeballBosses.Buffs.EyelingFamiliarBuff.DisplayName",
+            "Mods.EyeballBosses.Buffs.EyelingFamiliarBuff.Description",
+            "Mods.EyeballBosses.Buffs.GazedBuff.DisplayName",
+            "Mods.EyeballBosses.Buffs.GazedBuff.Description",
         };
         Check("item, NPC, projectile and buff text is localised", AllLocalised(itemKeys));
 
@@ -279,7 +290,81 @@ public class EyeballBossTestSystem : ModSystem
             && config.ReplaceGoatMount
             && config.EnableAnnouncements);
 
+        CheckSummoner(Check, watchfulEye, eyeTyrant, watchfulBag, tyrantBag);
+
         Mod.Logger.Info($"{Prefix} DONE pass={passed} fail={failed}");
+    }
+
+    void CheckSummoner(Action<string, bool> check, int watchfulEye, int eyeTyrant, int watchfulBag, int tyrantBag)
+    {
+        int eyelingStaff = ModContent.ItemType<EyelingStaff>();
+        int sentryStaff = ModContent.ItemType<IrisSentryStaff>();
+        int familiar = ModContent.ProjectileType<EyelingFamiliar>();
+        int sentry = ModContent.ProjectileType<IrisSentry>();
+        int sentryBolt = ModContent.ProjectileType<IrisSentryBolt>();
+        int familiarBuff = ModContent.BuffType<EyelingFamiliarBuff>();
+        int gazed = ModContent.BuffType<GazedBuff>();
+
+        check("summoner content is registered",
+            eyelingStaff > 0 && sentryStaff > 0 && familiar > 0 && sentry > 0 && sentryBolt > 0 && familiarBuff > 0 && gazed > 0);
+
+        Item staff = ContentSamples.ItemsByType[eyelingStaff];
+        check("Eyeling Staff is a 14 damage summon weapon that makes a Familiar and its buff",
+            staff.damage == 14 && staff.DamageType == DamageClass.Summon && staff.shoot == familiar
+            && staff.buffType == familiarBuff && !staff.sentry);
+        Item sentryItem = ContentSamples.ItemsByType[sentryStaff];
+        check("Iris Sentry Staff is a 48 damage sentry weapon that places the Iris Sentry",
+            sentryItem.damage == 48 && sentryItem.DamageType == DamageClass.Summon && sentryItem.sentry
+            && sentryItem.shoot == sentry);
+
+        Projectile familiarProjectile = ContentSamples.ProjectilesByType[familiar];
+        check("Eyeling Familiar is a one slot minion",
+            familiarProjectile.minion && familiarProjectile.minionSlots == 1f && familiarProjectile.friendly
+            && familiarProjectile.DamageType == DamageClass.Summon && Main.projFrames[familiar] == 2);
+        Projectile sentryProjectile = ContentSamples.ProjectilesByType[sentry];
+        check("Iris Sentry is a sentry that deals no contact damage",
+            sentryProjectile.sentry && sentryProjectile.friendly && sentryProjectile.DamageType == DamageClass.Summon
+            && !sentryProjectile.ModProjectile.CanDamage().GetValueOrDefault(true));
+        Projectile boltProjectile = ContentSamples.ProjectilesByType[sentryBolt];
+        check("Iris Sentry Bolt is a friendly summon shot",
+            boltProjectile.friendly && !boltProjectile.hostile && boltProjectile.DamageType == DamageClass.Summon
+            && ProjectileID.Sets.SentryShot[sentryBolt]);
+        check("Gazed is a debuff and the Familiar buff is not",
+            Main.debuff[gazed] && !Main.debuff[familiarBuff]);
+
+        HashSet<int> watchfulDrops = NpcDrops(watchfulEye);
+        HashSet<int> tyrantDrops = NpcDrops(eyeTyrant);
+        check("the Eyeling Staff drops from the Watchful Eye and its bag, the Iris Sentry Staff from the Eye Tyrant and its bag",
+            watchfulDrops.Contains(eyelingStaff) && tyrantDrops.Contains(sentryStaff)
+            && DroppedItems(Main.ItemDropsDB.GetRulesForItemID(watchfulBag)).Contains(eyelingStaff)
+            && DroppedItems(Main.ItemDropsDB.GetRulesForItemID(tyrantBag)).Contains(sentryStaff));
+
+        // A Gazed enemy takes the flat bonus from a minion hit and nothing from a magic hit.
+        var gazedNpc = new NPC();
+        gazedNpc.SetDefaults(NPCID.BlueSlime);
+        gazedNpc.buffType[0] = gazed;
+        gazedNpc.buffTime[0] = 60;
+        var cleanNpc = new NPC();
+        cleanNpc.SetDefaults(NPCID.BlueSlime);
+        var minionHit = new Projectile();
+        minionHit.SetDefaults(familiar);
+        var magicHit = new Projectile();
+        magicHit.SetDefaults(ModContent.ProjectileType<TearBolt>());
+        var global = ModContent.GetInstance<GazedGlobalNPC>();
+        NPC.HitModifiers Modifiers() => new NPC.HitModifiers();
+        var gazedMinion = Modifiers();
+        global.ModifyHitByProjectile(gazedNpc, minionHit, ref gazedMinion);
+        var gazedMagic = Modifiers();
+        global.ModifyHitByProjectile(gazedNpc, magicHit, ref gazedMagic);
+        var cleanMinion = Modifiers();
+        global.ModifyHitByProjectile(cleanNpc, minionHit, ref cleanMinion);
+        check("Gazed adds the bonus to minion hits on Gazed enemies only",
+            gazedMinion.FlatBonusDamage.Value == SummonRules.GazedBonusDamage
+            && gazedMagic.FlatBonusDamage.Value == 0f && cleanMinion.FlatBonusDamage.Value == 0f);
+
+        // The Tyrant's Gaze tooltip states the flat bonus Gazed grants.
+        check("Tyrant's Gaze tooltip names the Gazed bonus",
+            ModContent.GetInstance<TyrantsGaze>().Tooltip.Value.Contains(SummonRules.GazedBonusDamage + " more damage"));
     }
 
     static bool PlacesTile(int itemType, int width, int height)

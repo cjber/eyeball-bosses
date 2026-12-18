@@ -1,26 +1,27 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "b7d7fe272c18ea749e2805fc00e84c2a9a5e5bdd4f2997974099552157fe560e",
-  "source_commit": "a05ec8889e9a11f8c0a973fc318d85fa164ff193",
+  "input_digest": "6c4987b9881672912298a07b4df239f33a32c1a824b8bba3338caeb3a04e0502",
+  "digest_scheme": 3,
+  "source_commit": "3ddc658979fa5f0756a0adab6da1d6124f69350b",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-18T03:29:42Z"
+    "finished_at": "2026-12-18T19:23:34Z"
   },
   "review": {
-    "reviewer": "model:claude-opus-5-5",
-    "reviewed_at": "2026-12-18T03:30:39Z",
+    "reviewer": "model:claude-sonnet-5-5",
+    "reviewed_at": "2026-12-18T19:23:55Z",
     "coverage": {
       "verdict": "pass",
-      "note": "Every boss, the loot, the pet, and the trophies and relics are covered."
+      "note": "Both bosses by day and night, the loot and bags, the Wall's Gaze pet, the summoner path (Eyeling familiars, Iris Sentry, Gazed mark) and the trophies and relics are each shown once."
     }
   },
   "images": [
     {
       "path": "docs/screenshots/eye-tyrant-night.png",
       "kind": "capture",
-      "sha256": "d74cee73862b17911a7ab7c4144acdad7987e2d944c9903820352326a080fe09",
+      "sha256": "e8d8e019bc629a16aa4b9dcbc7c977ff5a0876c31a3c52259a8335a2aaf2e3c0",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -29,14 +30,15 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "Lead: the Eye Tyrant fills the upper frame at night, with servant eyes streaming toward a player in armour; the campfire and torches light the ground. No cursor, chat or black areas."
+      "note": "The Eye Tyrant at night above a camp, with the player aiming the Iris Staff."
     },
     {
       "path": "docs/screenshots/eye-tyrant.png",
       "kind": "capture",
-      "sha256": "8aa3ecc25fce9e362219e4d2d211794ea33303b7a5dc13ffd828134d6597499a",
+      "sha256": "ec1744ecf0067b9d950da963f5ff0b9db0fcaa819ad26c73dd36971dc90338fd",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -45,14 +47,32 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "The Eye Tyrant in daylight, large in frame, with a player casting at it."
+      "note": "The Eye Tyrant at dusk over the forest with its servants and the player."
+    },
+    {
+      "path": "docs/screenshots/summoner.png",
+      "kind": "capture",
+      "sha256": "13f02357783629fc44bed3d17a361f2d2904ca50e2593b606fb8391ac3d89667",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
+      },
+      "note": "Eyeling Familiars and an Iris Sentry attacking a Gazed Eye Tyrant, with the sighting mark above it."
     },
     {
       "path": "docs/screenshots/treasure-bags.png",
       "kind": "capture",
-      "sha256": "8c3e4067592770ae64374d51520908fbd6c2f30e4fd44d7d1d2e57b126a02712",
+      "sha256": "60f1d3fff70b51132b819cff843cc5b04b6054f4f4b820000f90ba986d48973f",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -61,14 +81,15 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "The treasure bag loot laid out in a row on grass in daylight, with each item readable."
+      "note": "Two boss bags on the ground and the boss loot, including the new staves, laid on two shelves at dusk."
     },
     {
       "path": "docs/screenshots/trophies-and-relics.png",
       "kind": "capture",
-      "sha256": "d6623c08c556757d24df3580059f78369816faec9cc91695abdf64f93041552f",
+      "sha256": "6deb52a21e4fa78e5e7074386439860e8629cf6d5ac0bf7f2711168c4b665687",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -77,14 +98,15 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "Both trophies and relics shown in a lit wooden room, with the player wearing the boss mask."
+      "note": "The boss trophies and relics on display in a wooden room."
     },
     {
       "path": "docs/screenshots/wall-gaze-pet.png",
       "kind": "capture",
-      "sha256": "542daa71c93390756a1050c61973b3932142f3b820216896ec37b9b8ac137655",
+      "sha256": "9671b11b54e978b74e94c9dddf4418e3150adde6046cac6dd20f843095f0bdf8",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -93,14 +115,15 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "The Wall's Gaze pet floats beside the player in a bright forest."
+      "note": "The Wall's Gaze pet floating beside the player at dusk."
     },
     {
       "path": "docs/screenshots/watchful-eye.png",
       "kind": "capture",
-      "sha256": "1db2be6078b2cb5e7a5719bb2fb969d6e74fb0e04534c5481428ab19aada61d5",
+      "sha256": "8a76fd24e20b8b9ae2f5865ef69514f1a6f94de8670aea291bafea21bf99174d",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -109,9 +132,10 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "The Watchful Eye in a dusk forest with servant eyes around it; the boss is large and clear against the purple sky."
+      "note": "The Watchful Eye in daylight over a forest, with the player firing the Tear Staff."
     },
     {
       "path": "media/icon-400.png",
@@ -120,7 +144,7 @@
       "checks": {
         "LOOK-10": "pass"
       },
-      "note": "An orange eye with red veins on a dark ground, in the game's pixel style; readable at 64 px, with no text."
+      "note": "The store icon, the Watchful Eye sprite redrawn at 400 px."
     }
   ]
 }

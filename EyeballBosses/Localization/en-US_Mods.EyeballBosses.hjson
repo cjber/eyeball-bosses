@@ -24,6 +24,16 @@ Items: {
 		Tooltip: Fires a homing iris orb
 	}
 
+	EyelingStaff: {
+		DisplayName: Eyeling Staff
+		Tooltip: Summons an Eyeling Familiar to fight for you
+	}
+
+	IrisSentryStaff: {
+		DisplayName: Iris Sentry Staff
+		Tooltip: Places an Iris Sentry that fires at enemies in sight
+	}
+
 	WallGazeItem: {
 		DisplayName: Wall's Gaze
 		Tooltip:
@@ -58,6 +68,7 @@ Items: {
 			'''
 			Increases defence by {0}
 			After you are hit, nearby enemies are revealed for {1} seconds
+			Revealed enemies take {2} more damage from your minions and sentries
 			'''
 	}
 
@@ -128,9 +139,22 @@ Projectiles: {
 	TearBolt.DisplayName: Tear Bolt
 	IrisOrb.DisplayName: Iris Orb
 	WallGazePet.DisplayName: Wall's Gaze
+	EyelingFamiliar.DisplayName: Eyeling Familiar
+	IrisSentry.DisplayName: Iris Sentry
+	IrisSentryBolt.DisplayName: Iris Sentry Bolt
 }
 
 Buffs: {
+	EyelingFamiliarBuff: {
+		DisplayName: Eyeling Familiar
+		Description: An Eyeling Familiar will fight for you
+	}
+
+	GazedBuff: {
+		DisplayName: Gazed
+		Description: Takes {0} more damage from minions and sentries
+	}
+
 	WallGazeBuff: {
 		DisplayName: Wall's Gaze
 		Description: A little eye keeps watch over you

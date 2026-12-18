@@ -178,5 +178,19 @@ Check("staff drop odds clamp low", ConfigRules.ClampStaffDropDenominator(0) == 1
 Check("staff drop odds clamp high", ConfigRules.ClampStaffDropDenominator(99) == 10);
 Check("staff drop odds keep values in range", ConfigRules.ClampStaffDropDenominator(4) == 4);
 
+// SummonRules
+Check("Gazed lasts as long as the reveal", SummonRules.GazedTicks == ExpertRules.TyrantsGazeRevealTicks);
+Check("summon hits on a Gazed enemy gain the bonus", SummonRules.GazedBonus(true, true) == SummonRules.GazedBonusDamage);
+Check("non-summon hits gain nothing", SummonRules.GazedBonus(true, false) == 0);
+Check("hits on enemies that are not Gazed gain nothing", SummonRules.GazedBonus(false, true) == 0);
+Check("range check includes the edge", SummonRules.InRange(3f, 4f, 5f) && !SummonRules.InRange(3f, 4.1f, 5f));
+Check("a lone familiar hovers straight above the player", Near(SummonRules.FamiliarIdleOffset(0, 1, 0).X, 0f) && SummonRules.FamiliarIdleOffset(0, 1, 0).Y < 0f);
+Check("two familiars fan out to opposite sides",
+    SummonRules.FamiliarIdleOffset(0, 2, 0).X < 0f && SummonRules.FamiliarIdleOffset(1, 2, 0).X > 0f);
+Check("familiars never fan wider than the cap", Math.Abs(SummonRules.FamiliarIdleOffset(0, 12, 0).X) <= 110.001f);
+Check("a zero count is treated as one familiar", Near(SummonRules.FamiliarIdleOffset(0, 0, 0).X, 0f));
+Check("the sentry waits out its shot interval", !SummonRules.SentryShouldFire(SummonRules.SentryShotTicks - 1) && SummonRules.SentryShouldFire(SummonRules.SentryShotTicks));
+Check("the sentry lowers its lid just after firing", SummonRules.SentryFrame(0) == 1 && SummonRules.SentryFrame(8) == 0);
+
 Console.WriteLine(failures == 0 ? "all tests passed" : $"{failures} test(s) failed");
 return failures == 0 ? 0 : 1;

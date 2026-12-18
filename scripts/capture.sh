@@ -2,7 +2,8 @@
 # Rebuilds docs/screenshots from a fresh fixed-seed world with the mod and the test-only
 # capture helper loaded. Runs the tModLoader client on its own Xvfb display, never the user's.
 set -euo pipefail
-export SDL_AUDIODRIVER=dummy ALSOFT_DRIVERS=null # every game, server and Steam started here stays silent
+export SDL_AUDIODRIVER=dummy ALSOFT_DRIVERS=null # every game, server and Steam started here stays silent; the client below uses the disk driver
+# (to /dev/null) because the dummy driver allows one device and tModLoader opens two
 cd "$(dirname "$0")/.."
 export DOTNET_ROOT="${DOTNET_ROOT:-$HOME/.dotnet}"
 export PATH="$DOTNET_ROOT:$PATH"
@@ -158,7 +159,7 @@ setsid xvfb-run -n "$((300 + RANDOM % 600))" -a -s "-screen 0 1600x900x24 -nolis
   export XDG_CONFIG_HOME="$CAPTURE_SAVE/home/.config"
   export XDG_CACHE_HOME="$CAPTURE_SAVE/home/.cache"
   export LD_LIBRARY_PATH="$CAPTURE_TML/Libraries/Native/Linux${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-  export SDL_AUDIODRIVER=dummy ALSOFT_DRIVERS=null SDL_VIDEODRIVER=x11 GDK_BACKEND=x11 XDG_SESSION_TYPE=x11
+  export SDL_AUDIODRIVER=disk SDL_DISKAUDIOFILE=/dev/null SDL_DISKAUDIODELAY=0 ALSOFT_DRIVERS=null SDL_VIDEODRIVER=x11 GDK_BACKEND=x11 XDG_SESSION_TYPE=x11
   unset WAYLAND_DISPLAY
   cd "$CAPTURE_TML"
   exec dotnet "$CAPTURE_TML/tModLoader.dll" -nosteam -nosound \
@@ -181,6 +182,7 @@ while (( $(date +%s) < deadline )); do
     break
   fi
   if ! kill -0 "$client_pid" 2>/dev/null; then
+    echo "the capture client exited early after $(( $(date +%s) - deadline + 600 ))s" >&2
     break
   fi
   sleep 1
@@ -220,7 +222,7 @@ from PIL import Image, ImageStat
 
 out = Path(sys.argv[1])
 dest = Path("docs/screenshots")
-names = ["eye-tyrant-night.png", "watchful-eye.png", "eye-tyrant.png", "treasure-bags.png", "wall-gaze-pet.png", "trophies-and-relics.png"]
+names = ["eye-tyrant-night.png", "watchful-eye.png", "eye-tyrant.png", "treasure-bags.png", "wall-gaze-pet.png", "summoner.png", "trophies-and-relics.png"]
 # The night lead is dark by design, so the daylight brightness limits do not apply to it. It must instead
 # show a lit scene: at least 5 percent of the lower 40 percent of the frame (ground, campfire, boss, player)
 # has a channel above 120. The committed frame measures about 12 percent; a blank or unlit night frame is near 0.

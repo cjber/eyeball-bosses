@@ -1,6 +1,6 @@
 # Eyeball Bosses
 
-A [tModLoader](https://tmodloader.net) mod for Terraria 1.4.4 that adds two eyeball bosses with the full set of boss loot: Treasure Bags, trophies, Master Mode relics, masks and two Expert accessories. In Master Mode the Wall of Flesh also drops a small eyeball pet in place of the Goat Skull.
+A [tModLoader](https://tmodloader.net) mod for Terraria 1.4.4 that adds two eyeball bosses with the full set of boss loot: Treasure Bags, trophies, Master Mode relics, masks, two Expert accessories and a summoner path. In Master Mode the Wall of Flesh also drops a small eyeball pet in place of the Goat Skull.
 
 [![CI](https://github.com/cjber/eyeball-bosses/actions/workflows/ci.yml/badge.svg)](https://github.com/cjber/eyeball-bosses/actions/workflows/ci.yml)
 [![Release](https://github.com/cjber/eyeball-bosses/actions/workflows/release.yml/badge.svg)](https://github.com/cjber/eyeball-bosses/releases)
@@ -17,13 +17,17 @@ The Watchful Eye hovers above the player and fires a spread of eye bolts, while 
 
 The hardmode Eye Tyrant after it enrages, with the Eyelings it has just spawned and a volley of eye bolts.
 
-![Two Treasure Bags beside the items they contain](docs/screenshots/treasure-bags.png)
+![Both Treasure Bags on the ground by a night campfire, with the staves, masks, lenses and Expert accessories that come out of them stacked on shelves above.](docs/screenshots/treasure-bags.png)
 
-Both Treasure Bags beside the staves, masks, lenses and Expert accessories that come out of them.
+Both Treasure Bags on the ground by a night campfire, with the staves, masks, lenses and Expert accessories that come out of them stacked on shelves above.
 
-![The Wall's Gaze pet hovering beside the player](docs/screenshots/wall-gaze-pet.png)
+![The Wall's Gaze pet hovering beside the player at dusk.](docs/screenshots/wall-gaze-pet.png)
 
-The Wall's Gaze pet hovers by the player's shoulder and watches a nearby slime.
+The Wall's Gaze pet hovers by the player's shoulder at dusk and watches a nearby slime.
+
+![The Eye Tyrant at night with three Eyeling Familiars diving at it and an Iris Sentry firing bolts, the boss marked by the Gazed eye](docs/screenshots/summoner.png)
+
+Three Eyeling Familiars and an Iris Sentry attack an Eye Tyrant that Tyrant's Gaze has marked.
 
 ![Both bosses' trophies and relics in a furnished room](docs/screenshots/trophies-and-relics.png)
 
@@ -35,13 +39,13 @@ Both bosses' trophies and Master Mode relics in a furnished trophy room, with th
 
 A pre-hardmode boss. Craft a Watchful Lens at a Demon or Crimson Altar from 6 Lens and either 3 Rotten Chunks or 3 Vertebrae, then use it. The boss hovers above you, fires spreads of eye bolts and charges. Below 55% health it fires wider spreads plus a ring of bolts and spawns two Eyelings.
 
-In Normal mode it drops 1 to 2 Ocular Lens, 5 to 10 Lesser Healing Potions and a Tear Staff (1 in 3 by default). In Expert and Master mode those drops come from its Treasure Bag, which also holds the Blink Charm.
+In Normal mode it drops 1 to 2 Ocular Lens, 5 to 10 Lesser Healing Potions and a Tear Staff (1 in 3 by default). The Eyeling Staff drops at the same odds. In Expert and Master mode those drops come from its Treasure Bag, which also holds the Blink Charm.
 
 ### Eye Tyrant
 
 A hardmode boss. Craft a Prismatic Iris at a Mythril or Orichalcum Anvil from 1 Ocular Lens, 3 Souls of Sight and 5 Hallowed Bars, then use it. The boss fires aimed eye bolts and rings of homing bolts and charges. At low health it fires larger rings, spawns three Eyelings and, once, blinks in front of you before its first charge after it enrages.
 
-In Normal mode it drops 2 to 3 Ocular Lens, 5 to 10 Greater Healing Potions and an Iris Staff (1 in 3 by default). In Expert and Master mode those drops come from its Treasure Bag, which also holds Tyrant's Gaze.
+In Normal mode it drops 2 to 3 Ocular Lens, 5 to 10 Greater Healing Potions and an Iris Staff (1 in 3 by default). The Iris Sentry Staff drops at the same odds. In Expert and Master mode those drops come from its Treasure Bag, which also holds Tyrant's Gaze.
 
 ### Loot shared by both bosses
 
@@ -55,7 +59,10 @@ In Normal mode it drops 2 to 3 Ocular Lens, 5 to 10 Greater Healing Potions and 
 - Tear Staff: magic staff, 26 damage, 8 mana. Fires a Tear Bolt that pierces up to three enemies.
 - Iris Staff: magic staff, 66 damage, 14 mana. Fires an Iris Orb that curves toward nearby enemies and pierces twice.
 - Blink Charm: after you are hit you stay protected for one second. It recharges ten seconds after it triggers.
-- Tyrant's Gaze: +4 defence. After you are hit, nearby enemies are revealed for six seconds.
+- Tyrant's Gaze: +4 defence. After you are hit, nearby enemies are revealed for six seconds and take extra damage from your summons.
+- Eyeling Staff: summon staff from the Watchful Eye, 14 damage, 10 mana. Summons an Eyeling Familiar that dives at the nearest enemy.
+- Iris Sentry Staff: sentry staff from the Eye Tyrant, 48 damage, 14 mana. The Iris Sentry fires an eye bolt every 0.7 seconds at the nearest enemy in sight.
+- Gazed: the debuff Tyrant's Gaze applies. Gazed enemies take 8 more damage from your minions and sentries.
 - Wall's Gaze: in Master Mode the Wall of Flesh drops this pet item at the vanilla 1 in 4 chance per player instead of the Goat Skull. The pet hovers behind you, looks at nearby enemies and blinks.
 
 ## Install
@@ -71,6 +78,14 @@ Settings > Mod Configuration > Eyeball Bosses sets the boss health and damage mu
 ## Compatibility
 
 Works in single player and multiplayer. In multiplayer the server owns the boss AI and config, Eyelings and projectiles sync to every player, and chat announcements go to everyone. The mod changes only the Wall of Flesh's Master Mode Goat Skull drop. Other Wall of Flesh drops are unaffected.
+
+## Support
+
+Free, with nothing locked behind it. If it saves you time, you can [sponsor me on GitHub](https://github.com/sponsors/cjber), which takes no fees, or [buy me a coffee on Ko-fi](https://ko-fi.com/cjber). For help or bug reports, [join me on Discord](https://discord.gg/FpHugGxRJY) or [open an issue](https://github.com/cjber/eyeball-bosses/issues).
+
+[![Join me on Discord](https://raw.githubusercontent.com/cjber/forever-core/main/docs/discord-button.png)](https://discord.gg/FpHugGxRJY) [![Sponsor me on GitHub](https://raw.githubusercontent.com/cjber/forever-core/main/docs/github-sponsors-button.png)](https://github.com/sponsors/cjber) [![Support me on Ko-fi](https://raw.githubusercontent.com/cjber/forever-core/main/docs/kofi-button.png)](https://ko-fi.com/cjber)
+
+Made by Cillian Berragan · [cillian.dev](https://cillian.dev/) · [GitHub](https://github.com/cjber)
 
 ## Development
 

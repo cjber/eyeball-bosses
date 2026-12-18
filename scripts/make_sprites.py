@@ -337,6 +337,162 @@ def mask_head(iris, tyrant):
     return sheet
 
 
+# ---- summoner path ---------------------------------------------------------------------------------
+
+def line(img, x0, y0, x1, y1, key, width=1):
+    """A straight run of pixels, `width` thick across the short axis."""
+    steps = max(abs(x1 - x0), abs(y1 - y0))
+    for i in range(steps + 1):
+        x = round(x0 + (x1 - x0) * i / steps)
+        y = round(y0 + (y1 - y0) * i / steps)
+        for w in range(width):
+            put(img, x + (w if abs(x1 - x0) < abs(y1 - y0) else 0), y + (w if abs(x1 - x0) >= abs(y1 - y0) else 0), key)
+
+
+def eyeling_staff():
+    """A wooden shaft that ends in a gold cradle holding a small bloodshot eye."""
+    img = new(38, 38)
+    line(img, 3, 34, 24, 13, "N", 2)
+    line(img, 4, 33, 23, 14, "m", 1)
+    line(img, 5, 33, 24, 14, "n", 1)
+    for k in range(3):
+        put(img, 7 + k * 5, 30 - k * 5, "l")
+    # gold wrap near the head
+    for i in range(3):
+        line(img, 21 + i, 17 - i + 1, 24 + i, 14 - i + 1, "g", 1)
+    # three gold prongs curl up around the eye
+    eyeball(img, 28, 10, 6, iris="aAb", veins=False)
+    for x, y in ((21, 12), (22, 15), (24, 17), (31, 17), (34, 15)):
+        put(img, x, y, "g")
+    for x, y in ((21, 11), (22, 14), (34, 14)):
+        put(img, x, y, "G")
+    line(img, 22, 16, 25, 18, "g", 1)
+    line(img, 33, 16, 31, 18, "G", 1)
+    outline(img)
+    return img
+
+
+def iris_sentry_staff():
+    """A steel shaft ending in a three clawed grip around a violet eye."""
+    img = new(44, 44)
+    line(img, 3, 40, 27, 16, "E", 2)
+    line(img, 4, 39, 26, 17, "e", 1)
+    line(img, 5, 40, 27, 18, "E", 1)
+    for k in range(3):
+        put(img, 8 + k * 6, 35 - k * 6, "f")
+    for i in range(3):
+        line(img, 24 + i, 20 - i + 1, 28 + i, 16 - i + 1, "G", 1)
+        line(img, 25 + i, 19 - i, 28 + i, 15 - i, "g", 1)
+    eyeball(img, 33, 11, 8, iris="Ppq", veins=False)
+    # steel claws: left, bottom and right of the eye
+    line(img, 24, 8, 24, 14, "e", 1)
+    line(img, 25, 15, 28, 19, "e", 1)
+    line(img, 41, 8, 41, 14, "E", 1)
+    line(img, 40, 15, 37, 19, "E", 1)
+    put(img, 25, 6, "f")
+    put(img, 40, 6, "e")
+    put(img, 33, 1, "f")
+    put(img, 33, 2, "e")
+    outline(img)
+    return img
+
+
+WING_UP = [
+    "....t.u",
+    "...ttt.",
+    "..tttt.",
+    ".ttttT.",
+    "tttTT..",
+    "TTT....",
+]
+WING_DOWN = WING_UP[::-1]
+
+
+def familiar_frame(wings_up):
+    """One 24x24 frame: a small orange-eyed ball with two red membrane wings, raised or lowered."""
+    img = new(24, 24)
+    wing = WING_UP if wings_up else WING_DOWN
+    y0 = 4 if wings_up else 12
+    stamp(img, 17, y0, wing)
+    stamp(img, 0, y0, [row[::-1] for row in wing])
+    eyeball(img, 12, 13, 6, iris="aAb", veins=False)
+    outline(img)
+    return img
+
+
+def eyeling_familiar():
+    sheet = new(24, 48)
+    sheet.alpha_composite(familiar_frame(True), (0, 0))
+    sheet.alpha_composite(familiar_frame(False), (0, 24))
+    return sheet
+
+
+def sentry_frame(lid):
+    """One 32x32 frame: a violet eye in a steel ring with spikes, the lid half down on the second frame."""
+    img = new(32, 32)
+    disc(img, 16, 16, 14, "E")
+    disc(img, 16, 16, 13, "e")
+    for ang_x, ang_y in ((16, 1), (16, 30), (1, 16), (30, 16)):
+        disc(img, ang_x, ang_y, 1.6, "f")
+    for ax, ay in ((6, 6), (25, 6), (6, 25), (25, 25)):
+        put(img, ax, ay, "f")
+    disc(img, 16, 16, 11, "O")
+    eyeball(img, 16, 16, 10, iris="Ppq", veins=False)
+    if lid:
+        for y in range(5, 17):
+            for x in range(4, 29):
+                px = img.getpixel((x, y))
+                inside = (x + 0.5 - 16) ** 2 + (y + 0.5 - 16) ** 2 <= 10.5 ** 2
+                if inside and px[3] and y <= 15:
+                    put(img, x, y, "V" if y >= 14 else "v")
+    outline(img)
+    return img
+
+
+def iris_sentry():
+    sheet = new(32, 64)
+    sheet.alpha_composite(sentry_frame(False), (0, 0))
+    sheet.alpha_composite(sentry_frame(True), (0, 32))
+    return sheet
+
+
+def iris_sentry_bolt():
+    """A violet orb with a short tail trailing to the left; the game rotates it along its path."""
+    img = new(14, 14)
+    stamp(img, 1, 3, [
+        "..PPPPPP..",
+        ".PppppqqP.",
+        "PpppqqwqqP",
+        "PpppqqqqqP",
+        ".PpppqqqP.",
+        "..PPPPPP..",
+    ])
+    put(img, 0, 6, "P")
+    put(img, 0, 5, "p")
+    outline(img)
+    return img
+
+
+def eyeling_familiar_buff():
+    """The familiar's wings-up frame centred on the 32x32 buff icon."""
+    icon = new(32, 32)
+    icon.alpha_composite(familiar_frame(True), (4, 4))
+    return icon
+
+
+def gazed_buff():
+    """An open eye with red sighting ticks on all four sides."""
+    img = new(32, 32)
+    disc(img, 16, 16, 8, "O")
+    eyeball(img, 16, 16, 7, iris="aAb", veins=False)
+    for x, y, dx, dy in ((16, 1, 0, 1), (16, 30, 0, -1), (1, 16, 1, 0), (30, 16, -1, 0)):
+        for i in range(4):
+            put(img, x + dx * i, y + dy * i, "r")
+        put(img, x + dx * 4, y + dy * 4, "R")
+    outline(img)
+    return img
+
+
 def save(img, path):
     path.parent.mkdir(parents=True, exist_ok=True)
     img.save(path)
@@ -367,6 +523,14 @@ def main():
     save(mask_icon("Ppq", True), items / "EyeTyrantMask.png")
     save(mask_head("aAb", False), items / "WatchfulEyeMask_Head.png")
     save(mask_head("Ppq", True), items / "EyeTyrantMask_Head.png")
+
+    save(eyeling_staff(), items / "EyelingStaff.png")
+    save(iris_sentry_staff(), items / "IrisSentryStaff.png")
+    save(eyeling_familiar(), CONTENT / "Projectiles" / "EyelingFamiliar.png")
+    save(iris_sentry(), CONTENT / "Projectiles" / "IrisSentry.png")
+    save(iris_sentry_bolt(), CONTENT / "Projectiles" / "IrisSentryBolt.png")
+    save(eyeling_familiar_buff(), CONTENT / "Buffs" / "EyelingFamiliarBuff.png")
+    save(gazed_buff(), CONTENT / "Buffs" / "GazedBuff.png")
 
 
 if __name__ == "__main__":

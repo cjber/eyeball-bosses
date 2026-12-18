@@ -4,6 +4,12 @@ All notable changes to this project are documented here, in [Keep a Changelog](h
 
 ## [Unreleased]
 
+### Added
+
+- Eyeling Staff from the Watchful Eye: summons an Eyeling Familiar minion that dashes at enemies.
+- Iris Sentry Staff from the Eye Tyrant: places an Iris Sentry that fires violet bolts at enemies in sight.
+- Gazed: Tyrant's Gaze now marks the enemies it reveals, and minions and sentries deal 8 more damage to them.
+
 ### Fixed
 
 - The Wall's Gaze pet's pupil now sits in the middle of its eye, and turns clearly towards nearby enemies.
