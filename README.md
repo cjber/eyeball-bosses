@@ -5,6 +5,10 @@ A [tModLoader](https://tmodloader.net) mod for Terraria 1.4.4 that adds two eyeb
 [![CI](https://github.com/cjber/eyeball-bosses/actions/workflows/ci.yml/badge.svg)](https://github.com/cjber/eyeball-bosses/actions/workflows/ci.yml)
 [![Release](https://github.com/cjber/eyeball-bosses/actions/workflows/release.yml/badge.svg)](https://github.com/cjber/eyeball-bosses/releases)
 
+![The enraged Eye Tyrant at night firing a ring of eye bolts, its Eyelings around it, while the player fights back beside a campfire](docs/screenshots/eye-tyrant-night.png)
+
+The Eye Tyrant fires a ring of eyes into the night.
+
 ![The Watchful Eye hovering above a player who fires the Tear Staff](docs/screenshots/watchful-eye.png)
 
 The Watchful Eye hovers above the player and fires a spread of eye bolts, while the player fights back with the Tear Staff it drops.

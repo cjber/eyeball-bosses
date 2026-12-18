@@ -29,6 +29,7 @@ public class EyeballBossesCapture : ModSystem
         "eye-tyrant.png",
         "treasure-bags.png",
         "wall-gaze-pet.png",
+        "eye-tyrant-night.png",
         "trophies-and-relics.png",
     };
 
@@ -44,6 +45,8 @@ public class EyeballBossesCapture : ModSystem
     bool done;
     string captureDir = "";
     int shotIndex = -1;
+    bool night;
+    bool campBuilt;
     int savedCount;
     int timer;
     bool waitingForSave;
@@ -54,6 +57,8 @@ public class EyeballBossesCapture : ModSystem
     double timeOfDay;
     NPC boss;
     int enragedAt;
+    /// <summary>Why the current shot is not ready yet, reported if it times out.</summary>
+    string why = "";
     int unclear;
     Mod eyeballBosses;
 
@@ -128,6 +133,7 @@ public class EyeballBossesCapture : ModSystem
             return;
         }
         Ambient(player);
+        NightLights(player);
         timer++;
         bool ready = shotIndex switch
         {
@@ -135,6 +141,7 @@ public class EyeballBossesCapture : ModSystem
             1 => EyeTyrantReady(player),
             2 => LootReady(),
             3 => PetReady(player),
+            4 => EnragedReady(player, 0.4f, 0, 40f, 240f, fight: true),
             _ => timer >= 90,
         };
         if (ready)
@@ -142,7 +149,7 @@ public class EyeballBossesCapture : ModSystem
         else if (timer > ShotTimeout)
         {
             // Keep the frame and the remaining shots for review, and fail the run at the end.
-            Unclear($"{ShotFiles[shotIndex]} never reached a clean composition");
+            Unclear($"{ShotFiles[shotIndex]} never reached a clean composition ({why})");
             waitingForSave = true;
         }
     }
@@ -151,8 +158,11 @@ public class EyeballBossesCapture : ModSystem
     {
         shotIndex = index;
         timer = 0;
+        enragedAt = 0;
+        why = "";
         Firing = false;
         boss = null;
+        night = false;
         timeOfDay = 16200.0;
         Main.hideUI = true;
         Main.playerInventory = false;
@@ -188,6 +198,9 @@ public class EyeballBossesCapture : ModSystem
                 Frame(player, 3.4f, 20f);
                 NPC.NewNPC(new EntitySource_Misc("capture"), (int)player.Center.X + 90, groundY * 16 - 20, NPCID.BlueSlime);
                 break;
+            case 4:
+                StageTyrantNight(player);
+                break;
             default:
                 BuildTrophyRoom();
                 Wear(player, ItemID.None, ItemID.GoldChainmail, ItemID.GoldGreaves);
@@ -198,20 +211,96 @@ public class EyeballBossesCapture : ModSystem
         Mod.Logger.Info($"{Prefix} STAGED {ShotFiles[index]}");
     }
 
+    /// <summary>Lead: the enraged Eye Tyrant and its Eyelings over a campfire under a full moon.</summary>
+    void StageTyrantNight(Player player)
+    {
+        night = true;
+        timeOfDay = 2500.0;
+        Wear(player, ItemID.SilverHelmet, ItemID.SilverChainmail, ItemID.SilverGreaves);
+        player.inventory[0].SetDefaults(ModItem("IrisStaff"));
+        Frame(player, 2.6f, 110f, 0.9f);
+        LightCamp();
+        boss = SpawnBoss("EyeTyrant", 120, -220);
+    }
+
+    /// <summary>A campfire and a few ground torches beside the player, placed once per run.</summary>
+    void LightCamp()
+    {
+        if (campBuilt)
+            return;
+        campBuilt = true;
+        // Keep the sky behind the boss clear: no trunk or canopy through its outline.
+        for (int x = baseX - 4; x <= baseX + 34; x++)
+        {
+            for (int y = groundY - 45; y < groundY - 1; y++)
+            {
+                Tile tile = Framing.GetTileSafely(x, y);
+                if (tile.HasTile && (tile.TileType == TileID.Trees || tile.TileType == TileID.LeafBlock))
+                    WorldGen.KillTile(x, y, noItem: true);
+            }
+        }
+        for (int x = baseX - 8; x <= baseX - 4; x++)
+        {
+            for (int y = groundY - 3; y < groundY; y++)
+                WorldGen.KillTile(x, y, noItem: true);
+        }
+        Place(TileID.Campfire, -7, groundY - 1);
+        foreach (int offset in new[] { -12, -2, 9, 14 })
+            Place(TileID.Torches, offset, groundY - 1);
+    }
+
+    /// <summary>At night the bosses, their servants and the bolts glow, so they read against the dark sky.</summary>
+    void NightLights(Player player)
+    {
+        if (!night)
+            return;
+        if (boss != null && boss.active)
+            Lighting.AddLight(boss.Center, 1.1f, 0.9f, 1.1f);
+        foreach (NPC npc in Main.npc)
+        {
+            if (npc.active && npc.ModNPC?.Mod == eyeballBosses && npc != boss)
+                Lighting.AddLight(npc.Center, 0.9f, 0.55f, 0.55f);
+        }
+        foreach (Projectile shot in Main.projectile)
+        {
+            if (shot.active && shot.ModProjectile?.Mod == eyeballBosses)
+                Lighting.AddLight(shot.Center, 0.8f, 0.45f, 0.5f);
+        }
+        Lighting.AddLight(player.Center, 0.5f, 0.45f, 0.35f);
+        // Bright moonlight: a cool wash over the view, so trees and sky read instead of sinking to black.
+        int left = (int)(cameraFocus.X / 16f) - 24;
+        int top = groundY - 30;
+        for (int x = left; x <= left + 48; x += 2)
+        {
+            for (int y = top; y <= groundY - 1; y += 2)
+                Lighting.AddLight(x, y, 0.6f, 0.68f, 0.95f);
+        }
+    }
+
     /// <summary>Stands the player on the site and frames the shot so the ground sits low in the picture.</summary>
-    void Frame(Player player, float shotZoom, float focusOffsetX)
+    void Frame(Player player, float shotZoom, float focusOffsetX, float groundLine = GroundLine)
     {
         zoom = shotZoom;
         player.position = new Vector2(baseX * 16f + 8f - player.width / 2f, groundY * 16f - player.height);
         player.velocity = Vector2.Zero;
         player.fallStart = player.fallStart2 = (int)(player.position.Y / 16f);
-        cameraFocus = new Vector2(player.Center.X + focusOffsetX, groundY * 16f - (GroundLine - 0.5f) * Main.screenHeight / zoom);
+        cameraFocus = new Vector2(player.Center.X + focusOffsetX, groundY * 16f - (groundLine - 0.5f) * Main.screenHeight / zoom);
     }
 
     void Ambient(Player player)
     {
-        Main.dayTime = true;
+        if (night)
+        {
+            // Felling the trees behind the boss leaves gore and drops; keep them out of the sky.
+            foreach (Gore gore in Main.gore)
+                gore.active = false;
+            foreach (Item item in Main.item)
+                item.active = false;
+        }
+        Main.dayTime = !night;
         Main.time = timeOfDay;
+        Main.moonPhase = 0;
+        Main.moonType = 0;
         Main.bloodMoon = false;
         Main.eclipse = false;
         if (Main.raining)
@@ -231,7 +320,10 @@ public class EyeballBossesCapture : ModSystem
         return timer >= 60 && BossComposed(player, 80f, 150f) && ShotsClear(player, "EyeBolt", 3, 60f) && ShotsClear(player, "TearBolt", 1, 60f);
     }
 
-    bool EyeTyrantReady(Player player)
+    bool EyeTyrantReady(Player player) => EnragedReady(player, 0.4f, 2, 40f, 200f);
+
+    /// <summary>Waits for a boss that just enraged, with its Eyelings and a volley of bolts in frame.</summary>
+    bool EnragedReady(Player player, float lifeFraction, int servants, float minOffset, float maxOffset, bool fight = false)
     {
         int eyeling = eyeballBosses.Find<ModNPC>("Eyeling").Type;
         Firing = true;
@@ -240,8 +332,11 @@ public class EyeballBossesCapture : ModSystem
         {
             boss.life = boss.lifeMax;
             // Enrage at the start of a hover, with the next volley due as the Eyelings burst out.
-            if (timer < 60 || boss.ai[0] != 0f || boss.ai[1] > 90f || !BossComposed(player, 60f, 180f))
+            if (timer < 60 || boss.ai[0] != 0f || boss.ai[1] > 90f || !BossComposed(player, minOffset, maxOffset, fight ? 10f : 80f))
+            {
+                why = $"waiting to enrage ai0={boss.ai[0]} ai1={boss.ai[1]} dx={boss.Center.X - player.Center.X} dy={player.Bottom.Y - boss.Bottom.Y}";
                 return false;
+            }
             enragedAt = timer;
             boss.ai[2] = 50f;
         }
@@ -256,27 +351,53 @@ public class EyeballBossesCapture : ModSystem
             }
             return false;
         }
-        boss.life = (int)(boss.lifeMax * 0.4f);
+        boss.life = (int)(boss.lifeMax * lifeFraction);
         int shown = 0;
         foreach (NPC npc in Main.npc)
         {
             if (!npc.active || npc.type != eyeling)
                 continue;
             npc.life = npc.lifeMax;
-            if (Vector2.Distance(npc.Center, player.Center) < 44f || Vector2.Distance(npc.Center, boss.Center) < 70f)
+            if (Vector2.Distance(npc.Center, player.Center) < (fight ? 30f : 44f) || (!fight && Vector2.Distance(npc.Center, boss.Center) < 70f))
+            {
+                why = "eyeling too close";
                 return false;
+            }
             if (InFrame(npc.Center, 16f))
                 shown++;
         }
-        return shown >= 2 && BossComposed(player, 40f, 200f) && ShotsClear(player, "EyeBolt", 4, 60f);
+        if (fight)
+        {
+            bool composed = BossComposed(player, minOffset, maxOffset, 10f);
+            why = $"enraged: eyelings in frame={shown} composed={composed}";
+            return shown >= servants && composed && FightOn(player);
+        }
+        return shown >= servants && BossComposed(player, minOffset, maxOffset, 80f) && ShotsClear(player, "EyeBolt", 4, 60f);
+    }
+
+    /// <summary>True mid-fight: boss bolts crossing the gap towards the player while the player's own shots fly at the boss.</summary>
+    bool FightOn(Player player)
+    {
+        int incoming = 0, outgoing = 0;
+        foreach (Projectile shot in Main.projectile)
+        {
+            if (!shot.active || !InFrame(shot.Center, 0f))
+                continue;
+            if (shot.hostile && shot.Center.X > player.Center.X + 30f && shot.Center.X < boss.Center.X - 30f)
+                incoming++;
+            else if (shot.friendly && shot.owner == player.whoAmI)
+                outgoing++;
+        }
+        why = $"fight: incoming={incoming} outgoing={outgoing}";
+        return incoming >= 2 && outgoing >= 1;
     }
 
     /// <summary>True when the boss hovers to the right of the player, clear of the frame edge.</summary>
-    bool BossComposed(Player player, float minOffset, float maxOffset)
+    bool BossComposed(Player player, float minOffset, float maxOffset, float minAbove = 80f)
     {
         float offset = boss.Center.X - player.Center.X;
         return offset >= minOffset && offset <= maxOffset && InFrame(boss.Center, boss.height * 0.62f)
-            && player.Bottom.Y - boss.Bottom.Y > 80f;
+            && player.Bottom.Y - boss.Bottom.Y > minAbove;
     }
 
     /// <summary>True when enough projectiles of one kind are in frame and none covers the boss or the player.</summary>
