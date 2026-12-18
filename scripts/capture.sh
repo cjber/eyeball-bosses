@@ -221,7 +221,9 @@ from PIL import Image, ImageStat
 out = Path(sys.argv[1])
 dest = Path("docs/screenshots")
 names = ["eye-tyrant-night.png", "watchful-eye.png", "eye-tyrant.png", "treasure-bags.png", "wall-gaze-pet.png", "trophies-and-relics.png"]
-# The night lead is dark by design, so it may have more dark pixels and a lower mean than the daylit shots.
+# The night lead is dark by design, so the daylight brightness limits do not apply to it. It must instead
+# show a lit scene: at least 5 percent of the lower 40 percent of the frame (ground, campfire, boss, player)
+# has a channel above 120. The committed frame measures about 12 percent; a blank or unlit night frame is near 0.
 night = {"eye-tyrant-night.png"}
 failed = False
 for name in names:
@@ -237,16 +239,24 @@ for name in names:
     std = sum(stat.stddev) / 3.0
     pixels = list(im.resize((160, 90)).getdata())
     dark = sum(1 for r, g, b in pixels if (r + g + b) / 3.0 < 20) / len(pixels)
-    print(f"{name}: {w}x{h} mean={mean:.1f} std={std:.1f} dark={dark:.2f}")
+    lit = sum(1 for r, g, b in list(pixels)[160 * 54:] if max(r, g, b) > 120) / (160 * 36)
+    print(f"{name}: {w}x{h} mean={mean:.1f} std={std:.1f} dark={dark:.2f} lit_lower={lit:.2f}")
     if w < 1600 or h < 900:
         print(f"  rejected: too small", file=sys.stderr)
         failed = True
-    if mean < (28.0 if name in night else 38.0) or std < 12.0:
-        print(f"  rejected: dark or blank", file=sys.stderr)
+    if std < 12.0:
+        print(f"  rejected: blank", file=sys.stderr)
         failed = True
-    max_dark = 0.75 if name in night else 0.15
-    if dark > max_dark:
-        print(f"  rejected: more than {max_dark:.0%} dark pixels ({dark:.2f})", file=sys.stderr)
+    if name in night:
+        if lit < 0.05:
+            print(f"  rejected: night frame is not lit ({lit:.2f} of the lower band)", file=sys.stderr)
+            failed = True
+        continue
+    if mean < 38.0:
+        print(f"  rejected: dark", file=sys.stderr)
+        failed = True
+    if dark > 0.15:
+        print(f"  rejected: more than 15 percent dark pixels ({dark:.2f})", file=sys.stderr)
         failed = True
 if failed:
     sys.exit(1)

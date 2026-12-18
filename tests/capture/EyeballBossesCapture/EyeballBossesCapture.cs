@@ -57,6 +57,8 @@ public class EyeballBossesCapture : ModSystem
     double timeOfDay;
     NPC boss;
     int enragedAt;
+    /// <summary>Why the current shot is not ready yet, reported if it times out.</summary>
+    string why = "";
     int unclear;
     Mod eyeballBosses;
 
@@ -156,6 +158,8 @@ public class EyeballBossesCapture : ModSystem
     {
         shotIndex = index;
         timer = 0;
+        enragedAt = 0;
+        why = "";
         Firing = false;
         boss = null;
         night = false;
@@ -285,6 +289,14 @@ public class EyeballBossesCapture : ModSystem
 
     void Ambient(Player player)
     {
+        if (night)
+        {
+            // Felling the trees behind the boss leaves gore and drops; keep them out of the sky.
+            foreach (Gore gore in Main.gore)
+                gore.active = false;
+            foreach (Item item in Main.item)
+                item.active = false;
+        }
         Main.dayTime = !night;
         Main.time = timeOfDay;
         Main.moonPhase = 0;
@@ -310,9 +322,6 @@ public class EyeballBossesCapture : ModSystem
 
     bool EyeTyrantReady(Player player) => EnragedReady(player, 0.4f, 2, 40f, 200f);
 
-    /// <summary>Why the current shot is not ready yet, reported if it times out.</summary>
-    string why = "";
-
     /// <summary>Waits for a boss that just enraged, with its Eyelings and a volley of bolts in frame.</summary>
     bool EnragedReady(Player player, float lifeFraction, int servants, float minOffset, float maxOffset, bool fight = false)
     {
@@ -323,7 +332,7 @@ public class EyeballBossesCapture : ModSystem
         {
             boss.life = boss.lifeMax;
             // Enrage at the start of a hover, with the next volley due as the Eyelings burst out.
-            if (timer < 60 || boss.ai[0] != 0f || boss.ai[1] > 90f || !BossComposed(player, minOffset, maxOffset))
+            if (timer < 60 || boss.ai[0] != 0f || boss.ai[1] > 90f || !BossComposed(player, minOffset, maxOffset, fight ? 10f : 80f))
             {
                 why = $"waiting to enrage ai0={boss.ai[0]} ai1={boss.ai[1]} dx={boss.Center.X - player.Center.X} dy={player.Bottom.Y - boss.Bottom.Y}";
                 return false;
@@ -349,7 +358,7 @@ public class EyeballBossesCapture : ModSystem
             if (!npc.active || npc.type != eyeling)
                 continue;
             npc.life = npc.lifeMax;
-            if (Vector2.Distance(npc.Center, player.Center) < 30f || (!fight && Vector2.Distance(npc.Center, boss.Center) < 70f))
+            if (Vector2.Distance(npc.Center, player.Center) < (fight ? 30f : 44f) || (!fight && Vector2.Distance(npc.Center, boss.Center) < 70f))
             {
                 why = "eyeling too close";
                 return false;
@@ -359,10 +368,11 @@ public class EyeballBossesCapture : ModSystem
         }
         if (fight)
         {
-            why = $"enraged: eyelings in frame={shown} composed={BossComposed(player, minOffset, maxOffset)}";
-            return shown >= servants && BossComposed(player, minOffset, maxOffset) && FightOn(player);
+            bool composed = BossComposed(player, minOffset, maxOffset, 10f);
+            why = $"enraged: eyelings in frame={shown} composed={composed}";
+            return shown >= servants && composed && FightOn(player);
         }
-        return shown >= servants && BossComposed(player, minOffset, maxOffset) && ShotsClear(player, "EyeBolt", 4, 60f);
+        return shown >= servants && BossComposed(player, minOffset, maxOffset, 80f) && ShotsClear(player, "EyeBolt", 4, 60f);
     }
 
     /// <summary>True mid-fight: boss bolts crossing the gap towards the player while the player's own shots fly at the boss.</summary>
@@ -383,11 +393,11 @@ public class EyeballBossesCapture : ModSystem
     }
 
     /// <summary>True when the boss hovers to the right of the player, clear of the frame edge.</summary>
-    bool BossComposed(Player player, float minOffset, float maxOffset)
+    bool BossComposed(Player player, float minOffset, float maxOffset, float minAbove = 80f)
     {
         float offset = boss.Center.X - player.Center.X;
         return offset >= minOffset && offset <= maxOffset && InFrame(boss.Center, boss.height * 0.62f)
-            && player.Bottom.Y - boss.Bottom.Y > 10f;
+            && player.Bottom.Y - boss.Bottom.Y > minAbove;
     }
 
     /// <summary>True when enough projectiles of one kind are in frame and none covers the boss or the player.</summary>

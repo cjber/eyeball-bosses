@@ -5,7 +5,7 @@ A [tModLoader](https://tmodloader.net) mod for Terraria 1.4.4 that adds two eyeb
 [![CI](https://github.com/cjber/eyeball-bosses/actions/workflows/ci.yml/badge.svg)](https://github.com/cjber/eyeball-bosses/actions/workflows/ci.yml)
 [![Release](https://github.com/cjber/eyeball-bosses/actions/workflows/release.yml/badge.svg)](https://github.com/cjber/eyeball-bosses/releases)
 
-![The enraged Eye Tyrant at night, its eyes flying across a campfire clearing at the player](docs/screenshots/eye-tyrant-night.png)
+![The enraged Eye Tyrant at night firing a ring of eye bolts, its Eyelings around it, while the player fights back beside a campfire](docs/screenshots/eye-tyrant-night.png)
 
 The Eye Tyrant fires a ring of eyes into the night.
 
