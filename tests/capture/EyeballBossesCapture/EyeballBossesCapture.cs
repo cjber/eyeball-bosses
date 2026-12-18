@@ -531,12 +531,13 @@ public class EyeballBossesCapture : ModSystem
             if (item.active)
                 item.noGrabDelay = 60;
         }
-        if (timer == 6 || timer == 20 || timer == 60 || timer == 140)
+        if (timer >= 5 && timer <= 8 || timer == 20 || timer == 60 || timer == 140)
         {
             int shown = 0;
             foreach (Item item in Main.item)
                 if (item.active && item.ModItem?.Mod == eyeballBosses)
                     shown++;
+            Mod.Logger.Info($"{Prefix} t{timer} any active items: {Array.FindAll(Main.item, i => i.active).Length}");
             Mod.Logger.Info($"{Prefix} t{timer} loot items on the ground: {shown}, player at {Main.LocalPlayer.Center}, baseX {baseX} groundY {groundY}");
         }
         return timer >= 150;
@@ -592,6 +593,7 @@ public class EyeballBossesCapture : ModSystem
             kept[i].Bottom = new Vector2(x, top);
             kept[i].velocity = Vector2.Zero;
         }
+        Mod.Logger.Info($"{Prefix} laid out {kept.Count} items, active {kept.FindAll(k => k.active).Count}, first at {kept[0].position} type {kept[0].type}");
     }
 
     bool PetReady(Player player)
