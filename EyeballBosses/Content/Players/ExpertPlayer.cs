@@ -1,11 +1,12 @@
 using EyeballBosses.Common;
+using EyeballBosses.Content.Buffs;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace EyeballBosses.Content.Players;
 
-/// <summary>Tracks the Blink Charm and Tyrant's Gaze, the two Treasure Bag accessories.</summary>
+/// <summary>Tracks the Blink Charm and Tyrant's Gaze, the two Treasure Bag accessories. Tyrant's Gaze also Gazes nearby enemies.</summary>
 public class ExpertPlayer : ModPlayer
 {
     public bool blinkCharm;
@@ -37,6 +38,21 @@ public class ExpertPlayer : ModPlayer
         }
     }
 
+    /// <summary>Marks every enemy in range as Gazed. The hit is local, so a client tells the server about each debuff.</summary>
+    void GazeAtNearbyEnemies()
+    {
+        int gazed = ModContent.BuffType<GazedBuff>();
+        for (int i = 0; i < Main.maxNPCs; i++)
+        {
+            NPC npc = Main.npc[i];
+            if (!npc.active || npc.friendly || npc.dontTakeDamage || npc.lifeMax <= 5) continue;
+            if (!SummonRules.InRange(npc.Center.X - Player.Center.X, npc.Center.Y - Player.Center.Y, SummonRules.GazeRange)) continue;
+            npc.AddBuff(gazed, SummonRules.GazedTicks);
+            if (Main.netMode == NetmodeID.MultiplayerClient)
+                NetMessage.SendData(MessageID.AddNPCBuff, -1, -1, null, i, gazed, SummonRules.GazedTicks);
+        }
+    }
+
     public override void OnHurt(Player.HurtInfo info)
     {
         if (blinkCharm && ExpertRules.BlinkCharmReady(blinkCooldown))
@@ -50,6 +66,9 @@ public class ExpertPlayer : ModPlayer
             }
         }
         if (tyrantsGaze)
+        {
             revealTicks = ExpertRules.TyrantsGazeRevealTicks;
+            GazeAtNearbyEnemies();
+        }
     }
 }

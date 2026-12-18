@@ -12,5 +12,6 @@
     <Compile Include="../EyeballBosses/Common/LootRules.cs" Link="LootRules.cs" />
     <Compile Include="../EyeballBosses/Common/ConfigRules.cs" Link="ConfigRules.cs" />
     <Compile Include="../EyeballBosses/Common/ExpertRules.cs" Link="ExpertRules.cs" />
+    <Compile Include="../EyeballBosses/Common/SummonRules.cs" Link="SummonRules.cs" />
   </ItemGroup>
 </Project>

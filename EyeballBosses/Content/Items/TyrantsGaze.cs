@@ -12,7 +12,8 @@ public class TyrantsGaze : ModItem
 {
     public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(
         ExpertRules.TyrantsGazeDefence,
-        ExpertRules.TyrantsGazeRevealTicks / ExpertRules.TicksPerSecond);
+        ExpertRules.TyrantsGazeRevealTicks / ExpertRules.TicksPerSecond,
+        SummonRules.GazedBonusDamage);
 
     public override void SetDefaults()
     {
