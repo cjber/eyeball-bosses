@@ -181,6 +181,7 @@ while (( $(date +%s) < deadline )); do
     break
   fi
   if ! kill -0 "$client_pid" 2>/dev/null; then
+    echo "the capture client exited early after $(( $(date +%s) - deadline + 600 ))s" >&2
     break
   fi
   sleep 1
