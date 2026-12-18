@@ -7,7 +7,7 @@ A [tModLoader](https://tmodloader.net) mod for Terraria 1.4.4 that adds two eyeb
 
 ![The enraged Eye Tyrant at night, its eyes flying across a campfire clearing at the player](docs/screenshots/eye-tyrant-night.png)
 
-The Eye Tyrant fills the night sky with eyes.
+The Eye Tyrant fires a ring of eyes into the night.
 
 ![The Watchful Eye hovering above a player who fires the Tear Staff](docs/screenshots/watchful-eye.png)
 

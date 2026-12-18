@@ -4,7 +4,7 @@ Eyeball Bosses adds two eyeball bosses to Terraria with the full set of boss loo
 
 ![The enraged Eye Tyrant at night, its eyes flying across a campfire clearing at the player](https://raw.githubusercontent.com/cjber/eyeball-bosses/main/docs/screenshots/eye-tyrant-night.png)
 
-The Eye Tyrant fills the night sky with eyes.
+The Eye Tyrant fires a ring of eyes into the night.
 
 ![The Watchful Eye hovering above a player who fires the Tear Staff](https://raw.githubusercontent.com/cjber/eyeball-bosses/main/docs/screenshots/watchful-eye.png)
 
