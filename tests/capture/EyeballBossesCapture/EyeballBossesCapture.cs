@@ -279,16 +279,6 @@ public class EyeballBossesCapture : ModSystem
                 bolts++;
         }
         why = $"summoner: familiars near boss={near} bolts={bolts}";
-        if (timer % 60 == 0)
-        {
-            int familiars = 0, sentries = 0;
-            foreach (Projectile shot in Main.projectile)
-            {
-                if (shot.active && shot.type == familiarType) familiars++;
-                if (shot.active && shot.type == sentryType) sentries++;
-            }
-            Mod.Logger.Info($"{Prefix} t{timer} familiars={familiars} sentries={sentries} bolts={bolts} boss={boss.Center} life={boss.life} player={player.Center} chase={boss.CanBeChasedBy()}");
-        }
         return timer >= 120 && near >= 2 && bolts >= 1 && BossComposed(player, 90f, 230f, 90f);
     }
 
@@ -532,15 +522,6 @@ public class EyeballBossesCapture : ModSystem
             if (item.active)
                 item.noGrabDelay = 60;
         }
-        if (timer >= 5 && timer <= 8 || timer == 20 || timer == 60 || timer == 140)
-        {
-            int shown = 0;
-            foreach (Item item in Main.item)
-                if (item.active && item.ModItem?.Mod == eyeballBosses)
-                    shown++;
-            Mod.Logger.Info($"{Prefix} t{timer} any active items: {Array.FindAll(Main.item, i => i.active).Length}");
-            Mod.Logger.Info($"{Prefix} t{timer} loot items on the ground: {shown}, player at {Main.LocalPlayer.Center}, baseX {baseX} groundY {groundY}");
-        }
         return timer >= 150;
     }
 
@@ -594,7 +575,6 @@ public class EyeballBossesCapture : ModSystem
             kept[i].Bottom = new Vector2(x, top);
             kept[i].velocity = Vector2.Zero;
         }
-        Mod.Logger.Info($"{Prefix} laid out {kept.Count} items, active {kept.FindAll(k => k.active).Count}, first at {kept[0].position} type {kept[0].type}");
     }
 
     bool PetReady(Player player)
