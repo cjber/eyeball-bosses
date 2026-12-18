@@ -255,6 +255,7 @@ public class EyeballBossesCapture : ModSystem
         int familiarType = eyeballBosses.Find<ModProjectile>("EyelingFamiliar").Type;
         int sentryType = eyeballBosses.Find<ModProjectile>("IrisSentry").Type;
         int boltType = eyeballBosses.Find<ModProjectile>("IrisSentryBolt").Type;
+        player.maxMinions = 4;
         player.AddBuff(eyeballBosses.Find<ModBuff>("EyelingFamiliarBuff").Type, 3600);
         boss.AddBuff(eyeballBosses.Find<ModBuff>("GazedBuff").Type, 3600);
         boss.life = boss.lifeMax;
@@ -285,7 +286,7 @@ public class EyeballBossesCapture : ModSystem
                 if (shot.active && shot.type == familiarType) familiars++;
                 if (shot.active && shot.type == sentryType) sentries++;
             }
-            Mod.Logger.Info($"{Prefix} t{timer} familiars={familiars} sentries={sentries} boss={boss.Center} life={boss.life} player={player.Center} chase={boss.CanBeChasedBy()}");
+            Mod.Logger.Info($"{Prefix} t{timer} familiars={familiars} sentries={sentries} bolts={bolts} boss={boss.Center} life={boss.life} player={player.Center} chase={boss.CanBeChasedBy()}");
         }
         return timer >= 120 && near >= 2 && bolts >= 1 && BossComposed(player, 90f, 230f, 90f);
     }
