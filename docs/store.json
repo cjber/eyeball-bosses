@@ -5,6 +5,11 @@
   "game_versions": ["1.4.4"],
   "gallery": [
     {
+      "file": "docs/screenshots/eye-tyrant-night.png",
+      "title": "The Eye Tyrant at night",
+      "description": "The Eye Tyrant fills the night sky with eyes."
+    },
+    {
       "file": "docs/screenshots/watchful-eye.png",
       "title": "The Watchful Eye",
       "description": "The Watchful Eye hovers above the player and fires a spread of eye bolts, while the player fights back with the Tear Staff it drops."

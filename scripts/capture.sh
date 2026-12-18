@@ -212,12 +212,6 @@ client_pid=
 exec 3>&- 2>/dev/null || true
 rm -f "$fifo"
 
-# CAPTURE_ONLY=<shot>,<shot> takes just those shots and leaves docs/screenshots alone.
-if [[ -n ${CAPTURE_ONLY:-} ]]; then
-  echo "captured $CAPTURE_ONLY into $out"
-  exit 0
-fi
-
 python3 - "$out" <<'PY'
 import shutil
 import sys
@@ -226,7 +220,9 @@ from PIL import Image, ImageStat
 
 out = Path(sys.argv[1])
 dest = Path("docs/screenshots")
-names = ["watchful-eye.png", "eye-tyrant.png", "treasure-bags.png", "wall-gaze-pet.png", "trophies-and-relics.png"]
+names = ["eye-tyrant-night.png", "watchful-eye.png", "eye-tyrant.png", "treasure-bags.png", "wall-gaze-pet.png", "trophies-and-relics.png"]
+# The night lead is dark by design, so it may have more dark pixels and a lower mean than the daylit shots.
+night = {"eye-tyrant-night.png"}
 failed = False
 for name in names:
     path = out / name
@@ -245,11 +241,12 @@ for name in names:
     if w < 1600 or h < 900:
         print(f"  rejected: too small", file=sys.stderr)
         failed = True
-    if mean < 38.0 or std < 12.0:
+    if mean < (28.0 if name in night else 38.0) or std < 12.0:
         print(f"  rejected: dark or blank", file=sys.stderr)
         failed = True
-    if dark > 0.15:
-        print(f"  rejected: more than 15 percent dark pixels ({dark:.2f})", file=sys.stderr)
+    max_dark = 0.75 if name in night else 0.15
+    if dark > max_dark:
+        print(f"  rejected: more than {max_dark:.0%} dark pixels ({dark:.2f})", file=sys.stderr)
         failed = True
 if failed:
     sys.exit(1)

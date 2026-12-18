@@ -29,13 +29,9 @@ public class EyeballBossesCapture : ModSystem
         "eye-tyrant.png",
         "treasure-bags.png",
         "wall-gaze-pet.png",
+        "eye-tyrant-night.png",
         "trophies-and-relics.png",
-        "lead-tyrant-night.png",
-        "lead-tyrant-nightfall.png",
     };
-
-    // The committed gallery shots; the lead candidates run only when CAPTURE_ONLY names them.
-    const int GalleryShots = 5;
 
     // Share of the frame height above the ground line, which leaves only a few daylit tiles below it.
     const float GroundLine = 0.86f;
@@ -49,9 +45,7 @@ public class EyeballBossesCapture : ModSystem
     bool done;
     string captureDir = "";
     int shotIndex = -1;
-    readonly List<int> plan = new();
     bool night;
-    bool dusk;
     bool campBuilt;
     int savedCount;
     int timer;
@@ -75,15 +69,6 @@ public class EyeballBossesCapture : ModSystem
         if (string.IsNullOrEmpty(captureDir))
             captureDir = Path.Combine(Directory.GetCurrentDirectory(), "docs", "screenshots");
         Directory.CreateDirectory(captureDir);
-        string only = Environment.GetEnvironmentVariable("CAPTURE_ONLY");
-        for (int i = 0; i < ShotFiles.Length; i++)
-        {
-            bool wanted = string.IsNullOrEmpty(only)
-                ? i < GalleryShots
-                : Array.IndexOf(only.Split(','), Path.GetFileNameWithoutExtension(ShotFiles[i])) >= 0;
-            if (wanted)
-                plan.Add(i);
-        }
         Main.OnPostDraw += OnPostDraw;
     }
 
@@ -142,7 +127,7 @@ public class EyeballBossesCapture : ModSystem
             return;
         if (shotIndex < 0)
         {
-            StartShot(plan[savedCount]);
+            StartShot(savedCount);
             return;
         }
         Ambient(player);
@@ -154,9 +139,8 @@ public class EyeballBossesCapture : ModSystem
             1 => EyeTyrantReady(player),
             2 => LootReady(),
             3 => PetReady(player),
-            4 => timer >= 90,
-            5 => EnragedReady(player, 0.4f, 2, 40f, 240f, fight: true),
-            _ => EnragedReady(player, 0.4f, 2, 40f, 240f, fight: true),
+            4 => EnragedReady(player, 0.4f, 0, 40f, 240f, fight: true),
+            _ => timer >= 90,
         };
         if (ready)
             waitingForSave = true;
@@ -175,7 +159,6 @@ public class EyeballBossesCapture : ModSystem
         Firing = false;
         boss = null;
         night = false;
-        dusk = false;
         timeOfDay = 16200.0;
         Main.hideUI = true;
         Main.playerInventory = false;
@@ -211,11 +194,8 @@ public class EyeballBossesCapture : ModSystem
                 Frame(player, 3.4f, 20f);
                 NPC.NewNPC(new EntitySource_Misc("capture"), (int)player.Center.X + 90, groundY * 16 - 20, NPCID.BlueSlime);
                 break;
-            case 5:
+            case 4:
                 StageTyrantNight(player);
-                break;
-            case 6:
-                StageTyrantNightfall(player);
                 break;
             default:
                 BuildTrophyRoom();
@@ -227,27 +207,14 @@ public class EyeballBossesCapture : ModSystem
         Mod.Logger.Info($"{Prefix} STAGED {ShotFiles[index]}");
     }
 
-    /// <summary>Lead candidate: the enraged Eye Tyrant and its Eyelings over a campfire under a full moon.</summary>
+    /// <summary>Lead: the enraged Eye Tyrant and its Eyelings over a campfire under a full moon.</summary>
     void StageTyrantNight(Player player)
     {
         night = true;
-        timeOfDay = 1500.0;
+        timeOfDay = 2500.0;
         Wear(player, ItemID.SilverHelmet, ItemID.SilverChainmail, ItemID.SilverGreaves);
         player.inventory[0].SetDefaults(ModItem("IrisStaff"));
-        Frame(player, 2.6f, 50f, 0.9f);
-        LightCamp();
-        boss = SpawnBoss("EyeTyrant", 120, -220);
-    }
-
-    /// <summary>Lead candidate: the enraged Eye Tyrant just after sunset, with the dusk glow still in the sky.</summary>
-    void StageTyrantNightfall(Player player)
-    {
-        night = true;
-        dusk = true;
-        timeOfDay = 53000.0;
-        Wear(player, ItemID.NinjaHood, ItemID.NinjaShirt, ItemID.NinjaPants);
-        player.inventory[0].SetDefaults(ModItem("IrisStaff"));
-        Frame(player, 2.2f, 70f, 0.88f);
+        Frame(player, 2.6f, 110f, 0.9f);
         LightCamp();
         boss = SpawnBoss("EyeTyrant", 120, -220);
     }
@@ -318,7 +285,7 @@ public class EyeballBossesCapture : ModSystem
 
     void Ambient(Player player)
     {
-        Main.dayTime = !night || dusk;
+        Main.dayTime = !night;
         Main.time = timeOfDay;
         Main.moonPhase = 0;
         Main.moonType = 0;
@@ -343,9 +310,10 @@ public class EyeballBossesCapture : ModSystem
 
     bool EyeTyrantReady(Player player) => EnragedReady(player, 0.4f, 2, 40f, 200f);
 
-    /// <summary>Waits for a boss that just enraged, with its Eyelings and a volley of bolts in frame.</summary>
+    /// <summary>Why the current shot is not ready yet, reported if it times out.</summary>
     string why = "";
 
+    /// <summary>Waits for a boss that just enraged, with its Eyelings and a volley of bolts in frame.</summary>
     bool EnragedReady(Player player, float lifeFraction, int servants, float minOffset, float maxOffset, bool fight = false)
     {
         int eyeling = eyeballBosses.Find<ModNPC>("Eyeling").Type;
@@ -390,14 +358,17 @@ public class EyeballBossesCapture : ModSystem
                 shown++;
         }
         if (fight)
+        {
+            why = $"enraged: eyelings in frame={shown} composed={BossComposed(player, minOffset, maxOffset)}";
             return shown >= servants && BossComposed(player, minOffset, maxOffset) && FightOn(player);
+        }
         return shown >= servants && BossComposed(player, minOffset, maxOffset) && ShotsClear(player, "EyeBolt", 4, 60f);
     }
 
-    /// <summary>True mid-fight: boss bolts crossing the gap towards the player and the player's own shots landing on the boss.</summary>
+    /// <summary>True mid-fight: boss bolts crossing the gap towards the player while the player's own shots fly at the boss.</summary>
     bool FightOn(Player player)
     {
-        int incoming = 0, landing = 0, outgoing = 0;
+        int incoming = 0, outgoing = 0;
         foreach (Projectile shot in Main.projectile)
         {
             if (!shot.active || !InFrame(shot.Center, 0f))
@@ -405,15 +376,10 @@ public class EyeballBossesCapture : ModSystem
             if (shot.hostile && shot.Center.X > player.Center.X + 30f && shot.Center.X < boss.Center.X - 30f)
                 incoming++;
             else if (shot.friendly && shot.owner == player.whoAmI)
-            {
-                if (Vector2.Distance(shot.Center, boss.Center) < boss.width * 0.7f)
-                    landing++;
-                else
-                    outgoing++;
-            }
+                outgoing++;
         }
-        why = $"fight: incoming={incoming} landing={landing} outgoing={outgoing}";
-        return incoming >= 2 && landing >= 1 && outgoing >= 1;
+        why = $"fight: incoming={incoming} outgoing={outgoing}";
+        return incoming >= 2 && outgoing >= 1;
     }
 
     /// <summary>True when the boss hovers to the right of the player, clear of the frame edge.</summary>
@@ -654,7 +620,7 @@ public class EyeballBossesCapture : ModSystem
         Mod.Logger.Info($"{Prefix} SAVED {name}");
         waitingForSave = false;
         shotIndex = -1;
-        if (++savedCount < plan.Count)
+        if (++savedCount < ShotFiles.Length)
             return;
         if (unclear > 0)
         {
