@@ -310,6 +310,7 @@ public class EyeballBossTestSystem : ModSystem
 
         CheckSummoner(Check, watchfulEye, eyeTyrant, watchfulBag, tyrantBag);
         CheckBossDeath(Check);
+        CheckWallGazeUse(Check);
 
         Mod.Logger.Info($"{Prefix} DONE pass={passed} fail={failed}");
     }
@@ -384,6 +385,18 @@ public class EyeballBossTestSystem : ModSystem
         // The Tyrant's Gaze tooltip states the flat bonus Gazed grants.
         check("Tyrant's Gaze tooltip names the Gazed bonus",
             ModContent.GetInstance<TyrantsGaze>().Tooltip.Value.Contains(SummonRules.GazedBonusDamage + " more damage"));
+    }
+
+    static void CheckWallGazeUse(Action<string, bool> check)
+    {
+        Player player = Main.player[Main.myPlayer];
+        int whoAmI = player.whoAmI;
+        player.whoAmI = Main.myPlayer;
+        var item = new Item(ModContent.ItemType<WallGazeItem>());
+        item.ModItem.UseItem(player);
+        check("using Wall's Gaze applies its pet buff", player.HasBuff(item.buffType));
+        player.ClearBuff(item.buffType);
+        player.whoAmI = whoAmI;
     }
 
     static void CheckBossDeath(Action<string, bool> check)
