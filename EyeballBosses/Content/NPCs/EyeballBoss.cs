@@ -104,7 +104,20 @@ public abstract class EyeballBoss : ModNPC
         }
         // Both the loot table and the boss potion roll use the NPC position.
         if (closest != null)
+        {
             NPC.Center = closest.Center;
+            return true;
+        }
+
+        // A lingering attack can finish the fight after the last player dies.
+        Vector2 drop = NPC.Center;
+        while (drop.Y > 16f)
+        {
+            drop.Y -= 16f;
+            if (Blocked(drop)) continue;
+            NPC.Center = drop;
+            break;
+        }
         return true;
     }
 

@@ -438,6 +438,13 @@ public class EyeballBossTestSystem : ModSystem
             check("the Eye Tyrant's opening volley includes homing bolts",
                 first.Any(p => p.ai[0] > 0.5f));
 
+            player.dead = true;
+            check("a posthumous kill lifts buried loot into clear space",
+                tyrant.ModNPC.PreKill() && tyrant.Center.Y < solid.Y
+                && !Collision.SolidCollision(tyrant.Center - new Vector2(10f), 20, 20));
+            player.dead = false;
+            tyrant.Center = solid;
+
             tyrant.life = 0;
             tyrant.NPCLoot();
             check("the buried Tyrant drops its potions at the participant",
