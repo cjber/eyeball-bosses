@@ -38,9 +38,10 @@ The Eye Tyrant is a hardmode boss. Craft a Prismatic Iris at a Mythril or Oricha
 
 ## Loot
 
-- Watchful Eye, Normal mode: 1 to 2 Ocular Lens, 5 to 10 Lesser Healing Potions and a Tear Staff (1 in 3 by default). The Eyeling Staff drops at the same odds.
-- Eye Tyrant, Normal mode: 2 to 3 Ocular Lens, 5 to 10 Greater Healing Potions and an Iris Staff (1 in 3 by default). The Iris Sentry Staff drops at the same odds.
-- Expert and Master mode: the same drops come from each boss's Treasure Bag. The Watchful Eye bag also holds the Blink Charm and the Eye Tyrant bag holds Tyrant's Gaze.
+- In every mode, the Watchful Eye drops 5 to 15 Lesser Healing Potions and the Eye Tyrant drops 5 to 15 Greater Healing Potions when defeated.
+- Watchful Eye, Normal mode: 1 to 2 Ocular Lens and a Tear Staff (1 in 3 by default). The Eyeling Staff drops at the same odds.
+- Eye Tyrant, Normal mode: 2 to 3 Ocular Lens and an Iris Staff (1 in 3 by default). The Iris Sentry Staff drops at the same odds.
+- Expert and Master mode: the lenses and staves come from each boss's Treasure Bag. The Watchful Eye bag also holds the Blink Charm and the Eye Tyrant bag holds Tyrant's Gaze.
 - Trophy: 1 in 10 in every mode. Mask: 1 in 7 in every mode, from the Treasure Bag in Expert and Master mode. Relic: always dropped in Master Mode.
 - Tear Staff: magic staff, 26 damage, 8 mana, fires a Tear Bolt that pierces up to three enemies.
 - Iris Staff: magic staff, 66 damage, 14 mana, fires an Iris Orb that curves toward nearby enemies and pierces twice.

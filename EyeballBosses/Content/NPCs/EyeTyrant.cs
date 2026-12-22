@@ -35,6 +35,11 @@ public class EyeTyrant : EyeballBoss
         Music = MusicID.Boss2;
     }
 
+    public override void BossLoot(ref int potionType)
+    {
+        potionType = ItemID.GreaterHealingPotion;
+    }
+
     protected override void FireVolley(NPC npc, Player player, bool enraged)
     {
         int type = ModContent.ProjectileType<EyeBolt>();
