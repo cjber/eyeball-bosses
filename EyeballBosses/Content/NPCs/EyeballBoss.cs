@@ -1,6 +1,7 @@
 using System;
 using EyeballBosses.Common;
 using EyeballBosses.Content.Config;
+using EyeballBosses.Content.Projectiles;
 using EyeballBosses.Content.Systems;
 using Microsoft.Xna.Framework;
 using Terraria;
@@ -82,8 +83,39 @@ public abstract class EyeballBoss : ModNPC
         npcLoot.Add(ItemDropRule.MasterModeCommonDrop(RelicType));
     }
 
+    public override bool PreKill()
+    {
+        static bool Blocked(Vector2 center) => Collision.SolidCollision(center - new Vector2(10f), 20, 20);
+
+        if (!Blocked(NPC.Center))
+            return true;
+
+        Player closest = null;
+        float bestDistance = float.MaxValue;
+        for (int i = 0; i < Main.maxPlayers; i++)
+        {
+            Player player = Main.player[i];
+            if (!NPC.playerInteraction[i] || !player.active || player.dead || player.ghost) continue;
+            if (Blocked(player.Center)) continue;
+            float distance = Vector2.DistanceSquared(player.Center, NPC.Center);
+            if (distance >= bestDistance) continue;
+            bestDistance = distance;
+            closest = player;
+        }
+        // Both the loot table and the boss potion roll use the NPC position.
+        if (closest != null)
+            NPC.Center = closest.Center;
+        return true;
+    }
+
     public override void OnKill()
     {
+        int eyeBolt = ModContent.ProjectileType<EyeBolt>();
+        foreach (Projectile projectile in Main.ActiveProjectiles)
+        {
+            if (projectile.type == eyeBolt && projectile.ai[1] == NPC.whoAmI + 1)
+                projectile.Kill();
+        }
         NPC.SetEventFlagCleared(ref DownedFlag, -1);
     }
 
@@ -311,6 +343,7 @@ public abstract class EyeballBoss : ModNPC
 
     protected static void Shoot(NPC npc, Vector2 origin, Vector2 velocity, int type, int damage, float ai0 = 0f)
     {
-        Projectile.NewProjectile(npc.GetSource_FromAI(), origin, velocity, type, damage, 1f, Main.myPlayer, ai0);
+        // Reserve zero for unowned bolts. ai[0] controls homing.
+        Projectile.NewProjectile(npc.GetSource_FromAI(), origin, velocity, type, damage, 1f, Main.myPlayer, ai0, npc.whoAmI + 1);
     }
 }
