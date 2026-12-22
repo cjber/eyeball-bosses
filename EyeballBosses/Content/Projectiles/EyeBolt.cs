@@ -1,4 +1,3 @@
-using System;
 using EyeballBosses.Common;
 using Microsoft.Xna.Framework;
 using Terraria;
@@ -14,6 +13,8 @@ public class EyeBolt : ModProjectile
     {
         ProjectileID.Sets.TrailCacheLength[Type] = 5;
         ProjectileID.Sets.TrailingMode[Type] = 0;
+        // Both bosses already derive bolt damage from scaled NPC.damage, so do not scale it again.
+        ProjectileID.Sets.PlayerHurtDamageIgnoresDifficultyScaling[Type] = true;
     }
 
     public override void SetDefaults()
