@@ -87,6 +87,8 @@ public class EyeballBossTestSystem : ModSystem
             irisProjectile.friendly && !irisProjectile.hostile
             && irisProjectile.DamageType == DamageClass.Magic && irisProjectile.penetrate == 2);
         Check("Eye Bolt is hostile", hostileBolt.hostile && !hostileBolt.friendly);
+        Check("Eye Bolt ignores difficulty damage scaling",
+            ProjectileID.Sets.PlayerHurtDamageIgnoresDifficultyScaling[eyeBolt]);
 
         NPC watchNpc = ContentSamples.NpcsByNetId[watchfulEye];
         NPC tyrantNpc = ContentSamples.NpcsByNetId[eyeTyrant];

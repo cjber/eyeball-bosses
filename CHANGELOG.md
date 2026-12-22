@@ -7,6 +7,8 @@ All notable changes to this project are documented here, in [Keep a Changelog](h
 ### Fixed
 
 - Bosses now drop Terraria's default 5 to 15 healing potions when killed instead of adding extra potions to their loot tables and Treasure Bags. The Eye Tyrant drops Greater Healing Potions.
+- Eye bolts no longer have their damage scaled a second time in Expert and Master Mode.
+- Renamed the config menu entry to Difficulty and loot so it does not repeat the mod name.
 
 ## [1.3.0] - 2026-12-18
 

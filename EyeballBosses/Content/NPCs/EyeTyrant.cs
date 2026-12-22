@@ -1,6 +1,5 @@
 using System;
 using EyeballBosses.Common;
-using EyeballBosses.Content.Config;
 using EyeballBosses.Content.Items;
 using EyeballBosses.Content.Projectiles;
 using EyeballBosses.Content.Systems;

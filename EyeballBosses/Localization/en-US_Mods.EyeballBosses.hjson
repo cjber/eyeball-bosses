@@ -163,7 +163,7 @@ Buffs: {
 
 Configs: {
 	EyeballConfig: {
-		DisplayName: Eyeball Bosses
+		DisplayName: Difficulty and loot
 
 		BossHealthMultiplier: {
 			Label: Boss health multiplier
