@@ -2,7 +2,6 @@ using EyeballBosses.Common;
 using EyeballBosses.Content.Config;
 using EyeballBosses.Content.Items;
 using Terraria.GameContent.ItemDropRules;
-using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace EyeballBosses.Content.NPCs;
@@ -21,7 +20,6 @@ public static class BossDrops
         ItemDropRule.Common(ModContent.ItemType<OcularLens>(), 1, 1, 2),
         ItemDropRule.Common(ModContent.ItemType<TearStaff>(), StaffChance()),
         ItemDropRule.Common(ModContent.ItemType<EyelingStaff>(), StaffChance()),
-        ItemDropRule.Common(ItemID.LesserHealingPotion, 1, 5, 10),
     };
 
     public static IItemDropRule[] EyeTyrant() => new[]
@@ -29,6 +27,5 @@ public static class BossDrops
         ItemDropRule.Common(ModContent.ItemType<OcularLens>(), 1, 2, 3),
         ItemDropRule.Common(ModContent.ItemType<IrisStaff>(), StaffChance()),
         ItemDropRule.Common(ModContent.ItemType<IrisSentryStaff>(), StaffChance()),
-        ItemDropRule.Common(ItemID.GreaterHealingPotion, 1, 5, 10),
     };
 }

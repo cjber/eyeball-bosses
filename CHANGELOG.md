@@ -4,6 +4,10 @@ All notable changes to this project are documented here, in [Keep a Changelog](h
 
 ## [Unreleased]
 
+### Fixed
+
+- Bosses now drop Terraria's default 5 to 15 healing potions when killed instead of adding extra potions to their loot tables and Treasure Bags. The Eye Tyrant drops Greater Healing Potions.
+
 ## [1.3.0] - 2026-12-18
 
 ### Added

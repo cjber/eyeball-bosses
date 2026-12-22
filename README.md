@@ -39,13 +39,13 @@ Both bosses' trophies and Master Mode relics in a furnished trophy room, with th
 
 A pre-hardmode boss. Craft a Watchful Lens at a Demon or Crimson Altar from 6 Lens and either 3 Rotten Chunks or 3 Vertebrae, then use it. The boss hovers above you, fires spreads of eye bolts and charges. Below 55% health it fires wider spreads plus a ring of bolts and spawns two Eyelings.
 
-In Normal mode it drops 1 to 2 Ocular Lens, 5 to 10 Lesser Healing Potions and a Tear Staff (1 in 3 by default). The Eyeling Staff drops at the same odds. In Expert and Master mode those drops come from its Treasure Bag, which also holds the Blink Charm.
+In every mode it drops 5 to 15 Lesser Healing Potions. In Normal mode it also drops 1 to 2 Ocular Lens and a Tear Staff (1 in 3 by default). The Eyeling Staff drops at the same odds. In Expert and Master mode the Ocular Lens and staves come from its Treasure Bag, which also holds the Blink Charm.
 
 ### Eye Tyrant
 
 A hardmode boss. Craft a Prismatic Iris at a Mythril or Orichalcum Anvil from 1 Ocular Lens, 3 Souls of Sight and 5 Hallowed Bars, then use it. The boss fires aimed eye bolts and rings of homing bolts and charges. At low health it fires larger rings, spawns three Eyelings and, once, blinks in front of you before its first charge after it enrages.
 
-In Normal mode it drops 2 to 3 Ocular Lens, 5 to 10 Greater Healing Potions and an Iris Staff (1 in 3 by default). The Iris Sentry Staff drops at the same odds. In Expert and Master mode those drops come from its Treasure Bag, which also holds Tyrant's Gaze.
+In every mode it drops 5 to 15 Greater Healing Potions. In Normal mode it also drops 2 to 3 Ocular Lens and an Iris Staff (1 in 3 by default). The Iris Sentry Staff drops at the same odds. In Expert and Master mode the Ocular Lens and staves come from its Treasure Bag, which also holds Tyrant's Gaze.
 
 ### Loot shared by both bosses
 

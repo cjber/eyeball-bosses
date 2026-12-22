@@ -180,17 +180,30 @@ public class EyeballBossTestSystem : ModSystem
         HashSet<int> watchfulDrops = NpcDrops(watchfulEye);
         HashSet<int> tyrantDrops = NpcDrops(eyeTyrant);
         Check("Watchful Eye drops its bag, trophy, relic, mask and normal loot",
-            watchfulDrops.IsSupersetOf(new[] { watchfulBag, watchfulTrophy, watchfulRelic, watchfulMask, ocularLens, tearStaff, ItemID.LesserHealingPotion }));
+            watchfulDrops.IsSupersetOf(new[] { watchfulBag, watchfulTrophy, watchfulRelic, watchfulMask, ocularLens, tearStaff }));
         Check("Eye Tyrant drops its bag, trophy, relic, mask and normal loot",
-            tyrantDrops.IsSupersetOf(new[] { tyrantBag, tyrantTrophy, tyrantRelic, tyrantMask, ocularLens, irisStaff, ItemID.GreaterHealingPotion }));
+            tyrantDrops.IsSupersetOf(new[] { tyrantBag, tyrantTrophy, tyrantRelic, tyrantMask, ocularLens, irisStaff }));
         Check("the expert accessories only come from the bags",
             !watchfulDrops.Contains(blinkCharm) && !tyrantDrops.Contains(tyrantsGaze));
         HashSet<int> watchfulBagLoot = DroppedItems(Main.ItemDropsDB.GetRulesForItemID(watchfulBag));
         HashSet<int> tyrantBagLoot = DroppedItems(Main.ItemDropsDB.GetRulesForItemID(tyrantBag));
         Check("Watchful Eye bag holds the Blink Charm, mask and normal loot",
-            watchfulBagLoot.IsSupersetOf(new[] { blinkCharm, watchfulMask, ocularLens, tearStaff, ItemID.LesserHealingPotion }));
+            watchfulBagLoot.IsSupersetOf(new[] { blinkCharm, watchfulMask, ocularLens, tearStaff }));
         Check("Eye Tyrant bag holds Tyrant's Gaze, mask and normal loot",
-            tyrantBagLoot.IsSupersetOf(new[] { tyrantsGaze, tyrantMask, ocularLens, irisStaff, ItemID.GreaterHealingPotion }));
+            tyrantBagLoot.IsSupersetOf(new[] { tyrantsGaze, tyrantMask, ocularLens, irisStaff }));
+        int[] potions = { ItemID.LesserHealingPotion, ItemID.GreaterHealingPotion };
+        Check("boss loot rules do not duplicate the potion drop",
+            !watchfulDrops.Overlaps(potions) && !tyrantDrops.Overlaps(potions));
+        Check("Treasure Bags do not duplicate the potion drop",
+            !watchfulBagLoot.Overlaps(potions) && !tyrantBagLoot.Overlaps(potions));
+        int watchfulPotion = ItemID.LesserHealingPotion;
+        ModContent.GetModNPC(watchfulEye).BossLoot(ref watchfulPotion);
+        Check("Watchful Eye keeps the default Lesser Healing Potion boss drop",
+            watchfulPotion == ItemID.LesserHealingPotion);
+        int tyrantPotion = ItemID.LesserHealingPotion;
+        ModContent.GetModNPC(eyeTyrant).BossLoot(ref tyrantPotion);
+        Check("Eye Tyrant overrides the boss drop to Greater Healing Potion",
+            tyrantPotion == ItemID.GreaterHealingPotion);
 
         Check("the Goat Skull matcher recognises the vanilla Master Mode per-player drop",
             EyeDropGlobalNPC.IsGoatMountRule(ItemDropRule.MasterModeDropOnAllPlayers(LootRules.GoatSkullItemId, 4))
