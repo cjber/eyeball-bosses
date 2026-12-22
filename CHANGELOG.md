@@ -6,6 +6,7 @@ All notable changes to this project are documented here, in [Keep a Changelog](h
 
 ### Fixed
 
+- Using Wall's Gaze now summons the pet.
 - Eye bolts now disappear when the boss that fired them dies.
 - Buried boss rewards now drop at the nearest living participant with room to collect them, or in clear space above the boss if nobody qualifies.
 - Bosses now drop Terraria's default 5 to 15 healing potions when killed instead of adding extra potions to their loot tables and Treasure Bags. The Eye Tyrant drops Greater Healing Potions.

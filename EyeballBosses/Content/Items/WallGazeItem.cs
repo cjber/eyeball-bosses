@@ -22,4 +22,11 @@ public class WallGazeItem : ModItem
         Item.rare = ItemRarityID.Master;
         Item.value = Item.sellPrice(gold: 5);
     }
+
+    // Vanilla applies buffType itself only for its own pet items.
+    public override bool? UseItem(Player player)
+    {
+        if (player.whoAmI == Main.myPlayer) player.AddBuff(Item.buffType, 3600);
+        return true;
+    }
 }
