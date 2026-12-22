@@ -1,27 +1,27 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "baaea86ac6e261b32f149ec6a87f5f75c84796a91502b101a537edbd78ff8f9d",
+  "input_digest": "868376bf6cd4ebe5c408cf3dc88e448eed53e9eddcb29cee908b3875d531fca4",
   "digest_scheme": 4,
-  "source_commit": "28ec95fd9032f893ab93fce4c0c5132e8c0df21e",
+  "source_commit": "5b4efa930725f35d94818ad4427cf16b0d31f73f",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-22T10:32:22Z"
+    "finished_at": "2026-12-22T11:01:22Z"
   },
   "review": {
     "reviewer": "model:gpt-6",
-    "reviewed_at": "2026-12-22T10:32:35Z",
+    "reviewed_at": "2026-12-22T11:01:36Z",
     "coverage": {
       "verdict": "pass",
-      "note": "Both bosses and their volleys are clear at dusk, night and in daylight. Separate frames show the summoner attacks, loot shelves, pet and relic room."
+      "note": "The daylight Watchful Eye and two Tyrant fights show distinct volleys. The summoner setup, paired bags, loot shelves, pet, trophies and relics each have a separate view."
     }
   },
   "images": [
     {
       "path": "docs/screenshots/eye-tyrant-night.png",
       "kind": "capture",
-      "sha256": "313e6ce21b87e11c6e9031c4120610a364b8451e095f6700c82d30dbd0332844",
+      "sha256": "b852b47db70e75398f20550412498aa34c47c0d5804bd87b9bc4fa34e3f24e89",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -38,7 +38,7 @@
     {
       "path": "docs/screenshots/eye-tyrant.png",
       "kind": "capture",
-      "sha256": "3cd07bc0ba89e36fff9eedf1e65fe09ae833229760fa89d09ad86d617aee7fe7",
+      "sha256": "d8edfa6f7feb9ef73cf82a591f65454c7a65c814c1e57db942aaa78434306ef4",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -55,7 +55,7 @@
     {
       "path": "docs/screenshots/summoner.png",
       "kind": "capture",
-      "sha256": "5bd9e13a78fcb65c355d3a4fc785ff6baa50ace6fdb1f458faeb23a75c709724",
+      "sha256": "be8c6760790755af03425c1771bf3d12f1b4348d11ec494bdf0dda52396925a8",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -67,12 +67,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Eyeling Familiars and an Iris Sentry attacking a Gazed Eye Tyrant, with the sighting mark above it."
+      "note": "The summoner and floating eye attack the Tyrant above a torchlit clearing."
     },
     {
       "path": "docs/screenshots/treasure-bags.png",
       "kind": "capture",
-      "sha256": "dea5800a87fa9df5e60281a1901cffcec82f1f1bde8ee1bbe9c61e0fd3bf232c",
+      "sha256": "e6055fbbc65ab3b20d355dda494c21d658b8ae21afac7692c248497209ec72f7",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -89,7 +89,7 @@
     {
       "path": "docs/screenshots/trophies-and-relics.png",
       "kind": "capture",
-      "sha256": "6a9bba78de89ad288f0af79007af1d5f8aabba37aa568bc906da3ea475920d7b",
+      "sha256": "7f19aa1853beb6792a80148edfb2ce9949872b56b324405baed4e3d6531231b9",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -106,7 +106,7 @@
     {
       "path": "docs/screenshots/wall-gaze-pet.png",
       "kind": "capture",
-      "sha256": "da8f49d726ca6000bd63211054baa245f7c33fe8ca6070e9de92a76a44995519",
+      "sha256": "4b45d2c7ebed2bda44da93587205c9b91f63a3b6f6b0a27112eabb5d1442d918",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -123,7 +123,7 @@
     {
       "path": "docs/screenshots/watchful-eye.png",
       "kind": "capture",
-      "sha256": "4626e3557d603a3981024109c760975dec8dbce3a61799e9058cc6cb068b3f36",
+      "sha256": "aac53f12770de1cc0af172b6104bb716361eb49ebbb06eb1f45ad831e98ed70e",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
