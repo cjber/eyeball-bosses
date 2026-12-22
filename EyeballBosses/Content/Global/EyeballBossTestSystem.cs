@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using EyeballBosses.Common;
 using EyeballBosses.Content.Buffs;
 using EyeballBosses.Content.Config;
@@ -8,7 +9,9 @@ using EyeballBosses.Content.NPCs;
 using EyeballBosses.Content.Players;
 using EyeballBosses.Content.Projectiles;
 using EyeballBosses.Content.Tiles;
+using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.Localization;
@@ -306,6 +309,7 @@ public class EyeballBossTestSystem : ModSystem
             && config.EnableAnnouncements);
 
         CheckSummoner(Check, watchfulEye, eyeTyrant, watchfulBag, tyrantBag);
+        CheckBossDeath(Check);
 
         Mod.Logger.Info($"{Prefix} DONE pass={passed} fail={failed}");
     }
@@ -380,6 +384,88 @@ public class EyeballBossTestSystem : ModSystem
         // The Tyrant's Gaze tooltip states the flat bonus Gazed grants.
         check("Tyrant's Gaze tooltip names the Gazed bonus",
             ModContent.GetInstance<TyrantsGaze>().Tooltip.Value.Contains(SummonRules.GazedBonusDamage + " more damage"));
+    }
+
+    static void CheckBossDeath(Action<string, bool> check)
+    {
+        Player player = Main.player[0];
+        bool active = player.active;
+        bool dead = player.dead;
+        bool ghost = player.ghost;
+        Vector2 position = player.position;
+        var spawned = new List<NPC>();
+        int boltType = ModContent.ProjectileType<EyeBolt>();
+        var source = new EntitySource_Misc("boss death check");
+        try
+        {
+            player.active = true;
+            player.dead = false;
+            player.ghost = false;
+            Vector2 spawn = new Vector2(Main.spawnTileX * 16f, (Main.spawnTileY - 12) * 16f);
+            player.Center = spawn;
+            Vector2 open = spawn + new Vector2(150f, -105f);
+            Vector2 solid = spawn;
+            for (int i = 1; i < 100; i++)
+            {
+                solid.Y += 16f;
+                if (Collision.SolidCollision(solid - new Vector2(10f), 20, 20))
+                    break;
+            }
+
+            NPC SpawnBoss(int npcType, Vector2 at)
+            {
+                NPC npc = Main.npc[NPC.NewNPC(source, (int)at.X, (int)at.Y, npcType)];
+                spawned.Add(npc);
+                npc.Center = at;
+                npc.playerInteraction[0] = true;
+                npc.ai[2] = 300f;
+                npc.life = npc.lifeMax / 3;
+                npc.ModNPC.AI();
+                return npc;
+            }
+
+            IEnumerable<Projectile> EyeBolts() => Main.projectile.Where(p => p.active && p.type == boltType);
+
+            NPC tyrant = SpawnBoss(ModContent.NPCType<EyeTyrant>(), solid);
+            var first = EyeBolts().ToList();
+            NPC eye = SpawnBoss(ModContent.NPCType<WatchfulEye>(), open);
+            var second = EyeBolts().Except(first).ToList();
+
+            check("both bosses fire nonempty enraged eye bolt volleys for half their damage",
+                first.Count > 0 && second.Count > 0
+                && first.All(p => p.damage == tyrant.damage / 2)
+                && second.All(p => p.damage == eye.damage / 2));
+            check("the Eye Tyrant's opening volley includes homing bolts",
+                first.Any(p => p.ai[0] > 0.5f));
+
+            player.dead = true;
+            check("a posthumous kill lifts buried loot into clear space",
+                tyrant.ModNPC.PreKill() && tyrant.Center.Y < solid.Y
+                && !Collision.SolidCollision(tyrant.Center - new Vector2(10f), 20, 20));
+            player.dead = false;
+            tyrant.Center = solid;
+
+            tyrant.life = 0;
+            tyrant.NPCLoot();
+            check("the buried Tyrant drops its potions at the participant",
+                Main.item.Any(item => item.active && item.type == ItemID.GreaterHealingPotion && item.Center == player.Center));
+            check("only the defeated Tyrant's bolts disappear",
+                first.All(p => !p.active) && second.All(p => p.active));
+
+            eye.life = 0;
+            eye.NPCLoot();
+            check("the Watchful Eye keeps its open drop point and clears its bolts",
+                eye.Center == open && second.All(p => !p.active));
+        }
+        finally
+        {
+            player.active = active;
+            player.dead = dead;
+            player.ghost = ghost;
+            player.position = position;
+            foreach (NPC npc in spawned)
+                npc.active = false;
+        }
     }
 
     static bool PlacesTile(int itemType, int width, int height)
