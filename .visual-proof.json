@@ -1,27 +1,27 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "6c4987b9881672912298a07b4df239f33a32c1a824b8bba3338caeb3a04e0502",
-  "digest_scheme": 3,
-  "source_commit": "3ddc658979fa5f0756a0adab6da1d6124f69350b",
+  "input_digest": "2393b5923fb3b2e8fa3d8eb3957067a0bc5fdccef3084204dc8fe3e99a56c527",
+  "digest_scheme": 4,
+  "source_commit": "0c1f708775e0fd070c6dc88667664b5f34eb5a53",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-18T19:23:34Z"
+    "finished_at": "2026-12-22T10:20:26Z"
   },
   "review": {
-    "reviewer": "model:claude-sonnet-5-5",
-    "reviewed_at": "2026-12-18T19:23:55Z",
+    "reviewer": "model:gpt-6",
+    "reviewed_at": "2026-12-22T10:20:52Z",
     "coverage": {
       "verdict": "pass",
-      "note": "Both bosses by day and night, the loot and bags, the Wall's Gaze pet, the summoner path (Eyeling familiars, Iris Sentry, Gazed mark) and the trophies and relics are each shown once."
+      "note": "Daylight Watchful Eye, dusk and night Tyrant fights, sentry fire and the Gazed marker, bags and equipment, pet and display room each have a distinct view."
     }
   },
   "images": [
     {
       "path": "docs/screenshots/eye-tyrant-night.png",
       "kind": "capture",
-      "sha256": "e8d8e019bc629a16aa4b9dcbc7c977ff5a0876c31a3c52259a8335a2aaf2e3c0",
+      "sha256": "a0e5a50cc7cbba8673bd8e6bc267ebe711d1230f6f455a7202fdda3eed7f70fa",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -38,7 +38,7 @@
     {
       "path": "docs/screenshots/eye-tyrant.png",
       "kind": "capture",
-      "sha256": "ec1744ecf0067b9d950da963f5ff0b9db0fcaa819ad26c73dd36971dc90338fd",
+      "sha256": "7d4aab6c5a226547932ebb1b6fefb8ea5c9bedddac2da20beddf8cbfda87a7f8",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -55,7 +55,7 @@
     {
       "path": "docs/screenshots/summoner.png",
       "kind": "capture",
-      "sha256": "13f02357783629fc44bed3d17a361f2d2904ca50e2593b606fb8391ac3d89667",
+      "sha256": "cfa1ec1c85e8acb5df8dd0b55645b16c9c36cafc2eb88eb9bcd20a3ff4e53263",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -72,7 +72,7 @@
     {
       "path": "docs/screenshots/treasure-bags.png",
       "kind": "capture",
-      "sha256": "60f1d3fff70b51132b819cff843cc5b04b6054f4f4b820000f90ba986d48973f",
+      "sha256": "0609bbe1a44dadbf206ab3731c008824251ceb20f820fb81bc8a45ca8fe1d013",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -89,7 +89,7 @@
     {
       "path": "docs/screenshots/trophies-and-relics.png",
       "kind": "capture",
-      "sha256": "6deb52a21e4fa78e5e7074386439860e8629cf6d5ac0bf7f2711168c4b665687",
+      "sha256": "e725b813859ea86fbf556654ae6c7e285c24162052363f03455942cbc791778f",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -106,7 +106,7 @@
     {
       "path": "docs/screenshots/wall-gaze-pet.png",
       "kind": "capture",
-      "sha256": "9671b11b54e978b74e94c9dddf4418e3150adde6046cac6dd20f843095f0bdf8",
+      "sha256": "641fb87d1c8934689f7e875f8bdb05e703764797805721efde16613600f6d943",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -123,7 +123,7 @@
     {
       "path": "docs/screenshots/watchful-eye.png",
       "kind": "capture",
-      "sha256": "8a76fd24e20b8b9ae2f5865ef69514f1a6f94de8670aea291bafea21bf99174d",
+      "sha256": "8033ed5f6a5d593ae43b559e2e9665a6d1a1e557f0d2f83802ed7f0b9999ca04",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
