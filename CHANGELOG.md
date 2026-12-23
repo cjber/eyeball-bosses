@@ -4,6 +4,8 @@ All notable changes to this project are documented here, in [Keep a Changelog](h
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-23
+
 ### Fixed
 
 - Using Wall's Gaze now summons the pet.
