@@ -1,0 +1,154 @@
+{
+	"Items": {
+		"WatchfulLens": {
+			"DisplayName": "警戒晶状体",
+			"Tooltip": "召唤警戒之眼"
+		},
+		"PrismaticIris": {
+			"DisplayName": "棱彩虹膜",
+			"Tooltip": "召唤眼球暴君"
+		},
+		"OcularLens": {
+			"DisplayName": "眼球晶状体",
+			"Tooltip": "取自眼球Boss的活体晶状体"
+		},
+		"TearStaff": {
+			"DisplayName": "泪滴法杖",
+			"Tooltip": "发射穿透性泪弹"
+		},
+		"IrisStaff": {
+			"DisplayName": "虹膜法杖",
+			"Tooltip": "发射追踪虹膜球"
+		},
+		"EyelingStaff": {
+			"DisplayName": "小眼球法杖",
+			"Tooltip": "召唤小眼球魔宠为你战斗"
+		},
+		"IrisSentryStaff": {
+			"DisplayName": "虹膜哨兵法杖",
+			"Tooltip": "放置虹膜哨兵，向视野内的敌怪射击"
+		},
+		"WallGazeItem": {
+			"DisplayName": "肉墙凝视",
+			"Tooltip": "召唤一只小眼睛照看你的背后\n“它从不先眨眼”"
+		},
+		"WatchfulEyeBag": {
+			"DisplayName": "警戒之眼宝藏袋",
+			"Tooltip": "{$CommonItemTooltip.RightClickToOpen}"
+		},
+		"EyeTyrantBag": {
+			"DisplayName": "眼球暴君宝藏袋",
+			"Tooltip": "{$CommonItemTooltip.RightClickToOpen}"
+		},
+		"BlinkCharm": {
+			"DisplayName": "眨眼护符",
+			"Tooltip": "受击后获得{0}秒保护\n触发后冷却{1}秒"
+		},
+		"TyrantsGaze": {
+			"DisplayName": "暴君凝视",
+			"Tooltip": "防御力增加{0}\n受击后使附近敌怪显形{1}秒\n你的仆从和哨兵对显形敌怪额外造成{2}点伤害"
+		},
+		"WatchfulEyeTrophy": {
+			"DisplayName": "警戒之眼纪念章",
+			"Tooltip": ""
+		},
+		"EyeTyrantTrophy": {
+			"DisplayName": "眼球暴君纪念章",
+			"Tooltip": ""
+		},
+		"WatchfulEyeRelic": {
+			"DisplayName": "警戒之眼圣物",
+			"Tooltip": ""
+		},
+		"EyeTyrantRelic": {
+			"DisplayName": "眼球暴君圣物",
+			"Tooltip": ""
+		},
+		"WatchfulEyeMask": {
+			"DisplayName": "警戒之眼面具",
+			"Tooltip": ""
+		},
+		"EyeTyrantMask": {
+			"DisplayName": "眼球暴君面具",
+			"Tooltip": ""
+		}
+	},
+	"NPCs": {
+		"WatchfulEye": {
+			"DisplayName": "警戒之眼",
+			"Bestiary": "从血肉墙脱落的孤眼。它盯着你的一举一动，趁你移开视线时猛冲过来。",
+			"Spawn": "警戒之眼盯上了你。",
+			"Enrage": "警戒之眼布满血丝。",
+			"BossChecklistIntegration": {
+				"SpawnInfo": "在恶魔祭坛或猩红祭坛用6个晶状体和3块腐肉或椎骨制作警戒晶状体，随时使用即可召唤。",
+				"DespawnMessage": "警戒之眼失去兴趣，飘走了。"
+			}
+		},
+		"EyeTyrant": {
+			"DisplayName": "眼球暴君",
+			"Bestiary": "无数只眼睛融成了一个饥饿的暴君。它的射弹紧追目标，子嗣也始终盯着你。",
+			"Spawn": "眼球暴君睁开了无数只眼睛。",
+			"Enrage": "眼球暴君的子嗣蠢蠢欲动。",
+			"BossChecklistIntegration": {
+				"SpawnInfo": "在秘银砧或山铜砧用1个眼球晶状体、3个视域之魂和5个神圣锭制作棱彩虹膜，使用即可召唤。",
+				"DespawnMessage": "眼球暴君闭上所有眼睛，消失了。"
+			}
+		},
+		"Eyeling": {
+			"DisplayName": "小眼球",
+			"Bestiary": "从大眼球上分离出来的小眼球。单独一只伤害不高，却总是紧跟着你。"
+		}
+	},
+	"Projectiles": {
+		"EyeBolt.DisplayName": "眼球弹",
+		"TearBolt.DisplayName": "泪弹",
+		"IrisOrb.DisplayName": "虹膜球",
+		"WallGazePet.DisplayName": "肉墙凝视",
+		"EyelingFamiliar.DisplayName": "小眼球魔宠",
+		"IrisSentry.DisplayName": "虹膜哨兵",
+		"IrisSentryBolt.DisplayName": "虹膜哨兵弹"
+	},
+	"Buffs": {
+		"EyelingFamiliarBuff": {
+			"DisplayName": "小眼球魔宠",
+			"Description": "小眼球魔宠为你战斗"
+		},
+		"GazedBuff": {
+			"DisplayName": "被凝视",
+			"Description": "受到仆从和哨兵的伤害增加{0}点"
+		},
+		"WallGazeBuff": {
+			"DisplayName": "肉墙凝视",
+			"Description": "一只小眼睛守护着你"
+		}
+	},
+	"Configs": {
+		"EyeballConfig": {
+			"DisplayName": "难度与掉落",
+			"BossHealthMultiplier": {
+				"Label": "Boss生命值倍率",
+				"Tooltip": "调整两个眼球Boss的最大生命值倍率。默认为1。"
+			},
+			"BossDamageMultiplier": {
+				"Label": "Boss伤害倍率",
+				"Tooltip": "调整两个Boss的接触伤害和射弹伤害倍率。默认为1。"
+			},
+			"EnrageThresholdPercent": {
+				"Label": "狂暴阈值",
+				"Tooltip": "Boss进入狂暴并召唤小眼球时的生命值百分比。默认为55。"
+			},
+			"StaffDropDenominator": {
+				"Label": "法杖掉落概率",
+				"Tooltip": "法杖掉落概率为该数值的倒数。默认为3，即三分之一。"
+			},
+			"ReplaceGoatMount": {
+				"Label": "替换山羊骷髅头",
+				"Tooltip": "大师模式下血肉墙将掉落肉墙凝视，替代山羊骷髅头。关闭后保留两种掉落物。"
+			},
+			"EnableAnnouncements": {
+				"Label": "聊天公告",
+				"Tooltip": "Boss出现或进入狂暴时在聊天中提示。"
+			}
+		}
+	}
+}

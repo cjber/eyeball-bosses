@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Rebuild the mod icons from the Watchful Eye sprite with whole-number nearest-neighbour scaling.
 
-The sprite is halved by keeping every second pixel, centred on a 40 px square, then scaled x2 for the
-80 px icon and x10 for the 400 px store icon. The 30 px icon is the same crop halved again and padded.
+The 40 px eye doubles to fill the 80 px mod icon. The store icon centres the eye on a 50 px
+background before scaling by eight. The small icon halves the eye again and adds padding.
 """
 from pathlib import Path
 
@@ -37,7 +37,7 @@ def main() -> None:
     icon.resize((80, 80), Image.NEAREST).save(ROOT / "EyeballBosses" / "icon.png")
     on_background(halve(sprite), 30).save(ROOT / "EyeballBosses" / "icon_small.png")
     (ROOT / "media").mkdir(exist_ok=True)
-    icon.resize((400, 400), Image.NEAREST).save(ROOT / "media" / "icon-400.png")
+    on_background(sprite, 50).resize((400, 400), Image.NEAREST).save(ROOT / "media" / "icon-400.png")
 
 
 if __name__ == "__main__":

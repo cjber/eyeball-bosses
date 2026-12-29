@@ -1,0 +1,154 @@
+{
+	"Items": {
+		"WatchfulLens": {
+			"DisplayName": "Lente Vigilante",
+			"Tooltip": "Invoca o Olho Vigilante"
+		},
+		"PrismaticIris": {
+			"DisplayName": "Íris Prismática",
+			"Tooltip": "Invoca o Tirano Ocular"
+		},
+		"OcularLens": {
+			"DisplayName": "Cristalino Ocular",
+			"Tooltip": "Cristalino vivo de um chefe ocular"
+		},
+		"TearStaff": {
+			"DisplayName": "Cajado das Lágrimas",
+			"Tooltip": "Dispara uma lágrima perfurante"
+		},
+		"IrisStaff": {
+			"DisplayName": "Cajado da Íris",
+			"Tooltip": "Dispara um orbe teleguiado da íris"
+		},
+		"EyelingStaff": {
+			"DisplayName": "Cajado do Olhinho",
+			"Tooltip": "Invoca um Olhinho Familiar para lutar por você"
+		},
+		"IrisSentryStaff": {
+			"DisplayName": "Cajado da Sentinela da Íris",
+			"Tooltip": "Coloca uma Sentinela da Íris que atira nos inimigos à vista"
+		},
+		"WallGazeItem": {
+			"DisplayName": "Olhar da Parede",
+			"Tooltip": "Invoca um olhinho que vigia sua retaguarda\n“Nunca pisca primeiro”"
+		},
+		"WatchfulEyeBag": {
+			"DisplayName": "Bolsa do Tesouro (Olho Vigilante)",
+			"Tooltip": "{$CommonItemTooltip.RightClickToOpen}"
+		},
+		"EyeTyrantBag": {
+			"DisplayName": "Bolsa do Tesouro (Tirano Ocular)",
+			"Tooltip": "{$CommonItemTooltip.RightClickToOpen}"
+		},
+		"BlinkCharm": {
+			"DisplayName": "Amuleto da Piscada",
+			"Tooltip": "Protege por {0} segundo após sofrer um golpe\nRecarrega em {1} segundos"
+		},
+		"TyrantsGaze": {
+			"DisplayName": "Olhar do Tirano",
+			"Tooltip": "Aumenta a defesa em {0}\nAo sofrer um golpe, revela inimigos próximos por {1} segundos\nSeus lacaios e sentinelas causam {2} de dano extra a eles"
+		},
+		"WatchfulEyeTrophy": {
+			"DisplayName": "Troféu (Olho Vigilante)",
+			"Tooltip": ""
+		},
+		"EyeTyrantTrophy": {
+			"DisplayName": "Troféu (Tirano Ocular)",
+			"Tooltip": ""
+		},
+		"WatchfulEyeRelic": {
+			"DisplayName": "Relíquia (Olho Vigilante)",
+			"Tooltip": ""
+		},
+		"EyeTyrantRelic": {
+			"DisplayName": "Relíquia (Tirano Ocular)",
+			"Tooltip": ""
+		},
+		"WatchfulEyeMask": {
+			"DisplayName": "Máscara (Olho Vigilante)",
+			"Tooltip": ""
+		},
+		"EyeTyrantMask": {
+			"DisplayName": "Máscara (Tirano Ocular)",
+			"Tooltip": ""
+		}
+	},
+	"NPCs": {
+		"WatchfulEye": {
+			"DisplayName": "Olho Vigilante",
+			"Bestiary": "Um olho solitário que se soltou da Parede de Carne. Segue cada movimento seu e avança quando você desvia o olhar.",
+			"Spawn": "O Olho Vigilante fixa o olhar em você.",
+			"Enrage": "O Olho Vigilante fica injetado de sangue.",
+			"BossChecklistIntegration": {
+				"SpawnInfo": "Use uma Lente Vigilante a qualquer hora. Faça-a com 6 Lentes e 3 Pedaços Podres ou Vértebras em um Altar Demoníaco ou de Carmesim.",
+				"DespawnMessage": "O Olho Vigilante perde o interesse e se afasta flutuando."
+			}
+		},
+		"EyeTyrant": {
+			"DisplayName": "Tirano Ocular",
+			"Bestiary": "Muitos olhos unidos num tirano voraz. Seus disparos perseguem o alvo e sua prole nunca desvia o olhar.",
+			"Spawn": "O Tirano Ocular abre seus muitos olhos.",
+			"Enrage": "A prole do Tirano Ocular se agita.",
+			"BossChecklistIntegration": {
+				"SpawnInfo": "Use uma Íris Prismática feita em uma Bigorna de Mithril ou de Oricalco com um Cristalino Ocular, 3 Almas da Visão e 5 Barras Consagradas.",
+				"DespawnMessage": "O Tirano Ocular fecha seus muitos olhos e desaparece."
+			}
+		},
+		"Eyeling": {
+			"DisplayName": "Olhinho",
+			"Bestiary": "Um olhinho que se soltou de um maior. Sozinho causa pouco dano, mas nunca para de seguir você."
+		}
+	},
+	"Projectiles": {
+		"EyeBolt.DisplayName": "Disparo Ocular",
+		"TearBolt.DisplayName": "Disparo de Lágrima",
+		"IrisOrb.DisplayName": "Orbe da Íris",
+		"WallGazePet.DisplayName": "Olhar da Parede",
+		"EyelingFamiliar.DisplayName": "Olhinho Familiar",
+		"IrisSentry.DisplayName": "Sentinela da Íris",
+		"IrisSentryBolt.DisplayName": "Disparo da Sentinela da Íris"
+	},
+	"Buffs": {
+		"EyelingFamiliarBuff": {
+			"DisplayName": "Olhinho Familiar",
+			"Description": "Um Olhinho Familiar luta por você"
+		},
+		"GazedBuff": {
+			"DisplayName": "Sob Observação",
+			"Description": "Recebe {0} de dano extra de lacaios e sentinelas"
+		},
+		"WallGazeBuff": {
+			"DisplayName": "Olhar da Parede",
+			"Description": "Um olhinho vigia você"
+		}
+	},
+	"Configs": {
+		"EyeballConfig": {
+			"DisplayName": "Dificuldade e saque",
+			"BossHealthMultiplier": {
+				"Label": "Multiplicador de vida dos chefes",
+				"Tooltip": "Multiplica a vida máxima dos dois chefes oculares. Padrão: 1."
+			},
+			"BossDamageMultiplier": {
+				"Label": "Multiplicador de dano dos chefes",
+				"Tooltip": "Multiplica o dano de contato e dos projéteis dos dois chefes. Padrão: 1."
+			},
+			"EnrageThresholdPercent": {
+				"Label": "Limite de fúria",
+				"Tooltip": "Porcentagem de vida em que o chefe se enfurece e invoca Olhinhos. Padrão: 55."
+			},
+			"StaffDropDenominator": {
+				"Label": "Chance de obter um cajado",
+				"Tooltip": "A chance é de 1 neste número. Padrão: 3, ou seja, 1 em 3."
+			},
+			"ReplaceGoatMount": {
+				"Label": "Substituir a Caveira de Cabra",
+				"Tooltip": "No Modo Mestre, a Parede de Carne solta o Olhar da Parede no lugar da Caveira de Cabra. Desative para manter os dois."
+			},
+			"EnableAnnouncements": {
+				"Label": "Avisos no chat",
+				"Tooltip": "Avisa no chat quando um chefe chega ou se enfurece."
+			}
+		}
+	}
+}

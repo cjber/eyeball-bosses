@@ -75,6 +75,10 @@ Download `eyeball-bosses.tmod` from the [latest release](https://github.com/cjbe
 
 Settings > Mod Configuration > Eyeball Bosses sets the boss health and damage multipliers, the enrage threshold, the staff drop odds, whether Wall's Gaze replaces the Goat Skull, and whether bosses announce themselves in chat. Turning off the Goat Skull replacement keeps the vanilla Goat Skull and adds Wall's Gaze as a separate drop.
 
+## Languages
+
+The mod is available in English, French, German, Italian, Polish, Brazilian Portuguese, Russian, Simplified Chinese and Spanish. All languages except English are machine translated. Corrections are welcome.
+
 ## Compatibility
 
 Works in single player and multiplayer. In multiplayer the server owns the boss AI and config, Eyelings and projectiles sync to every player, and chat announcements go to everyone. The mod changes only the Wall of Flesh's Master Mode Goat Skull drop. Other Wall of Flesh drops are unaffected.

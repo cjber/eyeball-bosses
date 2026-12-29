@@ -1,0 +1,154 @@
+{
+	"Items": {
+		"WatchfulLens": {
+			"DisplayName": "Lente vigilante",
+			"Tooltip": "Invoca al Ojo vigilante"
+		},
+		"PrismaticIris": {
+			"DisplayName": "Iris prismático",
+			"Tooltip": "Invoca al Tirano ocular"
+		},
+		"OcularLens": {
+			"DisplayName": "Cristalino ocular",
+			"Tooltip": "Cristalino vivo de un jefe ocular"
+		},
+		"TearStaff": {
+			"DisplayName": "Báculo de lágrimas",
+			"Tooltip": "Dispara una lágrima perforante"
+		},
+		"IrisStaff": {
+			"DisplayName": "Báculo del iris",
+			"Tooltip": "Dispara un orbe del iris teledirigido"
+		},
+		"EyelingStaff": {
+			"DisplayName": "Báculo del ojito",
+			"Tooltip": "Invoca a un familiar ojito que lucha por ti"
+		},
+		"IrisSentryStaff": {
+			"DisplayName": "Báculo del centinela del iris",
+			"Tooltip": "Coloca un centinela del iris que dispara a los enemigos a la vista"
+		},
+		"WallGazeItem": {
+			"DisplayName": "Mirada del Muro",
+			"Tooltip": "Invoca un ojito que te cubre las espaldas\n«Nunca parpadea primero»"
+		},
+		"WatchfulEyeBag": {
+			"DisplayName": "Bolsa del tesoro (Ojo vigilante)",
+			"Tooltip": "{$CommonItemTooltip.RightClickToOpen}"
+		},
+		"EyeTyrantBag": {
+			"DisplayName": "Bolsa del tesoro (Tirano ocular)",
+			"Tooltip": "{$CommonItemTooltip.RightClickToOpen}"
+		},
+		"BlinkCharm": {
+			"DisplayName": "Amuleto del parpadeo",
+			"Tooltip": "Tras recibir un golpe, te protege durante {0} segundo\nSe recarga en {1} segundos"
+		},
+		"TyrantsGaze": {
+			"DisplayName": "Mirada del tirano",
+			"Tooltip": "Aumenta la defensa en {0}\nAl recibir un golpe, revela a enemigos cercanos durante {1} segundos\nTus súbditos y centinelas les infligen {2} de daño extra"
+		},
+		"WatchfulEyeTrophy": {
+			"DisplayName": "Trofeo (Ojo vigilante)",
+			"Tooltip": ""
+		},
+		"EyeTyrantTrophy": {
+			"DisplayName": "Trofeo (Tirano ocular)",
+			"Tooltip": ""
+		},
+		"WatchfulEyeRelic": {
+			"DisplayName": "Reliquia (Ojo vigilante)",
+			"Tooltip": ""
+		},
+		"EyeTyrantRelic": {
+			"DisplayName": "Reliquia (Tirano ocular)",
+			"Tooltip": ""
+		},
+		"WatchfulEyeMask": {
+			"DisplayName": "Máscara (Ojo vigilante)",
+			"Tooltip": ""
+		},
+		"EyeTyrantMask": {
+			"DisplayName": "Máscara (Tirano ocular)",
+			"Tooltip": ""
+		}
+	},
+	"NPCs": {
+		"WatchfulEye": {
+			"DisplayName": "Ojo vigilante",
+			"Bestiary": "Un ojo solitario desprendido del Muro carnoso. Sigue cada movimiento y carga cuando apartas la mirada.",
+			"Spawn": "El Ojo vigilante fija la vista en ti.",
+			"Enrage": "El Ojo vigilante se inyecta en sangre.",
+			"BossChecklistIntegration": {
+				"SpawnInfo": "Usa una lente vigilante a cualquier hora. Se fabrica con 6 lentes y 3 trozos podridos o vértebras en un altar demoníaco o carmesí.",
+				"DespawnMessage": "El Ojo vigilante pierde el interés y se aleja flotando."
+			}
+		},
+		"EyeTyrant": {
+			"DisplayName": "Tirano ocular",
+			"Bestiary": "Muchos ojos unidos en un tirano voraz. Sus proyectiles persiguen a su presa y sus crías jamás apartan la vista.",
+			"Spawn": "El Tirano ocular abre sus muchos ojos.",
+			"Enrage": "Las crías del Tirano ocular se agitan.",
+			"BossChecklistIntegration": {
+				"SpawnInfo": "Usa un iris prismático. Se fabrica en un yunque de mithril u oricalco con un cristalino ocular, 3 almas de visión y 5 lingotes sagrados.",
+				"DespawnMessage": "El Tirano ocular cierra sus muchos ojos y se desvanece."
+			}
+		},
+		"Eyeling": {
+			"DisplayName": "Ojito",
+			"Bestiary": "Un ojo pequeño separado de otro mayor. Solo hace poco daño, pero nunca deja de seguirte."
+		}
+	},
+	"Projectiles": {
+		"EyeBolt.DisplayName": "Proyectil ocular",
+		"TearBolt.DisplayName": "Proyectil de lágrima",
+		"IrisOrb.DisplayName": "Orbe del iris",
+		"WallGazePet.DisplayName": "Mirada del Muro",
+		"EyelingFamiliar.DisplayName": "Familiar ojito",
+		"IrisSentry.DisplayName": "Centinela del iris",
+		"IrisSentryBolt.DisplayName": "Disparo del centinela del iris"
+	},
+	"Buffs": {
+		"EyelingFamiliarBuff": {
+			"DisplayName": "Familiar ojito",
+			"Description": "Un familiar ojito lucha por ti"
+		},
+		"GazedBuff": {
+			"DisplayName": "Bajo la mirada",
+			"Description": "Recibe {0} de daño extra de súbditos y centinelas"
+		},
+		"WallGazeBuff": {
+			"DisplayName": "Mirada del Muro",
+			"Description": "Un ojito vela por ti"
+		}
+	},
+	"Configs": {
+		"EyeballConfig": {
+			"DisplayName": "Dificultad y botín",
+			"BossHealthMultiplier": {
+				"Label": "Multiplicador de vida de los jefes",
+				"Tooltip": "Multiplica la vida máxima de ambos jefes oculares. Por defecto: 1."
+			},
+			"BossDamageMultiplier": {
+				"Label": "Multiplicador de daño de los jefes",
+				"Tooltip": "Multiplica el daño por contacto y proyectiles de ambos jefes. Por defecto: 1."
+			},
+			"EnrageThresholdPercent": {
+				"Label": "Umbral de furia",
+				"Tooltip": "Porcentaje de vida al que cada jefe se enfurece e invoca ojitos. Por defecto: 55."
+			},
+			"StaffDropDenominator": {
+				"Label": "Probabilidad de obtener un báculo",
+				"Tooltip": "La probabilidad es de 1 entre este valor. Por defecto: 3, es decir, 1 de 3."
+			},
+			"ReplaceGoatMount": {
+				"Label": "Sustituir la calavera de cabra",
+				"Tooltip": "En modo maestro, el Muro carnoso suelta la Mirada del Muro en lugar de la calavera de cabra. Desactívalo para conservar ambos objetos."
+			},
+			"EnableAnnouncements": {
+				"Label": "Avisos de chat",
+				"Tooltip": "Avisa en el chat cuando un jefe aparece o se enfurece."
+			}
+		}
+	}
+}

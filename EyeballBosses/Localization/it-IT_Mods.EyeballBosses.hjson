@@ -1,0 +1,154 @@
+{
+	"Items": {
+		"WatchfulLens": {
+			"DisplayName": "Lente vigile",
+			"Tooltip": "Evoca l’Occhio vigile"
+		},
+		"PrismaticIris": {
+			"DisplayName": "Iride prismatica",
+			"Tooltip": "Evoca il Tiranno oculare"
+		},
+		"OcularLens": {
+			"DisplayName": "Cristallino",
+			"Tooltip": "Cristallino vivente di un boss oculare"
+		},
+		"TearStaff": {
+			"DisplayName": "Bastone delle lacrime",
+			"Tooltip": "Spara una lacrima perforante"
+		},
+		"IrisStaff": {
+			"DisplayName": "Bastone dell’iride",
+			"Tooltip": "Spara una sfera dell’iride a ricerca"
+		},
+		"EyelingStaff": {
+			"DisplayName": "Bastone dell’occhietto",
+			"Tooltip": "Evoca un occhietto famiglio che combatte per te"
+		},
+		"IrisSentryStaff": {
+			"DisplayName": "Bastone della sentinella dell’iride",
+			"Tooltip": "Piazza una sentinella dell’iride che spara ai nemici in vista"
+		},
+		"WallGazeItem": {
+			"DisplayName": "Sguardo del Muro",
+			"Tooltip": "Evoca un piccolo occhio che ti copre le spalle\n«Non batte mai ciglio per primo»"
+		},
+		"WatchfulEyeBag": {
+			"DisplayName": "Borsa del tesoro (Occhio vigile)",
+			"Tooltip": "{$CommonItemTooltip.RightClickToOpen}"
+		},
+		"EyeTyrantBag": {
+			"DisplayName": "Borsa del tesoro (Tiranno oculare)",
+			"Tooltip": "{$CommonItemTooltip.RightClickToOpen}"
+		},
+		"BlinkCharm": {
+			"DisplayName": "Amuleto del battito di ciglia",
+			"Tooltip": "Ti protegge per {0} secondo dopo un colpo subito\nSi ricarica in {1} secondi"
+		},
+		"TyrantsGaze": {
+			"DisplayName": "Sguardo del tiranno",
+			"Tooltip": "Aumenta la difesa di {0}\nQuando subisci un colpo rivela i nemici vicini per {1} secondi\nSeguaci e sentinelle infliggono loro {2} danni extra"
+		},
+		"WatchfulEyeTrophy": {
+			"DisplayName": "Trofeo (Occhio vigile)",
+			"Tooltip": ""
+		},
+		"EyeTyrantTrophy": {
+			"DisplayName": "Trofeo (Tiranno oculare)",
+			"Tooltip": ""
+		},
+		"WatchfulEyeRelic": {
+			"DisplayName": "Reliquia (Occhio vigile)",
+			"Tooltip": ""
+		},
+		"EyeTyrantRelic": {
+			"DisplayName": "Reliquia (Tiranno oculare)",
+			"Tooltip": ""
+		},
+		"WatchfulEyeMask": {
+			"DisplayName": "Maschera (Occhio vigile)",
+			"Tooltip": ""
+		},
+		"EyeTyrantMask": {
+			"DisplayName": "Maschera (Tiranno oculare)",
+			"Tooltip": ""
+		}
+	},
+	"NPCs": {
+		"WatchfulEye": {
+			"DisplayName": "Occhio vigile",
+			"Bestiary": "Un occhio solitario staccatosi dal Muro di carne. Segue ogni tuo movimento e carica appena distogli lo sguardo.",
+			"Spawn": "L’Occhio vigile ti fissa.",
+			"Enrage": "L’Occhio vigile si inietta di sangue.",
+			"BossChecklistIntegration": {
+				"SpawnInfo": "Usa una lente vigile in qualsiasi momento. Creala con 6 lenti e 3 ceppi marci o vertebre presso un altare dei demoni o cremisi.",
+				"DespawnMessage": "L’Occhio vigile perde interesse e fluttua via."
+			}
+		},
+		"EyeTyrant": {
+			"DisplayName": "Tiranno oculare",
+			"Bestiary": "Molti occhi uniti in un tiranno famelico. I suoi dardi inseguono il bersaglio e i suoi piccoli non distolgono mai lo sguardo.",
+			"Spawn": "Il Tiranno oculare apre i suoi tanti occhi.",
+			"Enrage": "La prole del Tiranno oculare si agita.",
+			"BossChecklistIntegration": {
+				"SpawnInfo": "Usa un’iride prismatica creata presso un’incudine di mitrilio o oricalco con un cristallino, 3 anime della visione e 5 barre consacrate.",
+				"DespawnMessage": "Il Tiranno oculare chiude i suoi tanti occhi e svanisce."
+			}
+		},
+		"Eyeling": {
+			"DisplayName": "Occhietto",
+			"Bestiary": "Un occhietto staccatosi da un occhio più grande. Da solo fa poco male, ma non smette di seguirti."
+		}
+	},
+	"Projectiles": {
+		"EyeBolt.DisplayName": "Dardo oculare",
+		"TearBolt.DisplayName": "Dardo di lacrima",
+		"IrisOrb.DisplayName": "Sfera dell’iride",
+		"WallGazePet.DisplayName": "Sguardo del Muro",
+		"EyelingFamiliar.DisplayName": "Occhietto famiglio",
+		"IrisSentry.DisplayName": "Sentinella dell’iride",
+		"IrisSentryBolt.DisplayName": "Dardo della sentinella dell’iride"
+	},
+	"Buffs": {
+		"EyelingFamiliarBuff": {
+			"DisplayName": "Occhietto famiglio",
+			"Description": "Un occhietto famiglio combatte per te"
+		},
+		"GazedBuff": {
+			"DisplayName": "Sotto osservazione",
+			"Description": "Subisce {0} danni extra da seguaci e sentinelle"
+		},
+		"WallGazeBuff": {
+			"DisplayName": "Sguardo del Muro",
+			"Description": "Un occhietto veglia su di te"
+		}
+	},
+	"Configs": {
+		"EyeballConfig": {
+			"DisplayName": "Difficoltà e bottino",
+			"BossHealthMultiplier": {
+				"Label": "Moltiplicatore vita dei boss",
+				"Tooltip": "Moltiplica la vita massima dei due boss oculari. Predefinito: 1."
+			},
+			"BossDamageMultiplier": {
+				"Label": "Moltiplicatore danni dei boss",
+				"Tooltip": "Moltiplica i danni da contatto e da proiettili di entrambi i boss. Predefinito: 1."
+			},
+			"EnrageThresholdPercent": {
+				"Label": "Soglia di furia",
+				"Tooltip": "Percentuale di vita a cui il boss si infuria ed evoca gli occhietti. Predefinito: 55."
+			},
+			"StaffDropDenominator": {
+				"Label": "Probabilità di ottenere un bastone",
+				"Tooltip": "Una possibilità su questo numero di ottenere un bastone. Predefinito: 3, ossia 1 su 3."
+			},
+			"ReplaceGoatMount": {
+				"Label": "Sostituisci il teschio di capra",
+				"Tooltip": "In modalità maestro il Muro di carne lascia lo Sguardo del Muro al posto del teschio di capra. Disattiva per tenere entrambi."
+			},
+			"EnableAnnouncements": {
+				"Label": "Annunci in chat",
+				"Tooltip": "Avvisa in chat quando un boss arriva o si infuria."
+			}
+		}
+	}
+}

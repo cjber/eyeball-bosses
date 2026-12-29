@@ -1,26 +1,26 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "eab6ddf68f40b8035a9b7d170c1562a6d9033fed11f4091a82994797bb6e9871",
-  "source_commit": "7f0cdf3cf683e06c448e23690428cea657d16eea",
+  "input_digest": "f1df74a5122320635828bae61481b965b9a6b1c144f1a8e7b120dfa28904b608",
+  "source_commit": "47c405aff5a5dee0a2514cda6192ffd475dbd0f0",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-22T20:04:10Z"
+    "finished_at": "2026-12-29T22:58:18Z"
   },
   "review": {
-    "reviewer": "model:claude-sonnet-5-6",
-    "reviewed_at": "2026-12-22T20:04:14Z",
+    "reviewer": "model:gpt-6",
+    "reviewed_at": "2026-12-29T22:58:42Z",
     "coverage": {
       "verdict": "pass",
-      "note": "Both boss fights, the summoner path, bags and loot, pet, trophies and relics each have a view."
+      "note": "Seven frames cover both boss encounters, minions, rewards, summon weapons, pet and displays."
     }
   },
   "images": [
     {
       "path": "docs/screenshots/eye-tyrant-night.png",
       "kind": "capture",
-      "sha256": "ebf82c295016929aaee37f35a151ebd44b77a44e0ef87587dee0e81497156e05",
+      "sha256": "7896418f502ad543e8ff4cad6b0dc3a26e03eb56188893092defb44fac81915a",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -29,15 +29,14 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass",
-        "LOOK-9": "pass"
+        "LOOK-8": "pass"
       },
-      "note": "The Eye Tyrant at night over a camp while the player fires the Iris Staff."
+      "note": "The night scene shows the boss and projectile ring more clearly than the daylight encounter at thumbnail size."
     },
     {
       "path": "docs/screenshots/eye-tyrant.png",
       "kind": "capture",
-      "sha256": "5607d5d0279c5245b0ce98f264013fc6ebc3afdcf7f341ea3fab5c32edab2bb9",
+      "sha256": "1c9a4ad36aebf82a51886e49b36f7d4259a62f89726431f8029cf60df9e81bf7",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -46,15 +45,14 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass",
-        "LOOK-9": "pass"
+        "LOOK-8": "pass"
       },
-      "note": "The Eye Tyrant at dusk with its bolt ring and the player below."
+      "note": "The wider view separates the Eyelings from the boss."
     },
     {
       "path": "docs/screenshots/summoner.png",
       "kind": "capture",
-      "sha256": "c490fcad02bc23c3963df7457993aab82a1b2e725e7ef18daf342b04b357056e",
+      "sha256": "082e1afa43c38a57410d87785e374b45b7d6b69ae7bea49e413d0ea7cd708482",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -63,15 +61,14 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass",
-        "LOOK-9": "pass"
+        "LOOK-8": "pass"
       },
-      "note": "The Iris Sentry and Eyeling Familiar fighting a Gazed Eye Tyrant."
+      "note": "The sentry and marked boss are easy to distinguish."
     },
     {
       "path": "docs/screenshots/treasure-bags.png",
       "kind": "capture",
-      "sha256": "15c5d73cc6ba911204413530abdb925bb9b4e65d35d4ed12697e143e00314a85",
+      "sha256": "9ddd82f0fd403f9bbedca68ed40bc5a717754586b76b015a42618217d8ada178",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -80,15 +77,14 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass",
-        "LOOK-9": "pass"
+        "LOOK-8": "pass"
       },
-      "note": "Both Treasure Bags with each boss's items on two shelves."
+      "note": "Both shelves and bags are visible without overlays or chat."
     },
     {
       "path": "docs/screenshots/trophies-and-relics.png",
       "kind": "capture",
-      "sha256": "e34c799511464d2d25d52afb0da45a68bc4a1bd8ea74d5374e4b6b755f9568c9",
+      "sha256": "76132b7b332ec4fb64b1547eb81d495d6605642fa4362b6d381b92374b981d70",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -97,15 +93,14 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass",
-        "LOOK-9": "pass"
+        "LOOK-8": "pass"
       },
-      "note": "Both trophies, both relics and a mask in a wooden room."
+      "note": "The masked player stands between matched trophy and relic displays."
     },
     {
       "path": "docs/screenshots/wall-gaze-pet.png",
       "kind": "capture",
-      "sha256": "74dc85c2962d8ce81b5c0648cb76f83af0fae364c148742ecef601e20a8a79a5",
+      "sha256": "798251a054c5a4d041c2cd66c1aeb2699722d07bbebc6bf23c0f6577d6c1d911",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -114,15 +109,14 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass",
-        "LOOK-9": "pass"
+        "LOOK-8": "pass"
       },
-      "note": "The Wall's Gaze pet beside the player, watching a slime."
+      "note": "The pet is clearly separate from the player and slime."
     },
     {
       "path": "docs/screenshots/watchful-eye.png",
       "kind": "capture",
-      "sha256": "455856cfc459de266c25a8d0e2c1c401e07e6bfbfcc84484b3b87cf5fdd73a20",
+      "sha256": "d0b79c82fbdbfe77f32ffb41b7dfa4c171a2874e36f35c168c90539d91dbbc3f",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -131,19 +125,18 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass",
-        "LOOK-9": "pass"
+        "LOOK-8": "pass"
       },
-      "note": "The Watchful Eye in daylight while the player fires the Tear Staff."
+      "note": "The staff and incoming volley stand out."
     },
     {
       "path": "media/icon-400.png",
       "kind": "icon",
-      "sha256": "5726f323f57b1ec83606a0b9c5ea92fdb0aec17a5dca6acb06e14db1a0046353",
+      "sha256": "e50e0869484ff261d8ab4a78bcc01d5299c710a246c7bdce659d488d24de00ff",
       "checks": {
         "LOOK-10": "pass"
       },
-      "note": "Unchanged store icon."
+      "note": "The eye has a visible margin on every edge and a recognizable silhouette at 64 px."
     }
   ]
 }
