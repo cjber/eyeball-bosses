@@ -46,7 +46,7 @@
 		},
 		"TyrantsGaze": {
 			"DisplayName": "Sguardo del tiranno",
-			"Tooltip": "Aumenta la difesa di {0}\nQuando subisci un colpo rivela i nemici vicini per {1} secondi\nServitori e sentinelle infliggono loro {2} danni extra"
+			"Tooltip": "Aumenta la difesa di {0}\nQuando subisci un colpo rivela i nemici vicini per {1} secondi\nSeguaci e sentinelle infliggono loro {2} danni extra"
 		},
 		"WatchfulEyeTrophy": {
 			"DisplayName": "Trofeo (Occhio vigile)",
@@ -115,7 +115,7 @@
 		},
 		"GazedBuff": {
 			"DisplayName": "Sotto osservazione",
-			"Description": "Subisce {0} danni extra da servitori e sentinelle"
+			"Description": "Subisce {0} danni extra da seguaci e sentinelle"
 		},
 		"WallGazeBuff": {
 			"DisplayName": "Sguardo del Muro",

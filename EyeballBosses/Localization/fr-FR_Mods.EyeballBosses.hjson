@@ -46,7 +46,7 @@
 		},
 		"TyrantsGaze": {
 			"DisplayName": "Regard du tyran",
-			"Tooltip": "Augmente la défense de {0}\nUn coup reçu révèle les ennemis proches pendant {1} secondes\nVos serviteurs et sentinelles leur infligent {2} dégâts de plus"
+			"Tooltip": "Augmente la défense de {0}\nUn coup reçu révèle les ennemis proches pendant {1} secondes\nVos sbires et sentinelles leur infligent {2} dégâts de plus"
 		},
 		"WatchfulEyeTrophy": {
 			"DisplayName": "Trophée (Œil vigilant)",
@@ -115,7 +115,7 @@
 		},
 		"GazedBuff": {
 			"DisplayName": "Sous surveillance",
-			"Description": "Subit {0} dégâts supplémentaires des serviteurs et sentinelles"
+			"Description": "Subit {0} dégâts supplémentaires des sbires et sentinelles"
 		},
 		"WallGazeBuff": {
 			"DisplayName": "Regard du Mur",

@@ -46,7 +46,7 @@
 		},
 		"TyrantsGaze": {
 			"DisplayName": "Blick des Tyrannen",
-			"Tooltip": "Erhöht die Abwehr um {0}\nTreffer decken Gegner in der Nähe für {1} Sekunden auf\nDeine Diener und Wächter fügen ihnen {2} zusätzlichen Schaden zu"
+			"Tooltip": "Erhöht die Abwehr um {0}\nTreffer decken Gegner in der Nähe für {1} Sekunden auf\nDeine Günstlinge und Wächter fügen ihnen {2} zusätzlichen Schaden zu"
 		},
 		"WatchfulEyeTrophy": {
 			"DisplayName": "Trophäe (Wachsames Auge)",
@@ -115,7 +115,7 @@
 		},
 		"GazedBuff": {
 			"DisplayName": "Im Visier",
-			"Description": "Erleidet {0} zusätzlichen Schaden durch Diener und Wächter"
+			"Description": "Erleidet {0} zusätzlichen Schaden durch Günstlinge und Wächter"
 		},
 		"WallGazeBuff": {
 			"DisplayName": "Blick der Wand",
