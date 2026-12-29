@@ -1,0 +1,154 @@
+{
+	"Items": {
+		"WatchfulLens": {
+			"DisplayName": "Czujna soczewka",
+			"Tooltip": "Przywołuje Czujne Oko"
+		},
+		"PrismaticIris": {
+			"DisplayName": "Pryzmatyczna tęczówka",
+			"Tooltip": "Przywołuje Ocznego Tyrana"
+		},
+		"OcularLens": {
+			"DisplayName": "Soczewka oczna",
+			"Tooltip": "Żywa soczewka z oka bossa"
+		},
+		"TearStaff": {
+			"DisplayName": "Kostur łez",
+			"Tooltip": "Wystrzeliwuje przebijającą łzę"
+		},
+		"IrisStaff": {
+			"DisplayName": "Kostur tęczówki",
+			"Tooltip": "Wystrzeliwuje samonaprowadzającą kulę tęczówki"
+		},
+		"EyelingStaff": {
+			"DisplayName": "Kostur oczka",
+			"Tooltip": "Przywołuje oczko, które walczy po twojej stronie"
+		},
+		"IrisSentryStaff": {
+			"DisplayName": "Kostur strażnika tęczówki",
+			"Tooltip": "Stawia strażnika tęczówki, który strzela do widocznych wrogów"
+		},
+		"WallGazeItem": {
+			"DisplayName": "Spojrzenie Ściany",
+			"Tooltip": "Przywołuje małe oko, które pilnuje twoich pleców\n„Nigdy nie mruga pierwsze”"
+		},
+		"WatchfulEyeBag": {
+			"DisplayName": "Torba skarbów (Czujne Oko)",
+			"Tooltip": "{$CommonItemTooltip.RightClickToOpen}"
+		},
+		"EyeTyrantBag": {
+			"DisplayName": "Torba skarbów (Oczny Tyran)",
+			"Tooltip": "{$CommonItemTooltip.RightClickToOpen}"
+		},
+		"BlinkCharm": {
+			"DisplayName": "Amulet mrugnięcia",
+			"Tooltip": "Chroni przez {0} s po trafieniu\nOdnawia się po {1} s od aktywacji"
+		},
+		"TyrantsGaze": {
+			"DisplayName": "Spojrzenie tyrana",
+			"Tooltip": "Zwiększa obronę o {0}\nPo trafieniu ujawnia pobliskich wrogów na {1} s\nSługi i wartownicy zadają im o {2} pkt obrażeń więcej"
+		},
+		"WatchfulEyeTrophy": {
+			"DisplayName": "Trofeum (Czujne Oko)",
+			"Tooltip": ""
+		},
+		"EyeTyrantTrophy": {
+			"DisplayName": "Trofeum (Oczny Tyran)",
+			"Tooltip": ""
+		},
+		"WatchfulEyeRelic": {
+			"DisplayName": "Relikwia (Czujne Oko)",
+			"Tooltip": ""
+		},
+		"EyeTyrantRelic": {
+			"DisplayName": "Relikwia (Oczny Tyran)",
+			"Tooltip": ""
+		},
+		"WatchfulEyeMask": {
+			"DisplayName": "Maska (Czujne Oko)",
+			"Tooltip": ""
+		},
+		"EyeTyrantMask": {
+			"DisplayName": "Maska (Oczny Tyran)",
+			"Tooltip": ""
+		}
+	},
+	"NPCs": {
+		"WatchfulEye": {
+			"DisplayName": "Czujne Oko",
+			"Bestiary": "Samotne oko, które oderwało się od Ściany Mięcha. Śledzi każdy twój ruch i szarżuje, gdy odwracasz wzrok.",
+			"Spawn": "Czujne Oko wbija w ciebie wzrok.",
+			"Enrage": "Czujne Oko nabiega krwią.",
+			"BossChecklistIntegration": {
+				"SpawnInfo": "O dowolnej porze użyj czujnej soczewki. Wykonasz ją przy demonicznym lub szkarłatnym ołtarzu z 6 soczewek i 3 zgniłych kawałków lub kręgów.",
+				"DespawnMessage": "Czujne Oko traci zainteresowanie i odlatuje."
+			}
+		},
+		"EyeTyrant": {
+			"DisplayName": "Oczny Tyran",
+			"Bestiary": "Wiele oczu złączonych w jednego głodnego tyrana. Jego pociski ścigają cel, a potomstwo nigdy nie odwraca wzroku.",
+			"Spawn": "Oczny Tyran otwiera niezliczone oczy.",
+			"Enrage": "Potomstwo Ocznego Tyrana zaczyna się poruszać.",
+			"BossChecklistIntegration": {
+				"SpawnInfo": "Użyj pryzmatycznej tęczówki. Wykonasz ją na mithrilowym kowadle lub kowadle z orichalcum z soczewki ocznej, 3 dusz wzroku i 5 bajkowych sztabek.",
+				"DespawnMessage": "Oczny Tyran zamyka niezliczone oczy i znika."
+			}
+		},
+		"Eyeling": {
+			"DisplayName": "Oczko",
+			"Bestiary": "Małe oko oderwane od większego. Samo zadaje niewielkie obrażenia, ale nigdy nie przestaje cię śledzić."
+		}
+	},
+	"Projectiles": {
+		"EyeBolt.DisplayName": "Pocisk oka",
+		"TearBolt.DisplayName": "Pocisk łzy",
+		"IrisOrb.DisplayName": "Kula tęczówki",
+		"WallGazePet.DisplayName": "Spojrzenie Ściany",
+		"EyelingFamiliar.DisplayName": "Chowaniec oczko",
+		"IrisSentry.DisplayName": "Strażnik tęczówki",
+		"IrisSentryBolt.DisplayName": "Pocisk strażnika tęczówki"
+	},
+	"Buffs": {
+		"EyelingFamiliarBuff": {
+			"DisplayName": "Chowaniec oczko",
+			"Description": "Chowaniec oczko walczy po twojej stronie"
+		},
+		"GazedBuff": {
+			"DisplayName": "Na oku",
+			"Description": "Otrzymuje o {0} pkt obrażeń więcej od sług i wartowników"
+		},
+		"WallGazeBuff": {
+			"DisplayName": "Spojrzenie Ściany",
+			"Description": "Czuwa nad tobą małe oko"
+		}
+	},
+	"Configs": {
+		"EyeballConfig": {
+			"DisplayName": "Poziom trudności i łupy",
+			"BossHealthMultiplier": {
+				"Label": "Mnożnik zdrowia bossów",
+				"Tooltip": "Mnoży maksymalne zdrowie obu ocznych bossów. Domyślnie: 1."
+			},
+			"BossDamageMultiplier": {
+				"Label": "Mnożnik obrażeń bossów",
+				"Tooltip": "Mnoży obrażenia od kontaktu i pocisków obu bossów. Domyślnie: 1."
+			},
+			"EnrageThresholdPercent": {
+				"Label": "Próg szału",
+				"Tooltip": "Procent zdrowia, przy którym boss wpada w szał i przywołuje oczka. Domyślnie: 55."
+			},
+			"StaffDropDenominator": {
+				"Label": "Szansa na kostur",
+				"Tooltip": "Szansa na kostur to 1 na podaną liczbę. Domyślnie 3, czyli 1 na 3."
+			},
+			"ReplaceGoatMount": {
+				"Label": "Zastąp czaszkę kozy",
+				"Tooltip": "W trybie mistrzowskim Ściana Mięcha upuszcza Spojrzenie Ściany zamiast czaszki kozy. Wyłącz, aby zachować oba łupy."
+			},
+			"EnableAnnouncements": {
+				"Label": "Ogłoszenia na czacie",
+				"Tooltip": "Wyświetla na czacie wiadomość, gdy boss się pojawia lub wpada w szał."
+			}
+		}
+	}
+}

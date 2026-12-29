@@ -1,3 +1,5 @@
 Eyeball Bosses adds two eyeball-themed bosses, the Watchful Eye and the Eye Tyrant, with their own attacks, chat lines and loot. In Master Mode, the Wall of Flesh drops the Wall's Gaze eye pet instead of the Goat mount.
 
 Craft a Watchful Lens at a Demon or Crimson Altar from 6 Lens and 3 Rotten Chunks or Vertebrae, then use it to summon the Watchful Eye. In hardmode, craft a Prismatic Iris from its Ocular Lens, Souls of Sight and Hallowed Bars to summon the Eye Tyrant for the Iris Staff.
+
+The mod is available in English, French, German, Italian, Polish, Brazilian Portuguese, Russian, Simplified Chinese and Spanish. All languages except English are machine translated. Corrections are welcome.

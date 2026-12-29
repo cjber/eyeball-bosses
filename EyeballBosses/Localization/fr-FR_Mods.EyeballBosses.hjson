@@ -1,0 +1,154 @@
+{
+	"Items": {
+		"WatchfulLens": {
+			"DisplayName": "Lentille vigilante",
+			"Tooltip": "Invoque l’Œil vigilant"
+		},
+		"PrismaticIris": {
+			"DisplayName": "Iris prismatique",
+			"Tooltip": "Invoque le Tyran oculaire"
+		},
+		"OcularLens": {
+			"DisplayName": "Cristallin",
+			"Tooltip": "Cristallin vivant d’un boss oculaire"
+		},
+		"TearStaff": {
+			"DisplayName": "Bâton des larmes",
+			"Tooltip": "Tire une larme perforante"
+		},
+		"IrisStaff": {
+			"DisplayName": "Bâton de l’iris",
+			"Tooltip": "Tire un orbe d’iris à tête chercheuse"
+		},
+		"EyelingStaff": {
+			"DisplayName": "Bâton de l’œillet",
+			"Tooltip": "Invoque un œillet familier qui combat pour vous"
+		},
+		"IrisSentryStaff": {
+			"DisplayName": "Bâton de la sentinelle de l’iris",
+			"Tooltip": "Place une sentinelle de l’iris qui tire sur les ennemis en vue"
+		},
+		"WallGazeItem": {
+			"DisplayName": "Regard du Mur",
+			"Tooltip": "Invoque un petit œil qui veille sur vos arrières\n« Il ne cligne jamais le premier »"
+		},
+		"WatchfulEyeBag": {
+			"DisplayName": "Sac de trésors (Œil vigilant)",
+			"Tooltip": "{$CommonItemTooltip.RightClickToOpen}"
+		},
+		"EyeTyrantBag": {
+			"DisplayName": "Sac de trésors (Tyran oculaire)",
+			"Tooltip": "{$CommonItemTooltip.RightClickToOpen}"
+		},
+		"BlinkCharm": {
+			"DisplayName": "Amulette du clignement",
+			"Tooltip": "Vous protège pendant {0} seconde après un coup reçu\nSe recharge en {1} secondes"
+		},
+		"TyrantsGaze": {
+			"DisplayName": "Regard du tyran",
+			"Tooltip": "Augmente la défense de {0}\nUn coup reçu révèle les ennemis proches pendant {1} secondes\nVos serviteurs et sentinelles leur infligent {2} dégâts de plus"
+		},
+		"WatchfulEyeTrophy": {
+			"DisplayName": "Trophée (Œil vigilant)",
+			"Tooltip": ""
+		},
+		"EyeTyrantTrophy": {
+			"DisplayName": "Trophée (Tyran oculaire)",
+			"Tooltip": ""
+		},
+		"WatchfulEyeRelic": {
+			"DisplayName": "Relique (Œil vigilant)",
+			"Tooltip": ""
+		},
+		"EyeTyrantRelic": {
+			"DisplayName": "Relique (Tyran oculaire)",
+			"Tooltip": ""
+		},
+		"WatchfulEyeMask": {
+			"DisplayName": "Masque (Œil vigilant)",
+			"Tooltip": ""
+		},
+		"EyeTyrantMask": {
+			"DisplayName": "Masque (Tyran oculaire)",
+			"Tooltip": ""
+		}
+	},
+	"NPCs": {
+		"WatchfulEye": {
+			"DisplayName": "Œil vigilant",
+			"Bestiary": "Un œil solitaire détaché du Mur de chair. Il guette vos gestes et charge dès que vous détournez le regard.",
+			"Spawn": "L’Œil vigilant vous fixe.",
+			"Enrage": "L’Œil vigilant s’injecte de sang.",
+			"BossChecklistIntegration": {
+				"SpawnInfo": "Utilisez une lentille vigilante à toute heure. Fabriquez-la sur un autel démoniaque ou carmin avec 6 lentilles et 3 morceaux avariés ou vertèbres.",
+				"DespawnMessage": "L’Œil vigilant se lasse et s’éloigne en flottant."
+			}
+		},
+		"EyeTyrant": {
+			"DisplayName": "Tyran oculaire",
+			"Bestiary": "Une multitude d’yeux réunis en un tyran vorace. Ses tirs traquent leur cible et sa progéniture ne vous quitte jamais des yeux.",
+			"Spawn": "Le Tyran oculaire ouvre ses innombrables yeux.",
+			"Enrage": "La progéniture du Tyran oculaire s’agite.",
+			"BossChecklistIntegration": {
+				"SpawnInfo": "Utilisez un iris prismatique fabriqué sur une enclume en mithril ou en orichalque avec un cristallin, 3 âmes de vision et 5 lingots sacrés.",
+				"DespawnMessage": "Le Tyran oculaire ferme ses innombrables yeux et disparaît."
+			}
+		},
+		"Eyeling": {
+			"DisplayName": "Œillet",
+			"Bestiary": "Un petit œil détaché d’un plus grand. Seul, il fait peu de dégâts, mais il vous suit partout."
+		}
+	},
+	"Projectiles": {
+		"EyeBolt.DisplayName": "Projectile oculaire",
+		"TearBolt.DisplayName": "Larme perforante",
+		"IrisOrb.DisplayName": "Orbe d’iris",
+		"WallGazePet.DisplayName": "Regard du Mur",
+		"EyelingFamiliar.DisplayName": "Œillet familier",
+		"IrisSentry.DisplayName": "Sentinelle de l’iris",
+		"IrisSentryBolt.DisplayName": "Tir de sentinelle de l’iris"
+	},
+	"Buffs": {
+		"EyelingFamiliarBuff": {
+			"DisplayName": "Œillet familier",
+			"Description": "Un œillet familier combat pour vous"
+		},
+		"GazedBuff": {
+			"DisplayName": "Sous surveillance",
+			"Description": "Subit {0} dégâts supplémentaires des serviteurs et sentinelles"
+		},
+		"WallGazeBuff": {
+			"DisplayName": "Regard du Mur",
+			"Description": "Un petit œil veille sur vous"
+		}
+	},
+	"Configs": {
+		"EyeballConfig": {
+			"DisplayName": "Difficulté et butin",
+			"BossHealthMultiplier": {
+				"Label": "Multiplicateur de vie des boss",
+				"Tooltip": "Multiplie la vie maximale des deux boss oculaires. Par défaut : 1."
+			},
+			"BossDamageMultiplier": {
+				"Label": "Multiplicateur de dégâts des boss",
+				"Tooltip": "Multiplie les dégâts de contact et de projectiles des deux boss. Par défaut : 1."
+			},
+			"EnrageThresholdPercent": {
+				"Label": "Seuil de rage",
+				"Tooltip": "Pourcentage de vie où chaque boss enrage et invoque ses œillets. Par défaut : 55."
+			},
+			"StaffDropDenominator": {
+				"Label": "Chance d’obtenir un bâton",
+				"Tooltip": "Une chance sur ce nombre d’obtenir un bâton. Par défaut : 3, soit une chance sur trois."
+			},
+			"ReplaceGoatMount": {
+				"Label": "Remplacer le crâne de chèvre",
+				"Tooltip": "En mode maître, le Mur de chair donne le Regard du Mur à la place du crâne de chèvre. Désactivez pour garder les deux."
+			},
+			"EnableAnnouncements": {
+				"Label": "Annonces dans le chat",
+				"Tooltip": "Annonce dans le chat l’arrivée et la rage d’un boss."
+			}
+		}
+	}
+}

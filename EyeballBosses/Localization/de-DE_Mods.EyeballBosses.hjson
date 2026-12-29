@@ -1,0 +1,154 @@
+{
+	"Items": {
+		"WatchfulLens": {
+			"DisplayName": "Wachsame Linse",
+			"Tooltip": "Beschwört das Wachsame Auge"
+		},
+		"PrismaticIris": {
+			"DisplayName": "Prismatische Iris",
+			"Tooltip": "Beschwört den Augentyrannen"
+		},
+		"OcularLens": {
+			"DisplayName": "Augenlinse",
+			"Tooltip": "Lebende Linse eines Augenbosses"
+		},
+		"TearStaff": {
+			"DisplayName": "Tränenstab",
+			"Tooltip": "Feuert eine durchdringende Träne ab"
+		},
+		"IrisStaff": {
+			"DisplayName": "Irisstab",
+			"Tooltip": "Feuert eine zielsuchende Iriskugel ab"
+		},
+		"EyelingStaff": {
+			"DisplayName": "Äuglingsstab",
+			"Tooltip": "Beschwört einen Äuglingsvertrauten, der für dich kämpft"
+		},
+		"IrisSentryStaff": {
+			"DisplayName": "Iriswächterstab",
+			"Tooltip": "Platziert einen Iriswächter, der auf sichtbare Gegner feuert"
+		},
+		"WallGazeItem": {
+			"DisplayName": "Blick der Wand",
+			"Tooltip": "Beschwört ein kleines Auge, das dir den Rücken freihält\n„Es blinzelt nie zuerst“"
+		},
+		"WatchfulEyeBag": {
+			"DisplayName": "Schatzbeutel (Wachsames Auge)",
+			"Tooltip": "{$CommonItemTooltip.RightClickToOpen}"
+		},
+		"EyeTyrantBag": {
+			"DisplayName": "Schatzbeutel (Augentyrann)",
+			"Tooltip": "{$CommonItemTooltip.RightClickToOpen}"
+		},
+		"BlinkCharm": {
+			"DisplayName": "Blinzelamulett",
+			"Tooltip": "Nach einem Treffer bleibst du {0} Sekunde geschützt\nNach {1} Sekunden wieder bereit"
+		},
+		"TyrantsGaze": {
+			"DisplayName": "Blick des Tyrannen",
+			"Tooltip": "Erhöht die Abwehr um {0}\nTreffer decken Gegner in der Nähe für {1} Sekunden auf\nDeine Diener und Wächter fügen ihnen {2} zusätzlichen Schaden zu"
+		},
+		"WatchfulEyeTrophy": {
+			"DisplayName": "Trophäe (Wachsames Auge)",
+			"Tooltip": ""
+		},
+		"EyeTyrantTrophy": {
+			"DisplayName": "Trophäe (Augentyrann)",
+			"Tooltip": ""
+		},
+		"WatchfulEyeRelic": {
+			"DisplayName": "Relikt (Wachsames Auge)",
+			"Tooltip": ""
+		},
+		"EyeTyrantRelic": {
+			"DisplayName": "Relikt (Augentyrann)",
+			"Tooltip": ""
+		},
+		"WatchfulEyeMask": {
+			"DisplayName": "Maske (Wachsames Auge)",
+			"Tooltip": ""
+		},
+		"EyeTyrantMask": {
+			"DisplayName": "Maske (Augentyrann)",
+			"Tooltip": ""
+		}
+	},
+	"NPCs": {
+		"WatchfulEye": {
+			"DisplayName": "Wachsames Auge",
+			"Bestiary": "Ein einsames Auge, das sich von der Fleischwand gelöst hat. Es verfolgt jede Bewegung und stürmt los, wenn du wegsiehst.",
+			"Spawn": "Das Wachsame Auge nimmt dich ins Visier.",
+			"Enrage": "Das Wachsame Auge wird blutunterlaufen.",
+			"BossChecklistIntegration": {
+				"SpawnInfo": "Nutze eine Wachsame Linse. Stelle sie am Dämonenaltar oder Purpur-Altar aus 6 Linsen und 3 verfaulten Fleischbrocken oder Rückenwirbeln her. Jederzeit möglich.",
+				"DespawnMessage": "Das Wachsame Auge verliert das Interesse und schwebt davon."
+			}
+		},
+		"EyeTyrant": {
+			"DisplayName": "Augentyrann",
+			"Bestiary": "Viele Augen, ein hungriger Tyrann. Seine Geschosse verfolgen ihr Ziel und seine Brut starrt unentwegt.",
+			"Spawn": "Der Augentyrann öffnet seine vielen Augen.",
+			"Enrage": "Die Brut des Augentyrannen regt sich.",
+			"BossChecklistIntegration": {
+				"SpawnInfo": "Nutze eine Prismatische Iris. Stelle sie am Mithrilamboss oder Oreichalkosamboss aus einer Augenlinse, 3 Seelen der Einsicht und 5 Geheiligten Barren her.",
+				"DespawnMessage": "Der Augentyrann schließt seine vielen Augen und verblasst."
+			}
+		},
+		"Eyeling": {
+			"DisplayName": "Äugling",
+			"Bestiary": "Ein kleines Auge, das sich von einem größeren gelöst hat. Allein richtet es wenig aus, doch es folgt dir auf Schritt und Tritt."
+		}
+	},
+	"Projectiles": {
+		"EyeBolt.DisplayName": "Augengeschoss",
+		"TearBolt.DisplayName": "Tränengeschoss",
+		"IrisOrb.DisplayName": "Iriskugel",
+		"WallGazePet.DisplayName": "Blick der Wand",
+		"EyelingFamiliar.DisplayName": "Äuglingsvertrauter",
+		"IrisSentry.DisplayName": "Iriswächter",
+		"IrisSentryBolt.DisplayName": "Iriswächtergeschoss"
+	},
+	"Buffs": {
+		"EyelingFamiliarBuff": {
+			"DisplayName": "Äuglingsvertrauter",
+			"Description": "Ein Äuglingsvertrauter kämpft für dich"
+		},
+		"GazedBuff": {
+			"DisplayName": "Im Visier",
+			"Description": "Erleidet {0} zusätzlichen Schaden durch Diener und Wächter"
+		},
+		"WallGazeBuff": {
+			"DisplayName": "Blick der Wand",
+			"Description": "Ein kleines Auge wacht über dich"
+		}
+	},
+	"Configs": {
+		"EyeballConfig": {
+			"DisplayName": "Schwierigkeit und Beute",
+			"BossHealthMultiplier": {
+				"Label": "Bossleben-Multiplikator",
+				"Tooltip": "Multipliziert das maximale Leben beider Augenbosse. Standard: 1."
+			},
+			"BossDamageMultiplier": {
+				"Label": "Bossschaden-Multiplikator",
+				"Tooltip": "Multipliziert Kontakt- und Geschossschaden beider Bosse. Standard: 1."
+			},
+			"EnrageThresholdPercent": {
+				"Label": "Wutschwelle",
+				"Tooltip": "Bei diesem Lebensanteil in Prozent wird der Boss wütend und ruft Äuglinge. Standard: 55."
+			},
+			"StaffDropDenominator": {
+				"Label": "Chance auf einen Stab",
+				"Tooltip": "Ein Stab fällt mit einer Chance von 1 zu diesem Wert. Standard: 3, also 1 zu 3."
+			},
+			"ReplaceGoatMount": {
+				"Label": "Ziegenschädel ersetzen",
+				"Tooltip": "Im Meistermodus lässt die Fleischwand statt des Ziegenschädels den Blick der Wand fallen. Ausschalten für beide Beutestücke."
+			},
+			"EnableAnnouncements": {
+				"Label": "Chatmeldungen",
+				"Tooltip": "Meldet im Chat, wenn ein Boss erscheint oder wütend wird."
+			}
+		}
+	}
+}

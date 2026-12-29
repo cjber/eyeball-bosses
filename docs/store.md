@@ -63,6 +63,10 @@ Both bosses drop a summoner weapon, and Tyrant's Gaze ties them together.
 
 Settings > Mod Configuration > Eyeball Bosses sets the boss health and damage multipliers, the enrage threshold, the staff drop odds, whether Wall's Gaze replaces the Goat Skull, and whether bosses announce themselves in chat.
 
+## Languages
+
+The mod is available in English, French, German, Italian, Polish, Brazilian Portuguese, Russian, Simplified Chinese and Spanish. All languages except English are machine translated. Corrections are welcome.
+
 ## Compatibility
 
 Works with tModLoader for Terraria 1.4.4 in single player and multiplayer. The mod changes only the Wall of Flesh's Master Mode Goat Skull drop; turn the replacement off in the config to keep both drops.
