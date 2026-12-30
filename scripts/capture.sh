@@ -273,6 +273,7 @@ exec 3>&- 2>/dev/null || true
 rm -f "$fifo"
 
 python3 - "$out" <<'PY'
+import os
 import shutil
 import sys
 from pathlib import Path
@@ -285,12 +286,19 @@ names = ["eye-tyrant-night.png", "watchful-eye.png", "eye-tyrant.png", "treasure
 # show a lit scene: at least 5 percent of the lower 40 percent of the frame (ground, campfire, boss, player)
 # has a channel above 120. The committed frame measures about 12 percent; a blank or unlit night frame is near 0.
 night = {"eye-tyrant-night.png"}
-failed = False
+failed = set()
+# Passing shots are copied even when others fail; CAPTURE_SHOTS=a,b judges and copies only those.
+only = os.environ.get("CAPTURE_SHOTS", "").replace(",", " ").split()
+if only:
+    unknown = set(only) - {name[:-4] for name in names}
+    if unknown:
+        sys.exit(f"unknown CAPTURE_SHOTS: {', '.join(sorted(unknown))}")
+    names = [name for name in names if name[:-4] in only]
 for name in names:
     path = out / name
     if not path.is_file():
         print(f"missing capture {path}", file=sys.stderr)
-        failed = True
+        failed.add(name)
         continue
     im = Image.open(path).convert("RGB")
     w, h = im.size
@@ -303,25 +311,27 @@ for name in names:
     print(f"{name}: {w}x{h} mean={mean:.1f} std={std:.1f} dark={dark:.2f} lit_lower={lit:.2f}")
     if w < 1600 or h < 900:
         print(f"  rejected: too small", file=sys.stderr)
-        failed = True
+        failed.add(name)
     if std < 12.0:
         print(f"  rejected: blank", file=sys.stderr)
-        failed = True
+        failed.add(name)
     if name in night:
         if lit < 0.05:
             print(f"  rejected: night frame is not lit ({lit:.2f} of the lower band)", file=sys.stderr)
-            failed = True
+            failed.add(name)
         continue
     if mean < 38.0:
         print(f"  rejected: dark", file=sys.stderr)
-        failed = True
+        failed.add(name)
     if dark > 0.15:
         print(f"  rejected: more than 15 percent dark pixels ({dark:.2f})", file=sys.stderr)
-        failed = True
-if failed:
-    sys.exit(1)
+        failed.add(name)
 dest.mkdir(parents=True, exist_ok=True)
-for name in names:
+passed = [name for name in names if name not in failed]
+for name in passed:
     shutil.copyfile(out / name, dest / name)
-print("captured docs/screenshots/" + ", ".join(names))
+print("captured docs/screenshots/" + ", ".join(passed))
+rejected = [name[:-4] for name in names if name in failed]
+if rejected:
+    sys.exit(f"rejected: {', '.join(rejected)}; redo with CAPTURE_SHOTS={','.join(rejected)}")
 PY
